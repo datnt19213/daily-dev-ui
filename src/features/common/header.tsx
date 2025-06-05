@@ -45,7 +45,7 @@ const Header = () => {
 					<LucideSparkle strokeWidth={1.5} className="min-w-7 h-7 text-black" />
 					<span className="text-black font-semibold text-[15px] flex items-center ">Level Up<span className='hidden xl:inline-block'>&nbsp;with Plus</span> </span>
 				</DailyButton>
-				<DailyButton variant="secondary" size="icon" className="min-w-10 h-10">
+				<DailyButton variant="secondary" size="icon" className="min-w-10 h-10 border-none">
 					<LucideBell className="min-w-7 h-7 text-gray-500" strokeWidth={1.5} />
 				</DailyButton>
 				<FlexLayout
