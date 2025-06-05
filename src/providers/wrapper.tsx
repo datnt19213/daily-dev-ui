@@ -26,7 +26,7 @@ export const Wrapper: React.FC<Props> = ({children, className}) => {
 	return (
 		<div className={cn("w-full h-dvh", className)}>
 			{!isSwap && <Header />}
-			<Button className='fixed bottom-4 right-4 z-10' onClick={() => setTheme( theme === "dark" ? "light" : "dark")}>Toggle Theme</Button>
+			{/* <Button className='fixed bottom-4 right-4 z-10' onClick={() => setTheme( theme === "dark" ? "light" : "dark")}>Toggle Theme</Button> */}
 			<SmartLayout direction="horizontal" className={cn("w-full h-16")}>
 				{!isPhone && (
 					<SmartLayout.Header
