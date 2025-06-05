@@ -16,33 +16,21 @@ import { ButtonGroup, ButtonGroupItem } from "../ui/button-group";
 
 interface DevCardProps {
     name: string;
-    role: string;
     description: string;
-    email: string;
-    portfolio: string;
-    github: string;
-    articlesRead?: number;
     topTags?: string[];
-    rank?: string;
     tech?: string;
     avatar?: string;
     timestamp?: string; // Thêm thời gian đăng
     readTime?: string; // Thêm thời gian đọc
-    interactions?: number; // Thêm số lượt tương tác
+    interactions?: number; // Thêm số lượst tương tác
 }
 
 const DevCard: React.FC<DevCardProps> = ({
     name,
-    role,
     description,
-    email,
-    portfolio,
     tech,
     avatar,
-    github,
-    articlesRead = 0,
     topTags = [],
-    rank = "Newbie",
     timestamp = "Jun 03",
     readTime = "2m read",
     interactions = 0,
@@ -65,7 +53,8 @@ const DevCard: React.FC<DevCardProps> = ({
                                 <Avatar className="size-8">
                                     <AvatarImage src={tech} alt="Tech icon" />
                                     <AvatarFallback className="bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 font-medium">
-                                        T
+                                        {fallbackInitials}
+
                                     </AvatarFallback>
                                 </Avatar>
                             )}
