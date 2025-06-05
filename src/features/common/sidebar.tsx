@@ -68,19 +68,29 @@ type ItemSidebar = {
 	url: string;
 };
 
-type Props = React.ComponentProps<typeof Sidebar>;
+type Props = React.ComponentProps<typeof Sidebar> & {
+	isCollapsed?: boolean;
+};
 
 export default function TheSidebar(props: Props) {
-	const {isOpen, toggle} = useSidebarStore();
+	const {isOpen, open, close} = useSidebarStore();
+	const {isCollapsed} = props;
+	React.useEffect(() => {
+		if(isCollapsed) {
+			close();
+		}else {
+			open();
+		}
+	},[isCollapsed])
 	return (
 		<FlexLayout
 			style={{
 				width: isOpen ? "240px" : "44px",
-				transition: "0.2s ease-in-out",
 				overflow: "hidden",
+				paddingTop: isCollapsed ? "64px" : "0",
 			}}
 			direction="col"
-			className="w-full"
+			className={cn("w-full", isCollapsed || !isCollapsed && "animate-in fade-in-0 slide-in-from-bottom-0")}
 		>
 			<Header />
 			<FlexLayout direction="col" className="gap-5 w-full">
@@ -97,29 +107,29 @@ export default function TheSidebar(props: Props) {
 function Header() {
 	const {isOpen, toggle} = useSidebarStore();
 	return (
-		<FlexLayout direction="col" className={cn("w-full gap-2 mb-4", isOpen ? "px-3" : "px-1")}>
+		<FlexLayout direction="col" className={cn("w-full flex-nowrap gap-2 mb-4", isOpen ? "px-3" : "px-1")}>
 			<FlexLayout
 				style={{
 					justifyContent: isOpen ? "space-between" : "center",
 				}}
 				direction="row"
 				align="center"
-				className="w-full"
+				className="w-full h-12"
 			>
 				{isOpen && <h2 className="transition-all text-lg font-semibold">Menu</h2>}
 				{isOpen ? (
-					<DailyButton variant='ghost' size="icon" onClick={() => toggle()}>
+					<DailyButton variant='ghost' size="icon" className='!rounded-[8px]' onClick={() => toggle()}>
 						<SidebarClose strokeWidth={1.5} className="w-5 h-5" />
 					</DailyButton>
 				) : (
-					<DailyButton variant="ghost" size="icon" onClick={() => toggle()}>
+					<DailyButton variant="ghost" size="icon" className='!rounded-[8px]' onClick={() => toggle()}>
 						<SidebarOpen strokeWidth={1.5} className="w-5 h-5" />
 					</DailyButton>
 				)}
 			</FlexLayout>
-			<DailyButton variant='primary' className="hover:shadow-down !bg-black flex items-center gap-2 h-8">
-				<Plus className="w-5 h-5" />
-				{isOpen && <span>Create Post</span>}
+			<DailyButton variant='primary' className={cn("hover:shadow-down !bg-black flex items-center gap-2 h-8", isOpen ? "w-full !pl-0" : "!size-8 !rounded-[8px] !p-0 aspect-square !pl-2")}>
+				<Plus className={"w-5 h-5"} />
+				<span className={cn("w-0 text-nowrap overflow-hidden", isOpen ? "w-fit" : "transition-all duration-500 delay-300 pt-0.5")}>Create Post</span>
 			</DailyButton>
 		</FlexLayout>
 	);
@@ -134,8 +144,8 @@ function NavGroup({items}: {items: ItemSidebar[]}) {
 					key={item.title}
 					href={item.url}
 					className={cn(
-						"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover w-full",
-						isOpen ? "px-3" : "px-1"
+						"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover ",
+						isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
 					)}
 				>
 					{typeof item.icon === "string" ? (
@@ -175,8 +185,8 @@ function CollapseItems({
 							key={item.title}
 							href={item.url}
 							className={cn(
-								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover w-full",
-								isOpen ? "px-3" : "px-1"
+								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover",
+								isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
 							)}
 						>
 							{item.icon}
@@ -187,8 +197,8 @@ function CollapseItems({
 						<Link
 							href="#"
 							className={cn(
-								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover w-full",
-								isOpen ? "px-3" : "px-1"
+								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover",
+								isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
 							)}
 						>
 							<UserPlus strokeWidth={1.5} className="w-5 h-5" />
@@ -199,8 +209,8 @@ function CollapseItems({
 						<Link
 							href="#"
 							className={cn(
-								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover w-full",
-								isOpen ? "px-3" : "px-1"
+								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover",
+								isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
 							)}
 						>
 							<FolderPlus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />

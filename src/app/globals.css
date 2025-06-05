@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "../assets/fonts/fonts.css";
 
+@plugin "tailwindcss-animate";
+@plugin "tailwind-scrollbar";
+
 html, body {
   font-family: var(--font-svn-gilroy) !important;
   font-weight: 500;
@@ -50,6 +53,8 @@ html, body {
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --shadow-down: var(--shadow-down);
+  --shadow-down-greeen: var(--shadow-down-green);
+  --shadow-down-dark: var(--shadow-down-dark);
   --breakpoint-sm: 656px;
   --breakpoint-md: 1020px;
   --breakpoint-lg: 1260px;
@@ -96,6 +101,8 @@ html, body {
   --sidebar-ring: #7c3aed;
   --font-svn-gilroy: "SVN-Gilroy", system-ui, -apple-system, sans-serif;
   --shadow-down: 0 8px 25px -8px rgba(0, 0, 0, 0.1);
+  --shadow-down-green: 0 8px 25px -8px #1ddc6fa3;
+  --shadow-down-dark: 0 8px 25px -8px #525866;
 }
 
 .dark {
@@ -120,7 +127,7 @@ html, body {
   --ring: #7c3aed;
   --chart-1: #7c3aed;
   --chart-2: #06b6d4;
-  --chart-3: #84cc16;
+  --chart-3: #15ce5c;
   --chart-4: #f59e0b;
   --chart-5: #ef4444;
   --hover: rgba(124, 58, 237, 0.15);
@@ -134,6 +141,8 @@ html, body {
   --sidebar-ring: #7c3aed;
   --font-svn-gilroy: "SVN-Gilroy", system-ui, -apple-system, sans-serif;
   --shadow-down: 0 16px 32px -8px rgba(0, 0, 0, 0.4);
+  --shadow-down-green: 0 8px 25px -8px #1ddc6fa3;
+  --shadow-down-dark: 0 8px 25px -8px #525866;
 }
 
 @layer base {
@@ -167,7 +176,8 @@ html, body {
 }
 
 button, input, textarea {
-  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  @apply focus:outline-none focus-visible:ring-0 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background;
+  @apply transition-all
 }
 
 button {
@@ -176,6 +186,7 @@ button {
 
 * {
   box-sizing: border-box;
+  
 }
 
 /* Daily.dev inspired gradient backgrounds */
