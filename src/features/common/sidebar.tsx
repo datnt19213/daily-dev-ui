@@ -23,9 +23,9 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 
+import { DailyButton } from '@/components/customs/DailyButton';
 import { FlexLayout } from '@/components/customs/FlexLayout';
 import Image from '@/components/customs/Image';
-import { Button } from '@/components/ui/button';
 import {
   Collapsible,
   CollapsibleContent,
@@ -39,32 +39,32 @@ const sampleUser = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 const mainNavItems = [
 	{title: "My feed", icon: sampleUser, url: "#"},
-	{title: "Following", icon: Users, url: "#"},
-	{title: "Explore", icon: Compass, url: "#"},
-	{title: "History", icon: History, url: "#"},
+	{title: "Following", icon: <Users strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "Explore", icon: <Compass strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "History", icon: <History strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
 ];
 
-const customFeedsItems: ItemSidebar[] = [{title: "Custom feed", icon: Plus, url: "#"}];
+const customFeedsItems: ItemSidebar[] = [{title: "Custom feed", icon: <Plus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"}];
 
-const networkItems: ItemSidebar[] = [{title: "Find Squads", icon: Search, url: "#"}];
+const networkItems: ItemSidebar[] = [{title: "Find Squads", icon: <Search strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"}];
 
 const bookmarksItems: ItemSidebar[] = [
-	{title: "Quick saves", icon: Bookmark, url: "#"},
-	{title: "Read it later", icon: Clock, url: "#"},
-	{title: "New folder", icon: FolderPlus, url: "#"},
+	{title: "Quick saves", icon: <Bookmark strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "Read it later", icon: <Clock strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "New folder", icon: <FolderPlus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
 ];
 
 const discoverItems: ItemSidebar[] = [
-	{title: "Tags", icon: Hash, url: "#"},
-	{title: "Sources", icon: Globe, url: "#"},
-	{title: "Leaderboard", icon: Trophy, url: "#"},
-	{title: "Discussions", icon: MessageSquare, url: "#"},
-	{title: "Submit a link", icon: LinkIcon, url: "#"},
+	{title: "Tags", icon: <Hash strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "Sources", icon: <Globe strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "Leaderboard", icon: <Trophy strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "Discussions", icon: <MessageSquare strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "Submit a link", icon: <LinkIcon strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
 ];
 
 type ItemSidebar = {
 	title: string;
-	icon: string | React.ComponentType<{className?: string}>;
+	icon: string | React.ReactNode;
 	url: string;
 };
 
@@ -108,19 +108,19 @@ function Header() {
 			>
 				{isOpen && <h2 className="transition-all text-lg font-semibold">Menu</h2>}
 				{isOpen ? (
-					<Button variant="ghost" size="icon" onClick={toggle}>
-						<SidebarClose className="w-5 h-5" />
-					</Button>
+					<DailyButton variant='ghost' size="icon" onClick={() => toggle()}>
+						<SidebarClose strokeWidth={1.5} className="w-5 h-5" />
+					</DailyButton>
 				) : (
-					<Button variant="ghost" size="icon" onClick={toggle}>
-						<SidebarOpen className="w-5 h-5" />
-					</Button>
+					<DailyButton variant="ghost" size="icon" onClick={() => toggle()}>
+						<SidebarOpen strokeWidth={1.5} className="w-5 h-5" />
+					</DailyButton>
 				)}
 			</FlexLayout>
-			<Button className="rounded-xl bg-[#0e1217] dark:bg-white hover:bg-[#2d313a] dark:hover:bg-white hover:shadow-down flex items-center gap-2 h-8">
+			<DailyButton variant='primary' className="hover:shadow-down !bg-black flex items-center gap-2 h-8">
 				<Plus className="w-5 h-5" />
 				{isOpen && <span>Create Post</span>}
-			</Button>
+			</DailyButton>
 		</FlexLayout>
 	);
 }
@@ -128,9 +128,10 @@ function Header() {
 function NavGroup({items}: {items: ItemSidebar[]}) {
 	const {isOpen, toggle} = useSidebarStore();
 	return (
-		<FlexLayout direction="col" className="w-full">
+		<FlexLayout direction="col" className="w-full !font-medium !text-muted-foreground !text-sm">
 			{mainNavItems.map((item) => (
 				<Link
+					key={item.title}
 					href={item.url}
 					className={cn(
 						"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover w-full",
@@ -138,11 +139,11 @@ function NavGroup({items}: {items: ItemSidebar[]}) {
 					)}
 				>
 					{typeof item.icon === "string" ? (
-						<Image src={item.icon} alt={item.title} className="w-4 h-4 rounded-full" />
+						<Image src={item.icon} alt={item.title} className="w-5 h-5 rounded-[4px]" />
 					) : (
-						<item.icon className="w-5 h-5" />
+						item.icon
 					)}
-					{isOpen && <span className="text-black dark:text-white">{item.title}</span>}
+					{isOpen && <span>{item.title}</span>}
 				</Link>
 			))}
 		</FlexLayout>
@@ -162,24 +163,23 @@ function CollapseItems({
 	return (
 		<Collapsible defaultOpen>
 			{isOpen && (
-				<CollapsibleTrigger asChild>
-					<Button className="bg-transparent hover:bg-transparent" variant="ghost">
-						{title}
+				<CollapsibleTrigger className='flex items-center justify-between px-3 w-full font-bold text-muted-foreground'>
+						<span>{title}</span>
 						<ChevronDown className="ml-auto h-4 w-4 transition-transform data-[state=open]:rotate-180" />
-					</Button>
 				</CollapsibleTrigger>
 			)}
 			<CollapsibleContent>
-				<FlexLayout direction="col" className="w-full">
+				<FlexLayout direction="col" className="w-full !font-medium !text-muted-foreground !text-sm">
 					{items.map((item) => (
 						<Link
+							key={item.title}
 							href={item.url}
 							className={cn(
 								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover w-full",
 								isOpen ? "px-3" : "px-1"
 							)}
 						>
-							<item.icon className="w-5 h-5 text-gray-600" />
+							{item.icon}
 							{isOpen && <span>{item.title}</span>}
 						</Link>
 					))}
@@ -191,8 +191,8 @@ function CollapseItems({
 								isOpen ? "px-3" : "px-1"
 							)}
 						>
-							<UserPlus className="w-5 h-5" />
-							{isOpen && <span className="text-black dark:text-white">New Squad</span>}
+							<UserPlus strokeWidth={1.5} className="w-5 h-5" />
+							{isOpen && <span>New Squad</span>}
 						</Link>
 					)}
 					{type === "bookmarks" && (
@@ -203,8 +203,8 @@ function CollapseItems({
 								isOpen ? "px-3" : "px-1"
 							)}
 						>
-							<FolderPlus className="w-5 h-5 text-gray-600" />
-							{isOpen && <span className="text-black dark:text-white">New Bookmark</span>}
+							<FolderPlus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />
+							{isOpen && <span>New Bookmark</span>}
 						</Link>
 					)}
 				</FlexLayout>
