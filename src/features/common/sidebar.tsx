@@ -95,10 +95,10 @@ export default function TheSidebar(props: Props) {
 			<Header />
 			<FlexLayout direction="col" className="gap-5 w-full">
 				<NavGroup items={mainNavItems} />
-				<CollapseItems type="network" title="Custom feeds" items={customFeedsItems} />
+				<CollapseItems title="Custom feeds" items={customFeedsItems} />
 				<CollapseItems type="network" title="Network" items={networkItems} />
-				<CollapseItems type="network" title="Bookmarks" items={bookmarksItems} />
-				<CollapseItems type="network" title="Discover" items={discoverItems} />
+				<CollapseItems type="bookmarks" title="Bookmarks" items={bookmarksItems} />
+				<CollapseItems title="Discover" items={discoverItems} />
 			</FlexLayout>
 		</FlexLayout>
 	);
@@ -127,9 +127,9 @@ function Header() {
 					</DailyButton>
 				)}
 			</FlexLayout>
-			<DailyButton variant='primary' className={cn("hover:shadow-down !bg-black flex items-center gap-2 h-8", isOpen ? "w-full !pl-0" : "!size-8 !rounded-[8px] !p-0 aspect-square !pl-2")}>
+			<DailyButton variant='primary' className={cn("hover:!shadow-down dark:hover:!shadow-down-white !bg-black dark:!bg-white dark:text-black flex items-center gap-2 h-8", isOpen ? "w-full !pl-0" : "!size-8 !rounded-[8px] !p-0 aspect-square !pl-2")}>
 				<Plus className={"w-5 h-5"} />
-				<span className={cn("w-0 text-nowrap overflow-hidden", isOpen ? "w-fit" : "transition-all duration-500 delay-300 pt-0.5")}>Create Post</span>
+				<span className={cn("w-0 text-[15px] pt-1 text-nowrap overflow-hidden font-bold", isOpen ? "w-fit" : "transition-all duration-500 delay-300 pt-0.5")}>Create Post</span>
 			</DailyButton>
 		</FlexLayout>
 	);
@@ -144,7 +144,7 @@ function NavGroup({items}: {items: ItemSidebar[]}) {
 					key={item.title}
 					href={item.url}
 					className={cn(
-						"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover ",
+						"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:hover:text-white dark:hover:bg-muted ",
 						isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
 					)}
 				>
@@ -185,7 +185,7 @@ function CollapseItems({
 							key={item.title}
 							href={item.url}
 							className={cn(
-								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover",
+								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:hover:text-white dark:hover:bg-muted",
 								isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
 							)}
 						>
@@ -197,7 +197,7 @@ function CollapseItems({
 						<Link
 							href="#"
 							className={cn(
-								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover",
+								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:hover:text-white dark:hover:bg-muted",
 								isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
 							)}
 						>
@@ -209,7 +209,7 @@ function CollapseItems({
 						<Link
 							href="#"
 							className={cn(
-								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:text-white dark:hover:bg-hover",
+								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:hover:text-white dark:hover:bg-muted",
 								isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
 							)}
 						>

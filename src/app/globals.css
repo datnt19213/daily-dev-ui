@@ -53,6 +53,7 @@ html, body {
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --shadow-down: var(--shadow-down);
+  --shadow-down-white: var(--shadow-down);
   --shadow-down-greeen: var(--shadow-down-green);
   --shadow-down-dark: var(--shadow-down-dark);
   --breakpoint-sm: 656px;
@@ -141,6 +142,7 @@ html, body {
   --sidebar-ring: #7c3aed;
   --font-svn-gilroy: "SVN-Gilroy", system-ui, -apple-system, sans-serif;
   --shadow-down: 0 16px 32px -8px rgba(0, 0, 0, 0.4);
+  --shadow-down-white: 0 8px 25px -8px rgba(255, 255, 255, 0.1);
   --shadow-down-green: 0 8px 25px -8px #1ddc6fa3;
   --shadow-down-dark: 0 8px 25px -8px #525866;
 }

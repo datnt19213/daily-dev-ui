@@ -25,14 +25,14 @@ export default function TheSidebarPhone(props: Props) {
 	const isPhone = useIsMobile(656);
 
 	return (
-		<GridLayout className="!grid-cols-5 gap-0 w-[calc(100%-24px)] h-[60px] bottom-4 place-items-center fixed bg-white dark:bg-foreground border border-gray-300 shadow-down-dark mx-auto left-1/2 -translate-x-1/2 rounded-[12px]">
-			<Link href={"#"} className="flex flex-col items-center justify-center w-full px-[8px] gap-1">
-				<Home strokeWidth={1.3} className="w-7 h-7 text-gray-600" />
-				<span className="text-xs font-light">Home</span>
+		<GridLayout className="!grid-cols-5 gap-0 w-[calc(100%-24px)] h-[60px] !text-muted-foreground bottom-4 place-items-center fixed bg-white dark:bg-background border border-gray-300 dark:border-gray-700 shadow-down-dark dark:shadow-down mx-auto left-1/2 -translate-x-1/2 rounded-[12px]">
+			<Link href={"#"} className="flex flex-col items-center justify-center w-full px-[8px] gap-1 group dark:hover:text-white">
+				<Home strokeWidth={1.3} className="w-7 h-7 text-gray-600 dark:group-hover:text-white transition-all" />
+				<span className="text-xs font-light text-">Home</span>
 			</Link>
-			<Link href={"#"} className="flex flex-col items-center justify-center w-full px-[8px] gap-1">
-				<Search strokeWidth={1.3} className="w-7 h-7 text-gray-600" />
-				<span className="text-xs font-light">Search</span>
+			<Link href={"#"} className="flex flex-col items-center justify-center w-full px-[8px] gap-1 group dark:hover:text-white">
+				<Search strokeWidth={1.3} className="w-7 h-7 text-gray-600 dark:group-hover:text-white transition-all" />
+				<span className="text-xs font-light text-">Search</span>
 			</Link>
 			<DailyButton
 				variant="secondary"
@@ -40,13 +40,13 @@ export default function TheSidebarPhone(props: Props) {
 			>
 				<Plus className={"w-5 h-5 "} />
 			</DailyButton>
-			<Link href={"#"} className="flex flex-col items-center justify-center w-full px-[8px] gap-1">
-				<Bell strokeWidth={1.3} className="w-7 h-7 text-gray-600" />
-				<span className="text-xs font-light">Activity</span>
+			<Link href={"#"} className="flex flex-col items-center justify-center w-full px-[8px] gap-1 group dark:hover:text-white">
+				<Bell strokeWidth={1.3} className="w-7 h-7 text-gray-600 dark:group-hover:text-white transition-all" />
+				<span className="text-xs font-light text-">Activity</span>
 			</Link>
-			<Link href={"#"} className="flex flex-col items-center justify-center w-full px-[8px] gap-1">
-				<Atom strokeWidth={1.3} className="w-7 h-7 text-gray-600" />
-				<span className="text-xs font-light">Squads</span>
+			<Link href={"#"} className="flex flex-col items-center justify-center w-full px-[8px] gap-1 group dark:hover:text-white">
+				<Atom strokeWidth={1.3} className="w-7 h-7 text-gray-600 dark:group-hover:text-white transition-all" />
+				<span className="text-xs font-light text-">Squads</span>
 			</Link>
 		</GridLayout>
 	);

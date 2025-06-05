@@ -29,7 +29,7 @@ const Header = () => {
 			}}
 			justify="between"
 			align="center"
-			className="border-b bg-white dark:bg-foreground absolute top-0 left-0 border-gray-300 w-full px-4"
+			className="border-b bg-white dark:bg-background absolute top-0 left-0 border-gray-300 dark:border-gray-700 w-full px-4"
 		>
 				<Link href="/" className="flex items-center justify-start min-w-[105px] w-fit lg:w-[400px]">
 					<Image src={sampleLogo} alt="logo" className="h-[38px]  w-fit object-contain overflow-hidden" />
@@ -51,7 +51,7 @@ const Header = () => {
 				<FlexLayout
 					direction="row"
 					align="center"
-					className="gap-0 h-10 bg-gray-100 rounded-[12px] min-w-fit px-1"
+					className="gap-0 h-10 bg-gray-100 dark:bg-muted rounded-[12px] min-w-fit px-1"
 				>
 					<DailyButton
 						variant="ghost"
