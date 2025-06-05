@@ -93,6 +93,6 @@ export function SearchBar({ placeholder = "Search...", onSearch }: SearchBarProp
           </CommandList>
         </Command>
       </PopoverContent>
-    </Flex>
+    </FlexLayout>
   );
 }
