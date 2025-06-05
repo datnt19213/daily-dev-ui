@@ -12,7 +12,7 @@ const Header = () => {
     <FlexLayout style={{
       height: isMobile ? '56px' : '64px',
     }} justify='between' className='border-b border-gray-300'>
-      <SearchBar placeholder='Search Daily.dev' onSearch={() => Promise.resolve([])} />
+      <FlexLayout direction="row" className=""><SearchBar placeholder='Search Daily.dev' onSearch={() => Promise.resolve([])} /></FlexLayout>
     </FlexLayout>
   )
 }

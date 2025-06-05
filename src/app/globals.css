@@ -50,6 +50,12 @@ html, body {
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --shadow-down: var(--shadow-down);
+  --breakpoint-sm: 656px;
+  --breakpoint-md: 1020px;
+  --breakpoint-lg: 1260px;
+  --breakpoint-xl: 1600px;
+  --breakpoint-2xl: 1908px;
+  --breakpoint-3xl: 2216px;
 }
 
 :root {
