@@ -76,7 +76,7 @@ export function SearchBar({placeholder = "Search...", onSearch, children, classN
 			justify="start"
 			className={cn(
 				"w-full relative md:max-w-[420px] z-20  transition-all border border-transparent min-h-[48px] bg-muted rounded-[12px]",
-				focused ? "border-gray-300 absolute top-0 left-0 shadow-down-dark" : "",
+				focused ? "border-gray-300 dark:border-gray-700 absolute top-0 left-0 shadow-down-dark dark:shadow-down" : "",
 				className
 			)}
 			onKeyDown={(e) => {
