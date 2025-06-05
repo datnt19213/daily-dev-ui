@@ -20,7 +20,7 @@ export const Wrapper: React.FC<Props> = ({children, className}) => {
 	const isSwap = useIsMobile(1020);
 	const isPhone = useIsMobile(656);
 	return (
-		<div className={cn("w-full", isMobile ? "h-[calc(100vh)]" : "h-[calc(100vh-64px)]", className)}>
+		<div className={cn("w-full h-dvh", className)}>
 			{!isSwap && <Header />}
 			<SmartLayout direction="horizontal" className={cn("w-full h-16")}>
 				{!isPhone && (
