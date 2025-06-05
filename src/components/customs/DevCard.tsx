@@ -2,17 +2,15 @@ import * as React from "react";
 import {
     Card,
     CardHeader,
-    CardTitle,
-    CardDescription,
     CardContent,
     CardFooter,
-    CardAction,
 } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@radix-ui/react-avatar";
 import { Button } from "@/components/ui/button";
 import { AspectRatio } from "../ui/aspect-ratio";
 import Image from "./Image";
-import { ButtonGroup, ButtonGroupItem } from "../ui/button-group";
+import { ButtonGroup, ButtonGroupItem } from "./ButtonGroup";
+import { BookmarkPlus, Link, MessageSquareText } from "lucide-react";
 
 interface DevCardProps {
     name: string;
@@ -43,10 +41,9 @@ const DevCard: React.FC<DevCardProps> = ({
         .toUpperCase();
 
     return (
-        <Card className="w-full max-w-xs bg-white dark:bg-gray-800 rounded-2xl shadow-md transition-all hover:shadow-xl gap-2">
+        <Card className="w-full max-w-xs bg-gray-100 dark:bg-gray-800 rounded-2xl shadow-md transition-all hover:shadow-xl gap-2">
             <div className="flex flex-col justify-between content-between h-full">
                 <div>
-                    {/* Card Header: Tech Icon, Avatar, Timestamp */}
                     <CardHeader className="flex flex-row items-center justify-between px-5">
                         <div className="flex items-center gap-3">
                             {tech && (
@@ -72,7 +69,7 @@ const DevCard: React.FC<DevCardProps> = ({
                             )}
                         </div>
                     </CardHeader>
-                    <CardContent className="spacy-b-0 mb-0 px-5 mt-1">
+                    <CardContent className="spacy-b-0 mb-0 px-5 mt-2">
                         <h2 className="text-xl font-bold textteries">
                             <span className="text-gray-900 dark:text-gray-100">
                                 {description}
@@ -109,27 +106,32 @@ const DevCard: React.FC<DevCardProps> = ({
                                 alt="A house in a forest"
                                 className="object-cover w-full h-full rounded-lg" />
                         </AspectRatio>
-                        <div className="flex items-center mt-2">
+                        <div className="flex justify-between items-center mt-2 w-full">
                             <ButtonGroup>
                                 <ButtonGroupItem
                                     variant="upvote"
                                     count={interactions || 4}
                                     active={true}
-                                    className="px-1"
+                                    className="p-0"
                                 />
                                 <ButtonGroupItem
                                     variant="downvote"
-                                    className="px-1"
+                                    className="p-0 size-9"
                                 />
                             </ButtonGroup>
-                            <Button variant="ghost">
-
+                            <Button variant="ghost" size="icon" className="hover:bg-cyan-200 hover:text-cyan-800 size-8 ">
+                                <MessageSquareText/>
+                            </Button>
+                            <Button variant="ghost" size="icon" className="hover:bg-orange-200 hover:text-orange-600 size-8">
+                                <BookmarkPlus />
+                            </Button>
+                            <Button variant="ghost" size="icon" className="size-8">
+                                <Link />
                             </Button>
                         </div>
                     </CardFooter>
                 </div>
             </div>
-
         </Card>
     );
 };

@@ -1,12 +1,12 @@
 import DevCardList from '@/features/dev-card';
 import React from 'react';
 
-const DevCard = () => {
+const page = () => {
   return (
-    <div>
+    <div className='pt-16'>
       <DevCardList />
     </div>
   )
 }
 
-export default DevCard
+export default page
