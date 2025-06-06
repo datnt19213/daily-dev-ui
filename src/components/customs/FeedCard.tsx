@@ -5,11 +5,12 @@ import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
 import { Button } from "@/components/ui/button";
 import { AspectRatio } from "../ui/aspect-ratio";
 import Image from "./Image";
-import { BookmarkPlus, EllipsisVertical, ExternalLink, Link, MessageSquareText } from "lucide-react";
+import { BookmarkPlus, EllipsisVertical, ExternalLink, Link, MessageSquareText, Repeat } from "lucide-react";
 import { ButtonGroup, ButtonGroupItem } from "./ButtonGroup";
 
 interface CardData {
     type: "feature" | "promo" | "info";
+    id: string; // Added id field
     title?: string;
     description?: string;
     imageUrl?: string;
@@ -23,7 +24,7 @@ interface CardData {
     discount?: string;
     ctaText?: string;
     isPromoted?: boolean;
-    isViewed?: boolean;
+    // isViewed?: boolean;
 }
 
 function FeedCardHeader({ cardData }: { cardData: CardData }) {
@@ -75,7 +76,7 @@ function FeedCardBody({ cardData }: { cardData: CardData }) {
     return (
         <CardContent className="spacy-b-0 mb-0 px-5 mt-2">
             <div className="text-left">
-                {title && <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{title}</h2>}
+                {title && <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 line-clamp-3 text-ellipsis">{title}</h2>}
             </div>
         </CardContent>
     );
@@ -111,7 +112,6 @@ function FeedCardFooter({ cardData }: { cardData: CardData }) {
 
     return (
         <CardFooter className="flex flex-col items-start px-3 mt-2 gap-y-2">
-
             <div className="flex flex-col gap-y-2 px-1">
                 {tags && tags.length > 0 && (
                     <div ref={tagContainerRef} className="flex flex-wrap gap-2">
@@ -119,7 +119,7 @@ function FeedCardFooter({ cardData }: { cardData: CardData }) {
                             <Button
                                 key={index}
                                 variant="outline"
-                                className="text-xs h-6 font-light !rounded-sm text-foreground dark:text-foreground border-foreground dark:border-foreground px-3 py-1 whitespace-nowrap"
+                                className="text-xs h-6 font-normal !rounded-sm text-foreground dark:text-foreground border-foreground/30 dark:border-foreground px-3 py-1 whitespace-nowrap"
                                 disabled
                             >
                                 #{tag.toLocaleLowerCase()}
@@ -128,7 +128,7 @@ function FeedCardFooter({ cardData }: { cardData: CardData }) {
                         {remainingTagsCount > 0 && (
                             <Button
                                 variant="outline"
-                                className="text-xs h-6 font-light !rounded-sm text-foreground dark:text-foreground border-foreground dark:border-foreground px-3 py-1 whitespace-nowrap"
+                                className="text-xs h-6 font-normal !rounded-sm text-foreground dark:text-foreground border-foreground dark:border-foreground px-3 py-1 whitespace-nowrap"
                                 disabled
                             >
                                 +{remainingTagsCount}
@@ -142,10 +142,11 @@ function FeedCardFooter({ cardData }: { cardData: CardData }) {
                         {timestamp && readTime && <span>•</span>}
                         {readTime && <span>{readTime}</span>}
                     </div>
-                ) :
+                ) : (
                     <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
                         <span>promoted</span>
-                    </div>}
+                    </div>
+                )}
             </div>
             {imageUrl && (
                 <AspectRatio ratio={15 / 8}>
@@ -156,39 +157,40 @@ function FeedCardFooter({ cardData }: { cardData: CardData }) {
                     />
                 </AspectRatio>
             )}
-            <FooterButtonGroup cardData={cardData} />
+            {type !== "promo" ? (
+                <FooterButtonGroup cardData={cardData} />
+            ) : (
+                <PromoteCardFooter />
+            )}
         </CardFooter>
     );
 }
+
 function FooterButtonGroup({ cardData }: { cardData: CardData }) {
-    const { interactions } = cardData
+    const { interactions } = cardData;
     const [isUpvoted, setIsUpvoted] = useState(false);
     const [isDownvoted, setIsDownvoted] = useState(false);
-    const [voteCount, setVoteCount] = useState<number>(interactions || 0)
+    const [voteCount, setVoteCount] = useState<number>(interactions || 0);
 
     const handleUpVote = () => {
-        if (isUpvoted == false) {
-            setIsUpvoted(!isUpvoted)
-            setVoteCount(voteCount + 1)
+        if (!isUpvoted) {
+            setIsUpvoted(true);
+            setVoteCount(voteCount + 1);
+        } else {
+            setIsUpvoted(false);
+            setVoteCount(voteCount - 1);
         }
-        else {
-            setIsUpvoted(!isUpvoted)
-            setVoteCount(voteCount - 1)
-        }
-    }
+    };
 
     const handleDownVote = () => {
-        if (isUpvoted == true) {
-            setIsUpvoted(false)
-            setIsDownvoted(!isDownvoted)
-            setVoteCount(voteCount - 1)
-
+        if (isUpvoted) {
+            setIsUpvoted(false);
+            setIsDownvoted(true);
+            setVoteCount(voteCount - 1);
+        } else {
+            setIsDownvoted(!isDownvoted);
         }
-        else {
-            setIsDownvoted(!isDownvoted)
-
-        }
-    }
+    };
 
     return (
         <div className="flex justify-between items-center mt-0 w-full">
@@ -197,50 +199,86 @@ function FooterButtonGroup({ cardData }: { cardData: CardData }) {
                     variant="upvote"
                     count={voteCount}
                     active={isUpvoted}
-                    onClick={() => handleUpVote()}
-                    className={`p-0`}
+                    onClick={handleUpVote}
+                    className="p-0"
                 />
                 <ButtonGroupItem
                     variant="downvote"
                     active={isDownvoted}
-                    onClick={() => handleDownVote()}
-                    className={`p-0 size-9`}
+                    onClick={handleDownVote}
+                    className="p-0 size-9"
                 />
             </ButtonGroup>
             <Button
                 variant="ghost"
-                size="icon"
-                className={`hover:bg-cyan-200 hover:text-cyan-800 size-8 dark:hover:bg-cyan-900/20 dark:hover:text-cyan-800 dark:brightness-200 brightness-120 flex items-center`}
+                size="sm"
+                className="hover:bg-cyan-300/50 hover:text-cyan-800 dark:hover:bg-cyan-900/20 dark:hover:text-cyan-800 dark:brightness-200 brightness-120 flex items-center !px-2"
             >
-                <MessageSquareText className={`size-5`} /> 4
+                <MessageSquareText className="size-5" /> 4
             </Button>
             <Button
                 variant="ghost"
                 size="icon"
-                className={`hover:bg-orange-200 hover:text-orange-600 size-8 dark:hover:bg-orange-300/20 dark:hover:text-orange-600`}
+                className="hover:bg-orange-200 hover:text-orange-600 size-8 dark:hover:bg-orange-300/20 dark:hover:text-orange-600"
             >
-                <BookmarkPlus className={`size-5`} />
+                <BookmarkPlus className="size-5" />
             </Button>
             <Button variant="ghost" size="icon" className="size-8">
-                <Link className={`size-5`} />
+                <Link className="size-5" />
             </Button>
         </div>
     );
 }
+
+function PromoteCardFooter() {
+    return (
+        <div className="flex justify-between items-center mt-0 w-full">
+            <Button
+                variant="default"
+                size="icon"
+                className="hover:bg-foreground/20 bg-foreground/10 text-foreground/80 size-8"
+            >
+                <Repeat className="size-5" />
+            </Button>
+            <Button
+                variant="default"
+                size="sm"
+                className="hover:bg-foreground/20 bg-foreground/10 text-foreground/80"
+            >
+                Remove
+            </Button>
+        </div>
+    );
+}
+
 function FeedCard({ cardData }: { cardData: CardData }) {
-    const { isPromoted, isViewed } = cardData;
+    const { isPromoted } = cardData;
 
     return (
         <Card
-            className={`w-full lg:max-w-xs md:max-w-sm bg-background rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative ${isViewed ? "" : "bg-foreground/8"}`}
+            className="w-full lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
         >
-            <div className="flex flex-col justify-between content-between h-full">
-                {!isPromoted && <FeedCardHeader cardData={cardData} />}
-                <FeedCardBody cardData={cardData} />
+            <div className="flex flex-col justify-between h-full">
+                <div>
+                    {!isPromoted && <FeedCardHeader cardData={cardData} />}
+                    <FeedCardBody cardData={cardData} />
+                </div>
                 <FeedCardFooter cardData={cardData} />
             </div>
         </Card>
     );
 }
-
+function FeedCardReport({ cardData }: { cardData: CardData }) {
+    <Card
+        className="w-full lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
+    >
+        <div className="flex flex-col justify-between h-full">
+            <div>
+                <FeedCardHeader cardData={cardData} />
+                <FeedCardBody cardData={cardData} />
+            </div>
+            <FeedCardFooter cardData={cardData} />
+        </div>
+    </Card>
+}
 export { FeedCard, FeedCardHeader, FeedCardBody, FeedCardFooter };
