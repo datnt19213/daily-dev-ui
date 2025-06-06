@@ -1,4 +1,49 @@
-export const cardDataList = [
+
+// Base interface for common properties
+export interface BaseCard {
+    type: 'promo' | 'info' | 'feature';
+    title: string;
+    imageUrl: string;
+    timestamp: string;
+}
+
+// Interface for Promotional Card
+export interface PromoCard extends BaseCard {
+    type: 'promo';
+    discount: string;
+    promoCode: string;
+    ctaText: string;
+    isPromoted: boolean;
+    isViewed: boolean;
+}
+
+// Interface for Informational Card
+export interface InfoCard extends BaseCard {
+    type: 'info';
+    description: string;
+    tags: string[];
+    readTime: string;
+    avatar: string;
+    interactions: number;
+}
+
+// Interface for Feature Card
+export interface FeatureCard extends BaseCard {
+    type: 'feature';
+    description: string;
+    techIcon: string;
+    tags: string[];
+    readTime: string;
+    isViewed: boolean;
+}
+
+// Union type for all card types
+export type CardData = PromoCard | InfoCard | FeatureCard;
+
+// Array type
+export type CardDataList = CardData[];
+
+export const cardDataList: CardDataList = [
     // Promotional Card (Build Your Own Tech Course)
     {
         type: "promo" as const,

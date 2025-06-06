@@ -12,9 +12,10 @@ import TheSidebarMobile from '@/features/common/sidebar-mobile';
 import TheSidebarPhone from '@/features/common/sidebar-phone';
 import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
+import { useWrapperRefStore } from '@/store/state/wrapper';
 
 interface Props {
-	children: React.ReactNode;
+	children: React.ReactNode
 	className?: string;
 }
 
@@ -23,6 +24,14 @@ export const Wrapper: React.FC<Props> = ({children, className}) => {
 	const isSwap = useIsMobile(1020);
 	const isPhone = useIsMobile(656);
 	const {setTheme, theme} = useTheme();
+	const ref = React.useRef<HTMLDivElement | any>(null);
+	const {setContainerRef} = useWrapperRefStore();
+
+	React.useEffect(() => {
+		if (ref.current) {
+			setContainerRef(ref);
+		}
+	}, [ref.current]);
 	return (
 		<div className={cn("w-full h-dvh", className)}>
 			{!isSwap && <Header />}
@@ -42,7 +51,7 @@ export const Wrapper: React.FC<Props> = ({children, className}) => {
 						{!isSwap && <TheSidebar isCollapsed={isMobile} />}
 					</SmartLayout.Header>
 				)}
-				<SmartLayout.Body scroll={{
+				<SmartLayout.Body ref={ref} scroll={{
 					y: true
 				}} className={cn("w-full")}>
 					{isPhone && <TheSidebarPhone />}

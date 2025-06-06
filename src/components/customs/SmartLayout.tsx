@@ -60,7 +60,7 @@ interface SectionBase {
 
 interface SmartLayoutProps {
 	direction?: Direction;
-	children: ReactNode;
+	children?: ReactNode;
 	className?: string;
 	preset?: "modal" | "card" | "split" | "sidebar";
 	responsive?: boolean;
@@ -120,7 +120,8 @@ const usePersistentSize = (
 	return [size, setAndPersist];
 };
 
-const Section = ({
+const Section = React.forwardRef<HTMLDivElement, any & { as?: keyof JSX.IntrinsicElements }>(
+  ({
 	children,
 	as = "div",
 	resizable,
@@ -134,19 +135,28 @@ const Section = ({
 	showToggle,
 	minSnapSize = 50,
 	...props
-}: any) => {
+}, externalRef) => {
 	const Tag = as;
 	const { direction } = useContext(LayoutContext);
 	const isVertical = direction === "vertical";
-	const ref = useRef<HTMLDivElement | null>(null);
+	const internalRef = useRef<HTMLDivElement | null>(null);
+	const combinedRef = (el: HTMLDivElement | null) => {
+      internalRef.current = el;
+      if (typeof externalRef === 'function') {
+        externalRef(el);
+      } else if (externalRef) {
+        (externalRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
+      }
+    };
+
 
 	const [size, setSize] = usePersistentSize(persistKey, initialSize);
 	const [collapsed, setCollapsed] = useState(propCollapsed ?? false);
 	const resizing = useRef(false);
 
 	const onMouseMove = (e: MouseEvent<Document>) => {
-		if (!resizing.current || !ref.current) return;
-		const rect = ref.current.getBoundingClientRect();
+		if (!resizing.current || !internalRef.current) return;
+		const rect = internalRef.current.getBoundingClientRect();
 		let newSize = isVertical ? e.clientY - rect.top : e.clientX - rect.left;
 		newSize = Math.max(newSize, minSnapSize); // Ensures the minimum size
 		setSize(newSize);
@@ -178,9 +188,9 @@ const Section = ({
 
 	return (
 		<Tag
-			ref={ref as any}
-			className={getClass({ ...props, collapsible, collapsed }, isVertical)}
-			style={getStyle(isVertical, props, collapsed ? 0 : size)}
+			ref={combinedRef}
+			className={getClass({ ...props, collapsible, collapsed } as any, isVertical)}
+			style={getStyle(isVertical, props as any, collapsed ? 0 : size)}
 		>
 			{showToggle && collapsible && (
 				<button
@@ -218,7 +228,7 @@ const Section = ({
 			)}
 		</Tag>
 	);
-};
+});
 
 /**
  * Main Layout Component
@@ -253,6 +263,6 @@ export const SmartLayout = ({
 	);
 };
 
-SmartLayout.Header = (props: SectionBase) => <Section {...props} />;
-SmartLayout.Body = (props: SectionBase) => <Section grow scroll {...props} />;
-SmartLayout.Footer = (props: SectionBase) => <Section {...props} />;
+SmartLayout.Header = React.forwardRef<HTMLDivElement, SectionBase>((props, ref) => <Section ref={ref} {...props} />);
+SmartLayout.Body = React.forwardRef<HTMLDivElement, SectionBase>((props, ref) => <Section ref={ref} grow scroll {...props} />);
+SmartLayout.Footer = React.forwardRef<HTMLDivElement, SectionBase>((props, ref) => <Section ref={ref} {...props} />);
