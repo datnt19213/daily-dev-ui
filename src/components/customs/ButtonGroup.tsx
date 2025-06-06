@@ -9,7 +9,7 @@ function ButtonGroup({ className, ...props }: React.ComponentProps<"div">) {
     return (
         <div
             data-slot="button-group"
-            className={cn("flex items-center gap-1 bg-foreground/10 dark:brightness-250 rounded-lg", className)}
+            className={cn("flex items-center gap-1 bg-foreground/10 rounded-lg", className)}
             {...props}
         />
     );
@@ -65,7 +65,7 @@ function ButtonGroupItem({
                 children
             ) : (
                 <>
-                    <Icon className="size-5" />
+                    <Icon className="size-6" />
                     {count !== undefined && count > 0 && (
                         <span className="text-sm">{count}</span>
                     )}
