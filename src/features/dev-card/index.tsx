@@ -1,6 +1,7 @@
 'use client'
 import { FeedCard } from "@/components/customs/FeedCard";
 import { FlexLayout } from "@/components/customs/FlexLayout";
+import { FeedCardReport } from "@/components/customs/ReportCard";
 import { Button } from "@/components/ui/button";
 
 import { cardDataList } from "@/configs/common";
@@ -11,8 +12,8 @@ import { Settings2, ShieldCheck } from "lucide-react";
 export default function FeedCardList() {
     const isMobile = useIsMobile(1260);
     return (
-        <FlexLayout direction="col" align="center" justify="center" className="w-full h-full relative pt-28">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-8">
+        <FlexLayout direction="col" align="center" justify="center" className="w-full h-full relative pt-24">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-7">
                 <div className={cn("my-8 flex gap-x-2 absolute top-0", isMobile ? "" : "")}>
                     <Button
                         variant="ghost"
@@ -31,6 +32,7 @@ export default function FeedCardList() {
                 </div>
                 {cardDataList.map((cardData, index) => (
                     <FeedCard key={index} cardData={cardData} />
+                    // <FeedCardReport key={index} cardData={cardData} />
                 ))}
             </div>
         </FlexLayout>
