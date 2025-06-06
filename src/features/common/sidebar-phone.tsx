@@ -25,7 +25,7 @@ export default function TheSidebarPhone(props: Props) {
 	const isPhone = useIsMobile(656);
 
 	return (
-		<GridLayout className="!grid-cols-5 gap-0 w-[calc(100%-24px)] h-[60px] !text-muted-foreground bottom-4 place-items-center fixed bg-white dark:bg-background border border-gray-300 dark:border-gray-700 shadow-down-dark dark:shadow-down mx-auto left-1/2 -translate-x-1/2 rounded-[12px]">
+		<GridLayout className="!grid-cols-5 z-10 gap-0 w-[calc(100%-24px)] h-[60px] !text-muted-foreground bottom-4 place-items-center fixed bg-white dark:bg-background border border-gray-300 dark:border-gray-700 shadow-down-dark dark:shadow-down mx-auto left-1/2 -translate-x-1/2 rounded-[12px]">
 			<Link href={"#"} className="flex flex-col items-center justify-center w-full px-[8px] gap-1 group dark:hover:text-white">
 				<Home strokeWidth={1.3} className="w-7 h-7 text-gray-600 dark:group-hover:text-white transition-all" />
 				<span className="text-xs font-light text-">Home</span>
