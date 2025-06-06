@@ -65,9 +65,9 @@ function ButtonGroupItem({
                 children
             ) : (
                 <>
-                    <Icon className="size-6" />
+                    <Icon className="size-6" strokeWidth={2} />
                     {count !== undefined && count > 0 && (
-                        <span className="text-sm">{count}</span>
+                        <span className="text-sm" >{count}</span>
                     )}
                 </>
             )}
