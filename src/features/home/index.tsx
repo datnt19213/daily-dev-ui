@@ -68,7 +68,7 @@ export const HomePage = () => {
 						direction="row"
 						justify="start"
 						align="center"
-						className="w-full gap-3 hidden md:!flex col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 2xl:col-span-5 3xl:col-span-6"
+						className="w-full gap-3 hidden md:!flex col-span-1  lg:col-span-3 xl:col-span-4 2xl:col-span-5 3xl:col-span-6"
 					>
 						<Button
 							variant="ghost"

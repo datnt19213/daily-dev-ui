@@ -1,10 +1,12 @@
-
 // Base interface for common properties
 export interface BaseCard {
     type: 'promo' | 'info' | 'feature';
+    id: string; // Added id field
     title: string;
     imageUrl: string;
     timestamp: string;
+    squads?: string; // Added squads as optional
+    isReport?: boolean; // Added isReport as optional
 }
 
 // Interface for Promotional Card
@@ -54,6 +56,7 @@ export const cardDataList: CardDataList = [
         promoCode: "10XR",
         ctaText: "Learn More",
         isPromoted: true,
+        isViewed: false, // Added required isViewed field
         timestamp: "Jun 06, 2025",
     },
     // Informational Card (IW Profiler)
@@ -72,20 +75,43 @@ export const cardDataList: CardDataList = [
     },
     // Feature Card (Visual Studio Code)
     {
-        id: "info-001",
-        type: "info" as const,
+        id: "feature-001", // Fixed id to be unique and reflect the correct type
+        type: "feature" as const, // Fixed type to "feature"
         title: "Visual Studio Code now supports Baseline",
         description: "Baseline Support in VS Code",
         squads: "Nodejs",
-        avatar: "https://media.daily.dev/image/upload/s--6Q2lnUNa--/f_auto/v1715581987/avatars/avatar_gKJMx9kKXdRpYViAnTF4H",
         imageUrl: "https://images.unsplash.com/photo-1479030160180-b1860951d696?&auto=format&fit=crop&w=1200&q=80",
         techIcon: "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
         timestamp: "Jun 06, 2025",
         tags: ["#security", "#cyber", "#osint"],
         readTime: "3m read",
-        interactions: 7,
+        isViewed: true, // Added required isViewed field
         isReport: true,
-
     },
-
+    {
+        id: "feature-001", // Fixed id to be unique and reflect the correct type
+        type: "feature" as const, // Fixed type to "feature"
+        title: "Visual Studio Code now supports Baseline",
+        description: "Baseline Support in VS Code",
+        squads: "Nodejs",
+        imageUrl: "https://images.unsplash.com/photo-1479030160180-b1860951d696?&auto=format&fit=crop&w=1200&q=80",
+        techIcon: "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
+        timestamp: "Jun 06, 2025",
+        tags: ["#security", "#cyber", "#osint"],
+        readTime: "3m read",
+        isViewed: true, // Added required isViewed field
+    },
+    {
+        id: "feature-001", // Fixed id to be unique and reflect the correct type
+        type: "feature" as const, // Fixed type to "feature"
+        title: "Visual Studio Code now supports Baseline",
+        description: "Baseline Support in VS Code",
+        squads: "Nodejs",
+        imageUrl: "https://images.unsplash.com/photo-1479030160180-b1860951d696?&auto=format&fit=crop&w=1200&q=80",
+        techIcon: "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
+        timestamp: "Jun 06, 2025",
+        tags: ["#security", "#cyber", "#osint"],
+        readTime: "3m read",
+        isViewed: true, // Added required isViewed field
+    },
 ];

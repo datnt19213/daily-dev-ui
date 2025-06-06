@@ -8,9 +8,10 @@ import Image from "./Image";
 import { BookmarkPlus, EllipsisVertical, ExternalLink, Link, MessageSquareText, Repeat, X } from "lucide-react";
 import { ButtonGroup, ButtonGroupItem } from "./ButtonGroup";
 import { FeedCardReport } from "./ReportCard";
+import { RelevantCard } from "./RelevantCard";
 
 interface CardData {
-    type: "feature" | "promo" | "info"; // Added "squad" type
+    type: "feature" | "promo" | "info";
     id: string;
     title?: string;
     description?: string;
@@ -29,157 +30,24 @@ interface CardData {
     squads?: string;
 }
 
-// Squad Card Header
-function SquadCardHeader({ cardData }: { cardData: CardData }) {
-    const { techIcon, squads } = cardData;
-    const [isFollowing, setIsFollowing] = useState(false);
 
-    const handleFollowToggle = () => {
-        setIsFollowing(!isFollowing);
-    };
-
-    return (
-        <CardHeader className="flex flex-row items-center justify-between px-5">
-            <div className="flex items-center gap-3">
-                {techIcon && (
-                    <Avatar className="size-8">
-                        <AvatarImage src={techIcon} alt="Squad icon" />
-                    </Avatar>
-                )}
-                <div className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                    {squads || "Daily Tech"}
-                </div>
-            </div>
-            <Button
-                variant="outline"
-                size="sm"
-                className={isFollowing ? "text-foreground/70 border-foreground/30" : "text-blue-600 border-blue-600"}
-                onClick={handleFollowToggle}
-            >
-                {isFollowing ? "Following" : "Follow"}
-            </Button>
-        </CardHeader>
-    );
-}
-
-// Squad Card Body
-function SquadCardBody({ cardData }: { cardData: CardData }) {
-    const { tags } = cardData;
-    const tagContainerRef = useRef<HTMLDivElement>(null);
-    const [remainingTagsCount, setRemainingTagsCount] = useState(0);
-
-    useEffect(() => {
-        if (tagContainerRef.current && tags) {
-            const container = tagContainerRef.current;
-            const tagsElements = container.getElementsByTagName("button");
-            let visibleCount = 0;
-
-            for (let i = 0; i < tagsElements.length; i++) {
-                const tag = tagsElements[i];
-                const isOverflowing = tag.offsetTop > container.offsetTop;
-                if (isOverflowing) break;
-                visibleCount++;
-            }
-
-            if (visibleCount < tagsElements.length) {
-                setRemainingTagsCount(tagsElements.length - visibleCount + 1);
-            } else {
-                setRemainingTagsCount(0);
-            }
-        }
-    }, [tags]);
-
-    const visibleTags = tags ? tags.slice(0, tags.length - remainingTagsCount) : [];
-
-    return (
-        <CardContent className="spacy-b-0 mb-0 px-5 mt-2">
-            {tags && tags.length > 0 && (
-                <div ref={tagContainerRef} className="flex flex-wrap gap-2">
-                    {visibleTags.map((tag, index) => (
-                        <Button
-                            key={index}
-                            variant="outline"
-                            className="text-xs h-6 font-normal !rounded-sm text-foreground dark:text-foreground border-foreground/30 dark:border-foreground px-3 py-1 whitespace-nowrap"
-                            disabled
-                        >
-                            #{tag.toLocaleLowerCase()}
-                        </Button>
-                    ))}
-                    {remainingTagsCount > 0 && (
-                        <Button
-                            variant="outline"
-                            className="text-xs h-6 font-normal !rounded-sm text-foreground dark:text-foreground border-foreground dark:border-foreground px-3 py-1 whitespace-nowrap"
-                            disabled
-                        >
-                            +{remainingTagsCount}
-                        </Button>
-                    )}
-                </div>
-            )}
-        </CardContent>
-    );
-}
-
-// Squad Card Footer
-function SquadCardFooter({ cardData }: { cardData: CardData }) {
-    const { timestamp } = cardData;
-    const [isFollowing, setIsFollowing] = useState(false);
-
-    const handleFollowToggle = () => {
-        setIsFollowing(!isFollowing);
-    };
-
-    return (
-        <CardFooter className="flex flex-col items-start px-3 mt-2 gap-y-2">
-            <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 px-1">
-                {timestamp && <span>{timestamp}</span>}
-            </div>
-            <div className="w-full">
-                <Button
-                    variant="default"
-                    size="lg"
-                    className={isFollowing ? "w-full bg-foreground/10 text-foreground/70 hover:bg-foreground/20" : "w-full bg-blue-600 text-white hover:bg-blue-700"}
-                    onClick={handleFollowToggle}
-                >
-                    {isFollowing ? "Following" : "Follow Squad"}
-                </Button>
-            </div>
-        </CardFooter>
-    );
-}
-
-function SquadCard({ cardData }: { cardData: CardData }) {
-    return (
-        <Card
-            className="w-full lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
-        >
-            <div className="flex flex-col justify-between h-full">
-                <div>
-                    <SquadCardHeader cardData={cardData} />
-                    <SquadCardBody cardData={cardData} />
-                </div>
-                <SquadCardFooter cardData={cardData} />
-            </div>
-        </Card>
-    );
-}
 
 function FeedCard({ cardData }: { cardData: CardData }) {
-    const { isPromoted, isReport, type } = cardData;
+    // const { isPromoted, isReport, type } = cardData;
 
-    if (type === "feature") {
-        return <SquadCard cardData={cardData} />;
+    if (cardData.type === "feature") {
+        return <RelevantCard cardData={cardData} />;
     }
 
     return (
         <>
-            {!isReport ? (
+            {!cardData.isReport ? (
                 <Card
                     className="w-full lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
                 >
                     <div className="flex flex-col justify-between h-full">
                         <div>
-                            {!isPromoted && <FeedCardHeader cardData={cardData} />}
+                            {!cardData.isPromoted && <FeedCardHeader cardData={cardData} />}
                             <FeedCardBody cardData={cardData} />
                         </div>
                         <FeedCardFooter cardData={cardData} />
@@ -192,7 +60,6 @@ function FeedCard({ cardData }: { cardData: CardData }) {
     );
 }
 
-// Existing FeedCard sub-components (unchanged)
 function FeedCardHeader({ cardData }: { cardData: CardData }) {
     const { avatar, techIcon, ctaText } = cardData;
 
@@ -417,4 +284,4 @@ function PromoteCardFooter() {
     );
 }
 
-export { FeedCard, FeedCardHeader, FeedCardBody, FeedCardFooter, SquadCard, SquadCardHeader, SquadCardBody, SquadCardFooter };
+export { FeedCard, FeedCardHeader, FeedCardBody, FeedCardFooter, }
