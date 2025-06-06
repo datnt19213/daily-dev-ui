@@ -34,7 +34,10 @@ const LayoutContext = createContext<LayoutContextType>({
 
 interface SectionBase {
 	children: ReactNode;
-	scroll?: boolean;
+	scroll?: {
+		x?: boolean;
+		y?: boolean;
+	};
 	grow?: boolean;
 	shrink?: boolean;
 	minSize?: string;
@@ -87,7 +90,8 @@ const getClass = (section: SectionBase, isVertical: boolean) =>
 		section.className,
 		section.grow && "flex-1",
 		section.shrink && "shrink-0",
-		section.scroll ? "overflow-auto" : "overflow-hidden",
+		section.scroll?.x ? "overflow-x-auto" : "overflow-x-hidden",
+		section.scroll?.y ? "overflow-y-auto" : "overflow-y-hidden",
 		section.sticky &&
 		(isVertical ? "sticky top-0 z-10 bg-inherit" : "sticky left-0 z-10 bg-inherit"),
 		section.collapsible && section.collapsed && isVertical && " h-fit",

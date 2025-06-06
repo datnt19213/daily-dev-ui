@@ -1,20 +1,15 @@
 "use client";
-import React from 'react';
+import React from "react";
 
-import {
-  LucideBell,
-  LucideFlame,
-  LucideSparkle,
-  LucideWalletMinimal,
-  LucideZap,
-} from 'lucide-react';
-import Link from 'next/link';
+import {LucideBell, LucideFlame, LucideSparkle, LucideWalletMinimal, LucideZap} from "lucide-react";
+import Link from "next/link";
 
-import { DailyButton } from '@/components/customs/DailyButton';
-import { FlexLayout } from '@/components/customs/FlexLayout';
-import Image from '@/components/customs/Image';
-import { SearchBar } from '@/components/customs/SearchBar';
-import { useIsMobile } from '@/hooks/common/useMobile';
+import {DailyButton} from "@/components/customs/DailyButton";
+import {FlexLayout} from "@/components/customs/FlexLayout";
+import Image from "@/components/customs/Image";
+import {SearchBar} from "@/components/customs/SearchBar";
+import {useIsMobile} from "@/hooks/common/useMobile";
+import Avartar from "./components/avartar";
 
 const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
@@ -25,25 +20,37 @@ const Header = () => {
 		<FlexLayout
 			style={{
 				height: isMobile ? "56px" : "64px",
-        zIndex: isMobile ? 1 : 10
+				zIndex: isMobile ? 1 : 10,
 			}}
 			justify="between"
 			align="center"
 			className="border-b bg-white dark:bg-background absolute top-0 left-0 border-gray-300 dark:border-gray-700 w-full px-4"
 		>
-				<Link href="/" className="flex items-center justify-start min-w-[105px] w-fit lg:w-[400px]">
-					<Image src={sampleLogo} alt="logo" className="h-[38px]  w-fit object-contain overflow-hidden" />
+			<div className="flex items-center justify-start min-w-[105px] w-fit lg:w-[400px]">
+				<Link href="/" className="flex items-center justify-start">
+					<Image
+						src={sampleLogo}
+						alt="logo"
+						className="h-[38px]  w-fit object-contain overflow-hidden"
+					/>
 				</Link>
-				<FlexLayout direction="row" align="start" className="relative max-w-[560px] h-12 w-full lg:mx-auto">
-					<SearchBar placeholder="Search Daily.dev" onSearch={() => Promise.resolve([])} />
-				</FlexLayout>
+			</div>
+			<FlexLayout
+				direction="row"
+				align="start"
+				className="relative max-w-[560px] h-12 w-full lg:mx-auto"
+			>
+				<SearchBar placeholder="Search Daily.dev" onSearch={() => Promise.resolve([])} />
+			</FlexLayout>
 			<FlexLayout direction="row" align="center" className="max-w-fit gap-3 w-full">
 				<DailyButton
 					variant="primary"
 					className="!bg-[#15CE5C] min-w-fit h-10 flex items-center justify-center hover:shadow-down-greeen"
 				>
 					<LucideSparkle strokeWidth={1.5} className="min-w-7 h-7 text-black" />
-					<span className="text-black font-semibold text-[15px] flex items-center ">Level Up<span className='hidden xl:inline-block'>&nbsp;with Plus</span> </span>
+					<span className="text-black font-semibold text-[15px] flex items-center ">
+						Level Up<span className="hidden xl:inline-block">&nbsp;with Plus</span>{" "}
+					</span>
 				</DailyButton>
 				<DailyButton variant="secondary" size="icon" className="min-w-10 h-10 border-none">
 					<LucideBell className="min-w-7 h-7 text-gray-500" strokeWidth={1.5} />
@@ -67,18 +74,7 @@ const Header = () => {
 						<LucideWalletMinimal className="!size-5 !text-chart-4" />
 						<span className="text-chart-4 font-bold pt-1.5 text-[15px]">5</span>
 					</DailyButton>
-					<DailyButton
-						variant="ghost"
-						className=" !w-fit flex items-center justify-center hover:!bg-transparent pl-2 !pr-0"
-					>
-						<LucideZap className="!size-5 !text-primary" />
-						<span className="text-primary font-bold pt-1.5 text-[15px]">5</span>
-						<Image
-							src={sampleLogo}
-							alt="logo"
-							className="!size-8 w-fit object-contain rounded-[8px] border border-gray-200"
-						/>
-					</DailyButton>
+					<Avartar src={sampleLogo} type="base" />
 				</FlexLayout>
 			</FlexLayout>
 		</FlexLayout>
