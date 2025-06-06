@@ -1,13 +1,21 @@
-import * as React from "react";
-import { useRef, useEffect, useState } from "react";
-import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
-import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
-import { Button } from "@/components/ui/button";
-import { AspectRatio } from "../ui/aspect-ratio";
-import Image from "./Image";
-import { BookmarkPlus, EllipsisVertical, ExternalLink, Link, MessageSquareText, Repeat, X, ChevronUp, ChevronDown, ArrowBigUp, ArrowBigDown } from "lucide-react";
-import { ButtonGroup, ButtonGroupItem } from "./ButtonGroup";
-import { FeedCardReport } from "./ReportCard";
+import * as React from 'react';
+import { useState } from 'react';
+
+import {
+  ArrowBigDown,
+  ArrowBigUp,
+  X,
+} from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+} from '@/components/ui/card';
+
+import { AspectRatio } from '../ui/aspect-ratio';
+import Image from './Image';
 
 interface CardData {
     type: "feature" | "promo" | "info";
@@ -96,7 +104,7 @@ function RelevantCard({ cardData }: { cardData: CardData }) {
 
     return (
         <Card
-            className="w-full lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
+            className="w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
         >
             <div className="w-full max-w-sm mx-auto flex flex-col content-between justify-between h-full">
                 <RelevantCardHeader cardData={cardData} />
@@ -107,5 +115,4 @@ function RelevantCard({ cardData }: { cardData: CardData }) {
     );
 }
 
-
-export { RelevantCard, RelevantCardHeader, RelevantCardBody };
+export { RelevantCard, RelevantCardBody, RelevantCardHeader };

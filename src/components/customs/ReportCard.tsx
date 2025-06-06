@@ -1,10 +1,19 @@
-import * as React from "react";
-import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
-import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
-import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import * as React from 'react';
 
+import { X } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+import {
+  Avatar,
+  AvatarImage,
+} from '@radix-ui/react-avatar';
 
 interface CardData {
     type: "feature" | "promo" | "info";
@@ -112,7 +121,7 @@ function FeedReportFooter() {
 function FeedCardReport({ cardData }: { cardData: CardData }) {
     return (
         <Card
-            className="w-full lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
+            className="w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
         >
             <div className="flex flex-col justify-between h-full">
                 <div>
@@ -127,4 +136,4 @@ function FeedCardReport({ cardData }: { cardData: CardData }) {
     )
 }
 
-export { FeedCardReport, FeedReportFooter, FeedReportBody, FeedReportHeader }
+export { FeedCardReport, FeedReportBody, FeedReportFooter, FeedReportHeader };

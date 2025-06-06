@@ -16,6 +16,7 @@ import {
   cardDataList,
   CardDataList,
 } from '@/configs/common';
+import { cn } from '@/lib/utils';
 import PageContainer from '@/providers/page-container';
 import { useWrapperRefStore } from '@/store/state/wrapper';
 import { useItemsForRows } from '@/utils/itemsInRows';
@@ -29,36 +30,47 @@ const breakpoints = [
 	{minWidth: 1908, columns: 5},
 	{minWidth: 2216, columns: 6},
 ];
-export const HomePage = () => {
-	const [items, setItems] = React.useState<CardDataList>([
-		...cardDataList,
-		...cardDataList,
-		...cardDataList,
-		...cardDataList,
-	]);
 
-	const itemCount = useItemsForRows(breakpoints, 2, 200);
+const NUMBER_ITEMS = 2;
+
+export const HomePage = () => {
+	const itemCount = useItemsForRows(breakpoints, NUMBER_ITEMS, 200);
+	const [items, setItems] = React.useState<CardDataList>([]);
 
 	const [isLoading, setIsLoading] = React.useState(false);
 	const [hasMore, setHasMore] = React.useState(true);
 	const {containerRef} = useWrapperRefStore();
 
-
 	const loadMore = () => {
 		setIsLoading(true);
+		const listUpdate = () => {
+			let data = [];
+			for (let i = 0; i < NUMBER_ITEMS; i++) {
+				const randomIndex = Math.floor(Math.random() * cardDataList.length);
+				data.push(cardDataList[randomIndex]);
+			}
+			return data;
+		}
 		setTimeout(() => {
 			setItems((prev) => {
-				const updated = [...prev, ...cardDataList.slice(0, itemCount)];
+				
 
-				if (items.length >= 100) {
+				if (prev.length >= 100) {
 					setHasMore(false);
+					return prev;
 				}
+				
 
-				return updated;
+
+				return [...prev, ...(cardDataList.length > NUMBER_ITEMS ? cardDataList.slice(0, NUMBER_ITEMS) : listUpdate())];
 			});
 			setIsLoading(false);
 		}, 0);
 	};
+
+	useEffect(() => {
+		loadMore();
+	}, []);
 
 	useEffect(() => {
 		const el = containerRef?.current;
@@ -86,39 +98,34 @@ export const HomePage = () => {
 				justify="start"
 				className="w-full relative pt-4 md:pt-5 gap-3 pb-5 px-1 md:px-10"
 			>
-				<GridLayout
-					className="w-fit gap-8"
-					breakpoints={[
-						{minWidth: 0, columns: 1},
-						{minWidth: 656, columns: 1},
-						{minWidth: 1020, columns: 2},
-						{minWidth: 1260, columns: 3},
-						{minWidth: 1600, columns: 4},
-						{minWidth: 1908, columns: 5},
-						{minWidth: 2216, columns: 6},
-					]}
+				<FlexLayout
+					direction="row"
+					justify="start"
+					align="center"
+					className="w-full gap-3 hidden md:!flex col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 2xl:col-span-5 3xl:col-span-6"
 				>
-					<FlexLayout
-						direction="row"
-						justify="start"
-						align="center"
-						className="w-full gap-3 hidden md:!flex col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 2xl:col-span-5 3xl:col-span-6"
+					<Button
+						variant="ghost"
+						size="lg"
+						className="bg-foreground/8 text-foreground/60 dark:hover:bg-foreground/20 font-bold text-md dark:hover:text-foreground hover:bg-foreground/15 hover:text-foreground"
 					>
-						<Button
-							variant="ghost"
-							size="lg"
-							className="bg-foreground/8 text-foreground/60 dark:hover:bg-foreground/20 font-bold text-md dark:hover:text-foreground hover:bg-foreground/15 hover:text-foreground"
-						>
-							<Settings2 strokeWidth={1.8} className="size-6" /> Feed settings
-						</Button>
-						<Button
-							variant="ghost"
-							size="icon"
-							className="bg-foreground/8 text-foreground/60 dark:hover:text-foreground dark:hover:bg-foreground/20 hover:bg-foreground/15 font-bold text-md size-10 hover:text-foreground"
-						>
-							<ShieldCheck strokeWidth={1.8} className="size-7" />
-						</Button>
-					</FlexLayout>
+						<Settings2 strokeWidth={1.8} className="size-6" /> Feed settings
+					</Button>
+					<Button
+						variant="ghost"
+						size="icon"
+						className="bg-foreground/8 text-foreground/60 dark:hover:text-foreground dark:hover:bg-foreground/20 hover:bg-foreground/15 font-bold text-md size-10 hover:text-foreground"
+					>
+						<ShieldCheck strokeWidth={1.8} className="size-7" />
+					</Button>
+				</FlexLayout>
+				<GridLayout
+					breakpoints={breakpoints}
+					className={cn(
+						"w-full !flex !flex-col md:!grid md:w-fit gap-8",
+						items.length === 0 && "w-full"
+					)}
+				>
 					{items.map((cardData, index) => (
 						<FeedCard key={index} cardData={cardData} />
 					))}
@@ -132,23 +139,19 @@ export const HomePage = () => {
 						position="at-last"
 						loader={
 							<GridLayout
-								breakpoints={[
-									{minWidth: 0, columns: 1},
-									{minWidth: 656, columns: 1},
-									{minWidth: 1020, columns: 2},
-									{minWidth: 1260, columns: 3},
-									{minWidth: 1600, columns: 4},
-									{minWidth: 1908, columns: 5},
-									{minWidth: 2216, columns: 6},
-								]}
-								className="w-full gap-8"
+								breakpoints={breakpoints}
+								className="w-full !flex !flex-col md:!grid md:w-fit gap-8"
 							>
 								{Array.from({length: itemCount}).map((_, index) => (
 									<SkeletonCard key={index} />
 								))}
 							</GridLayout>
 						}
-						endMessage={<div className="text-gray-400 mt-2 font-bold flex items-center justify-center h-[100px]">No more data</div>}
+						endMessage={
+							<div className="text-gray-400 mt-2 font-bold flex items-center justify-center h-[100px]">
+								No more data
+							</div>
+						}
 						triggerType={"scroll"}
 					/>
 				</GridLayout>
