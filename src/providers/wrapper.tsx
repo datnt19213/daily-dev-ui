@@ -1,7 +1,10 @@
 "use client";
 import React from 'react';
 
+import { useTheme } from 'next-themes';
+
 import { SmartLayout } from '@/components/customs/SmartLayout';
+import { Button } from '@/components/ui/button';
 import Header from '@/features/common/header';
 import HeaderMobile from '@/features/common/header-mobile';
 import TheSidebar from '@/features/common/sidebar';
@@ -9,9 +12,6 @@ import TheSidebarMobile from '@/features/common/sidebar-mobile';
 import TheSidebarPhone from '@/features/common/sidebar-phone';
 import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
-import { useThemeStore } from '@/store/state';
-import { Button } from '@/components/ui/button';
-import { useTheme } from 'next-themes';
 
 interface Props {
 	children: React.ReactNode;
@@ -42,7 +42,9 @@ export const Wrapper: React.FC<Props> = ({children, className}) => {
 						{!isSwap && <TheSidebar isCollapsed={isMobile} />}
 					</SmartLayout.Header>
 				)}
-				<SmartLayout.Body scroll className={cn("w-full")}>
+				<SmartLayout.Body scroll={{
+					y: true
+				}} className={cn("w-full")}>
 					{isPhone && <TheSidebarPhone />}
 					{isSwap && <HeaderMobile />}
 					{children}

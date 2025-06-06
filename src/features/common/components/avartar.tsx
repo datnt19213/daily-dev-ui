@@ -1,0 +1,36 @@
+import {DailyButton} from "@/components/customs/DailyButton";
+import React from "react";
+import Image from "@/components/customs/Image";
+import {LucideZap} from "lucide-react";
+
+type Props = {
+	src: string;
+	type: "base" | "mobile";
+};
+const Avartar: React.FC<Props> = ({src, type}) => {
+	if (type === "base")
+		return (
+			<DailyButton
+				variant="ghost"
+				className=" !w-fit flex items-center justify-center hover:!bg-transparent pl-2 !pr-0"
+			>
+				<LucideZap className="!size-5 !text-primary" />
+				<span className="text-primary font-bold pt-1.5 text-[15px]">5</span>
+				<Image
+					src={src}
+					alt="logo"
+					className="!size-8 w-fit object-contain rounded-[8px] border border-gray-200"
+				/>
+			</DailyButton>
+		);
+	if (type === "mobile")
+		return (
+			<Image
+				src={src}
+				alt="logo"
+				className="!size-8 w-fit object-contain rounded-[8px] border border-gray-200"
+			/>
+		);
+};
+
+export default Avartar;
