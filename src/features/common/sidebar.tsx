@@ -1,65 +1,109 @@
 "use client";
 
-import * as React from 'react';
+import * as React from "react";
 
 import {
-  Bookmark,
-  ChevronDown,
-  Clock,
-  Compass,
-  FolderPlus,
-  Globe,
-  Hash,
-  History,
-  LinkIcon,
-  MessageSquare,
-  Plus,
-  Search,
-  SidebarClose,
-  SidebarOpen,
-  Trophy,
-  UserPlus,
-  Users,
-} from 'lucide-react';
-import Link from 'next/link';
+	Bookmark,
+	ChevronDown,
+	Clock,
+	Compass,
+	FolderPlus,
+	Globe,
+	Hash,
+	History,
+	LinkIcon,
+	MessageSquare,
+	Plus,
+	Search,
+	SidebarClose,
+	SidebarOpen,
+	Trophy,
+	UserPlus,
+	Users,
+} from "lucide-react";
+import Link from "next/link";
 
-import { DailyButton } from '@/components/customs/DailyButton';
-import { FlexLayout } from '@/components/customs/FlexLayout';
-import Image from '@/components/customs/Image';
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible';
-import { Sidebar } from '@/components/ui/sidebar';
-import { cn } from '@/lib/utils';
-import { useSidebarStore } from '@/store/state';
+import {DailyButton} from "@/components/customs/DailyButton";
+import {FlexLayout} from "@/components/customs/FlexLayout";
+import Image from "@/components/customs/Image";
+import {Collapsible, CollapsibleContent, CollapsibleTrigger} from "@/components/ui/collapsible";
+import {Sidebar} from "@/components/ui/sidebar";
+import {cn} from "@/lib/utils";
+import {useSidebarStore} from "@/store/state";
 
 const sampleUser = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 const mainNavItems = [
 	{title: "My feed", icon: sampleUser, url: "#"},
-	{title: "Following", icon: <Users strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
-	{title: "Explore", icon: <Compass strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
-	{title: "History", icon: <History strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{
+		title: "Following",
+		icon: <Users strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
+	{
+		title: "Explore",
+		icon: <Compass strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
+	{
+		title: "History",
+		icon: <History strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
 ];
 
-const customFeedsItems: ItemSidebar[] = [{title: "Custom feed", icon: <Plus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"}];
+const customFeedsItems: ItemSidebar[] = [
+	{
+		title: "Custom feed",
+		icon: <Plus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
+];
 
-const networkItems: ItemSidebar[] = [{title: "Find Squads", icon: <Search strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"}];
+const networkItems: ItemSidebar[] = [
+	{
+		title: "Find Squads",
+		icon: <Search strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
+];
 
 const bookmarksItems: ItemSidebar[] = [
-	{title: "Quick saves", icon: <Bookmark strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
-	{title: "Read it later", icon: <Clock strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
-	{title: "New folder", icon: <FolderPlus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{
+		title: "Quick saves",
+		icon: <Bookmark strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
+	{
+		title: "Read it later",
+		icon: <Clock strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
+	{
+		title: "New folder",
+		icon: <FolderPlus strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
 ];
 
 const discoverItems: ItemSidebar[] = [
-	{title: "Tags", icon: <Hash strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
-	{title: "Sources", icon: <Globe strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
-	{title: "Leaderboard", icon: <Trophy strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
-	{title: "Discussions", icon: <MessageSquare strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
-	{title: "Submit a link", icon: <LinkIcon strokeWidth={1.5} className="w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "Tags", icon: <Hash strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "Sources", icon: <Globe strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "#"},
+	{
+		title: "Leaderboard",
+		icon: <Trophy strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
+	{
+		title: "Discussions",
+		icon: <MessageSquare strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
+	{
+		title: "Submit a link",
+		icon: <LinkIcon strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		url: "#",
+	},
 ];
 
 type ItemSidebar = {
@@ -76,12 +120,12 @@ export default function TheSidebar(props: Props) {
 	const {isOpen, open, close} = useSidebarStore();
 	const {isCollapsed} = props;
 	React.useEffect(() => {
-		if(isCollapsed) {
+		if (isCollapsed) {
 			close();
-		}else {
+		} else {
 			open();
 		}
-	},[isCollapsed])
+	}, [isCollapsed]);
 	return (
 		<FlexLayout
 			style={{
@@ -90,10 +134,14 @@ export default function TheSidebar(props: Props) {
 				paddingTop: isCollapsed ? "64px" : "0",
 			}}
 			direction="col"
-			className={cn("w-full", isCollapsed || !isCollapsed && "animate-in fade-in-0 slide-in-from-bottom-0")}
+			align="start"
+			className={cn(
+				"w-full transition-all",
+				isCollapsed || (!isCollapsed && "animate-in fade-in-0 slide-in-from-bottom-0")
+			)}
 		>
 			<Header />
-			<FlexLayout direction="col" className="gap-5 w-full">
+			<FlexLayout direction="col" align="start" className="gap-5 w-full">
 				<NavGroup items={mainNavItems} />
 				<CollapseItems title="Custom feeds" items={customFeedsItems} />
 				<CollapseItems type="network" title="Network" items={networkItems} />
@@ -107,29 +155,56 @@ export default function TheSidebar(props: Props) {
 function Header() {
 	const {isOpen, toggle} = useSidebarStore();
 	return (
-		<FlexLayout direction="col" className={cn("w-full flex-nowrap gap-2 mb-4", isOpen ? "px-3" : "px-1")}>
+		<FlexLayout
+			direction="col"
+			align="start"
+			className={cn("w-full flex-nowrap gap-2 mb-4", isOpen ? "px-3" : "px-1")}
+		>
 			<FlexLayout
 				style={{
-					justifyContent: isOpen ? "space-between" : "center",
+					justifyContent: isOpen ? "space-between" : "start",
 				}}
 				direction="row"
 				align="center"
-				className="w-full h-12"
+				className={cn("w-full h-12")}
 			>
 				{isOpen && <h2 className="transition-all text-lg font-semibold">Menu</h2>}
 				{isOpen ? (
-					<DailyButton variant='ghost' size="icon" className='!rounded-[8px]' onClick={() => toggle()}>
+					<DailyButton
+						variant="ghost"
+						size="icon"
+						className={cn("!rounded-[8px]", !isOpen && "ml-0.5")}
+						onClick={() => toggle()}
+					>
 						<SidebarClose strokeWidth={1.5} className="w-5 h-5" />
 					</DailyButton>
 				) : (
-					<DailyButton variant="ghost" size="icon" className='!rounded-[8px]' onClick={() => toggle()}>
+					<DailyButton
+						variant="ghost"
+						size="icon"
+						className={cn("!rounded-[8px]", !isOpen && "ml-0.5")}
+						onClick={() => toggle()}
+					>
 						<SidebarOpen strokeWidth={1.5} className="w-5 h-5" />
 					</DailyButton>
 				)}
 			</FlexLayout>
-			<DailyButton variant='primary' className={cn("hover:!shadow-down dark:hover:!shadow-down-white !bg-black dark:!bg-white dark:text-black flex items-center gap-2 h-8", isOpen ? "w-full !pl-0" : "!size-8 !rounded-[8px] !p-0 aspect-square !pl-2")}>
+			<DailyButton
+				variant="primary"
+				className={cn(
+					"hover:!shadow-down dark:hover:!shadow-down-white !bg-black dark:!bg-white dark:text-black flex items-center gap-2 h-8",
+					isOpen ? "w-full !pl-0" : "ml-0.5 !size-8 !rounded-[8px] !p-0 aspect-square !pl-2"
+				)}
+			>
 				<Plus className={"w-5 h-5"} />
-				<span className={cn("w-0 text-[15px] pt-1 text-nowrap overflow-hidden font-bold", isOpen ? "w-fit" : "transition-all duration-500 delay-300 pt-0.5")}>Create Post</span>
+				<span
+					className={cn(
+						"w-0 text-[15px] pt-1 text-nowrap overflow-hidden font-bold",
+						isOpen ? "w-fit" : "transition-all duration-500 delay-300 pt-0.5"
+					)}
+				>
+					Create Post
+				</span>
 			</DailyButton>
 		</FlexLayout>
 	);
@@ -138,7 +213,7 @@ function Header() {
 function NavGroup({items}: {items: ItemSidebar[]}) {
 	const {isOpen, toggle} = useSidebarStore();
 	return (
-		<FlexLayout direction="col" className="w-full !font-medium !text-muted-foreground !text-sm">
+		<FlexLayout direction="col" align="start" className={cn("!font-medium !text-muted-foreground !text-sm", isOpen ? "w-full " : "w-fit ml-1.5")}>
 			{mainNavItems.map((item) => (
 				<Link
 					key={item.title}
@@ -173,48 +248,75 @@ function CollapseItems({
 	return (
 		<Collapsible defaultOpen>
 			{isOpen && (
-				<CollapsibleTrigger className='flex items-center justify-between px-3 w-full font-bold text-muted-foreground'>
-						<span>{title}</span>
-						<ChevronDown className="ml-auto h-4 w-4 transition-transform data-[state=open]:rotate-180" />
+				<CollapsibleTrigger className="flex items-center justify-between px-3 w-full font-bold text-muted-foreground">
+					<span className="text-nowrap">{title}</span>
+					<ChevronDown className="ml-auto h-4 w-4 transition-transform data-[state=open]:rotate-180" />
 				</CollapsibleTrigger>
 			)}
 			<CollapsibleContent>
-				<FlexLayout direction="col" className="w-full !font-medium !text-muted-foreground !text-sm">
+				<FlexLayout direction="col" align="start" className="w-full !font-medium !text-muted-foreground !text-sm">
 					{items.map((item) => (
 						<Link
 							key={item.title}
 							href={item.url}
 							className={cn(
-								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:hover:text-white dark:hover:bg-muted",
-								isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
+								"flex items-center gap-2  hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								isOpen
+									? " px-3 w-full"
+									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
 							)}
 						>
-							{item.icon}
-							{isOpen && <span>{item.title}</span>}
+							<div className="min-w-5 min-h-5 flex items-center justify-center">{item.icon}</div>
+							{isOpen && <div
+								className={cn(
+									"text-nowrap overflow-hidden",
+									isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
+								)}
+							>
+								{item.title}
+							</div>}
 						</Link>
 					))}
 					{type === "network" && (
 						<Link
 							href="#"
 							className={cn(
-								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:hover:text-white dark:hover:bg-muted",
-								isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
+								"flex items-center gap-2  hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								isOpen
+									? " px-3 w-full"
+									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
 							)}
 						>
-							<UserPlus strokeWidth={1.5} className="w-5 h-5" />
-							{isOpen && <span>New Squad</span>}
+							<div className="min-w-5 min-h-5 flex items-center justify-center"><UserPlus strokeWidth={1.8} className="!w-5 h-5 text-gray-600" /></div>
+							{isOpen && <div
+								className={cn(
+									"text-nowrap overflow-hidden",
+									isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
+								)}
+							>
+								New Squad
+							</div>}
 						</Link>
 					)}
 					{type === "bookmarks" && (
 						<Link
 							href="#"
 							className={cn(
-								"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:hover:text-white dark:hover:bg-muted",
-								isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
+								"flex items-center gap-2  hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								isOpen
+									? " px-3 w-full"
+									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
 							)}
 						>
-							<FolderPlus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />
-							{isOpen && <span>New Bookmark</span>}
+							<div className="min-w-5 min-h-5 flex items-center justify-center"><FolderPlus strokeWidth={1.5} className="!w-5 h-5 text-gray-600" /></div>
+							{isOpen && <div
+								className={cn(
+									"text-nowrap overflow-hidden",
+									isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
+								)}
+							>
+								New Bookmark
+							</div>}
 						</Link>
 					)}
 				</FlexLayout>
