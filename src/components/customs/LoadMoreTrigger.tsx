@@ -73,7 +73,7 @@ const LoadMoreTrigger: React.FC<LoadMoreTriggerProps> = ({
 
   if (triggerType === 'button') {
     return (
-      <div className={cn("flex flex-col items-center justify-center", className)}>
+      <div className={cn(className)}>
         {buttonLoadmore?.({isLoading, hasMore}) || <button
           onClick={onLoadMore}
           disabled={disabled || isLoading || !hasMore}
@@ -87,7 +87,7 @@ const LoadMoreTrigger: React.FC<LoadMoreTriggerProps> = ({
   }
 
   return (
-    <div className={cn("flex flex-col items-center justify-center", className)}>
+    <div className={cn(className)}>
       {isLoading && loader}
       {!hasMore && endMessage}
     </div>

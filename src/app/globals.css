@@ -4,6 +4,7 @@
 
 @plugin "tailwindcss-animate";
 @plugin "tailwind-scrollbar";
+@plugin "tailwindcss-animated";
 
 html, body {
   font-family: var(--font-svn-gilroy) !important;
@@ -242,6 +243,14 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }
+
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(300%);
+  }
+}
+
 
 /* @import "tailwindcss";
 @import "tw-animate-css";

@@ -1,8 +1,7 @@
 "use client";
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import {
-  Loader2,
   Settings2,
   ShieldCheck,
 } from 'lucide-react';
@@ -11,6 +10,7 @@ import { FeedCard } from '@/components/customs/FeedCard';
 import { FlexLayout } from '@/components/customs/FlexLayout';
 import { GridLayout } from '@/components/customs/GridLayout';
 import LoadMoreTrigger from '@/components/customs/LoadMoreTrigger';
+import { SkeletonCard } from '@/components/customs/SkeletonLoaders';
 import { Button } from '@/components/ui/button';
 import {
   cardDataList,
@@ -18,7 +18,17 @@ import {
 } from '@/configs/common';
 import PageContainer from '@/providers/page-container';
 import { useWrapperRefStore } from '@/store/state/wrapper';
+import { useItemsForRows } from '@/utils/itemsInRows';
 
+const breakpoints = [
+	{minWidth: 0, columns: 1},
+	{minWidth: 656, columns: 1},
+	{minWidth: 1020, columns: 2},
+	{minWidth: 1260, columns: 3},
+	{minWidth: 1600, columns: 4},
+	{minWidth: 1908, columns: 5},
+	{minWidth: 2216, columns: 6},
+];
 export const HomePage = () => {
 	const [items, setItems] = React.useState<CardDataList>([
 		...cardDataList,
@@ -26,23 +36,47 @@ export const HomePage = () => {
 		...cardDataList,
 		...cardDataList,
 	]);
+
+	const itemCount = useItemsForRows(breakpoints, 2, 200);
+
 	const [isLoading, setIsLoading] = React.useState(false);
 	const [hasMore, setHasMore] = React.useState(true);
 	const {containerRef} = useWrapperRefStore();
 
+
 	const loadMore = () => {
 		setIsLoading(true);
 		setTimeout(() => {
-			const newItems = [...cardDataList];
-			setItems((prev) => [...prev, ...newItems]);
+			setItems((prev) => {
+				const updated = [...prev, ...cardDataList.slice(0, itemCount)];
+
+				if (items.length >= 100) {
+					setHasMore(false);
+				}
+
+				return updated;
+			});
 			setIsLoading(false);
-			if (items.length + newItems.length >= 100) {
-				setHasMore(false);
-			}
-		}, 1000);
+		}, 0);
 	};
-	console.log(isLoading, hasMore);
-	console.log(containerRef?.current?.getBoundingClientRect().top);
+
+	useEffect(() => {
+		const el = containerRef?.current;
+		if (!el || !hasMore || isLoading) return;
+
+		const checkAndLoadMore = () => {
+			const hasVerticalScroll = el.scrollHeight > el.clientHeight;
+			if (!hasVerticalScroll) {
+				loadMore();
+			}
+		};
+
+		const timeout = setTimeout(() => {
+			checkAndLoadMore();
+		}, 300);
+
+		return () => clearTimeout(timeout);
+	}, [items.length, hasMore, isLoading, containerRef?.current]);
 
 	return (
 		<PageContainer>
@@ -92,11 +126,29 @@ export const HomePage = () => {
 						className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 2xl:col-span-5 3xl:col-span-6"
 						isLoading={isLoading}
 						hasMore={hasMore}
+						threshold={100}
 						containerRef={containerRef}
 						onLoadMore={() => loadMore()}
 						position="at-last"
-						loader={<Loader2 className="animate-spin" />}
-						endMessage={<p className="text-gray-400 mt-2">No more data</p>}
+						loader={
+							<GridLayout
+								breakpoints={[
+									{minWidth: 0, columns: 1},
+									{minWidth: 656, columns: 1},
+									{minWidth: 1020, columns: 2},
+									{minWidth: 1260, columns: 3},
+									{minWidth: 1600, columns: 4},
+									{minWidth: 1908, columns: 5},
+									{minWidth: 2216, columns: 6},
+								]}
+								className="w-full gap-8"
+							>
+								{Array.from({length: itemCount}).map((_, index) => (
+									<SkeletonCard key={index} />
+								))}
+							</GridLayout>
+						}
+						endMessage={<div className="text-gray-400 mt-2 font-bold flex items-center justify-center h-[100px]">No more data</div>}
 						triggerType={"scroll"}
 					/>
 				</GridLayout>

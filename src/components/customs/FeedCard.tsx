@@ -1,12 +1,36 @@
-import * as React from "react";
-import { useRef, useEffect, useState } from "react";
-import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
-import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
-import { Button } from "@/components/ui/button";
-import { AspectRatio } from "../ui/aspect-ratio";
-import Image from "./Image";
-import { BookmarkPlus, EllipsisVertical, ExternalLink, Link, MessageSquareText } from "lucide-react";
-import { ButtonGroup, ButtonGroupItem } from "./ButtonGroup";
+import * as React from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+
+import {
+  BookmarkPlus,
+  EllipsisVertical,
+  ExternalLink,
+  Link,
+  MessageSquareText,
+} from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from '@/components/ui/card';
+import {
+  Avatar,
+  AvatarImage,
+} from '@radix-ui/react-avatar';
+
+import { AspectRatio } from '../ui/aspect-ratio';
+import {
+  ButtonGroup,
+  ButtonGroupItem,
+} from './ButtonGroup';
+import Image from './Image';
 
 interface CardData {
     type: "feature" | "promo" | "info";
@@ -227,12 +251,12 @@ function FooterButtonGroup({ cardData }: { cardData: CardData }) {
         </div>
     );
 }
-function FeedCard({ cardData }: { cardData: CardData }) {
+function FeedCard({ cardData }: { cardData: CardData}) {
     const { isPromoted, isViewed } = cardData;
 
     return (
         <Card
-            className={`w-full lg:max-w-xs md:max-w-sm bg-background rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative ${isViewed ? "" : "bg-foreground/8"}`}
+            className={`w-full animate-fade-up lg:max-w-xs md:max-w-sm bg-background rounded-xl shadow-md hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative ${isViewed ? "" : "bg-foreground/8"}`}
         >
             <div className="flex flex-col justify-between content-between h-full">
                 {!isPromoted && <FeedCardHeader cardData={cardData} />}
@@ -243,4 +267,4 @@ function FeedCard({ cardData }: { cardData: CardData }) {
     );
 }
 
-export { FeedCard, FeedCardHeader, FeedCardBody, FeedCardFooter };
+export { FeedCard, FeedCardBody, FeedCardFooter, FeedCardHeader };
