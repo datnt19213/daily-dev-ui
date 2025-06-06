@@ -11,6 +11,7 @@ export const developers = [
         tech: "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
         topTags: ["React", "TypeScript", "Node.js"],
         rank: "Elite",
+        isViewed:true,
     },
     {
         name: "Jane Smith",
@@ -22,7 +23,7 @@ export const developers = [
         articlesRead: 28,
         avatar: "https://media.daily.dev/image/upload/s--6Q2lnUNa--/f_auto/v1715581987/avatars/avatar_gKJMx9kKXdRpYViAnTF4H",
         tech: "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
-        topTags: ["React", "Tailwind", "UI/UX"],
+        topTags: ["React", "Tailwind", "UI/UX","React", "Tailwind", "UI/UX"],
         rank: "Pro",
     }, {
         name: "John Doe",

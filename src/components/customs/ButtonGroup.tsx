@@ -9,7 +9,7 @@ function ButtonGroup({ className, ...props }: React.ComponentProps<"div">) {
     return (
         <div
             data-slot="button-group"
-            className={cn("flex items-center gap-1 bg-gray-300/30 rounded-lg", className)}
+            className={cn("flex items-center gap-1 bg-foreground/10 dark:brightness-250 rounded-lg", className)}
             {...props}
         />
     );
@@ -50,11 +50,11 @@ function ButtonGroupItem({
             data-slot={`button-group-item-${variant}`}
             className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
-                "flex items-center gap-1 text-muted-foreground font-semibold",
+                "flex items-center gap-1 text-muted-foreground font-bold",
                 {
-                    "hover:text-green-500 hover:bg-green-300/50 dark:hover:text-green-400": variant === "upvote",
-                    "text-green-500 dark:text-blue-400": active && variant === "upvote",
-                    "hover:text-red-500 hover:bg-red-300/50 dark:hover:text-red-400": variant === "downvote",
+                    "hover:text-green-500 hover:bg-green-300/50 dark:hover:text-green-400 dark:hover:bg-green-600/10": variant === "upvote",
+                    "text-green-500 dark:text-green-500": active && variant === "upvote",
+                    "hover:text-red-500 hover:bg-red-300/50 dark:hover:text-red-400 dark:hover:bg-red-600/10": variant === "downvote",
                     "text-red-500 dark:text-red-400": active && variant === "downvote",
                 },
                 className
