@@ -20,6 +20,7 @@ interface ButtonGroupItemProps extends React.ComponentProps<"button"> {
     variant?: "upvote" | "downvote";
     count?: number;
     active?: boolean;
+    isMobile?: boolean;
 }
 
 function ButtonGroupItem({
@@ -29,6 +30,7 @@ function ButtonGroupItem({
     count,
     active,
     children,
+    isMobile,
     ...props
 }: ButtonGroupItemProps) {
     const Comp = asChild ? Slot : "button";
@@ -50,7 +52,7 @@ function ButtonGroupItem({
             data-slot={`button-group-item-${variant}`}
             className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
-                "flex items-center gap-1 text-muted-foreground font-bold",
+                "flex items-center gap-1 text-foreground/80 font-bold",
                 {
                     "hover:text-green-500 hover:bg-green-300/50 dark:hover:text-green-400 dark:hover:bg-green-600/10": variant === "upvote",
                     "text-green-500 dark:text-green-500": active && variant === "upvote",
@@ -65,7 +67,7 @@ function ButtonGroupItem({
                 children
             ) : (
                 <>
-                    <Icon className="size-6" strokeWidth={2} />
+                    <Icon className={isMobile?"size-8":"size-6"} strokeWidth={2} />
                     {count !== undefined && count > 0 && (
                         <span className="text-sm" >{count}</span>
                     )}

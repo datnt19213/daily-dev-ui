@@ -8,6 +8,9 @@ import Image from "./Image";
 import { BookmarkPlus, EllipsisVertical, ExternalLink, Link, MessageSquareText, Repeat, X, ChevronUp, ChevronDown, ArrowBigUp, ArrowBigDown } from "lucide-react";
 import { ButtonGroup, ButtonGroupItem } from "./ButtonGroup";
 import { FeedCardReport } from "./ReportCard";
+import { FeedImageArea, FeedTitle } from "./FeedCard";
+import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/common/useMobile";
 
 interface CardData {
     type: "feature" | "promo" | "info";
@@ -30,18 +33,11 @@ interface CardData {
     subtitle?: string;
 }
 
-function RelevantCardHeader({ cardData }: { cardData: CardData }) {
-    const [isDismissed, setIsDismissed] = useState(false);
-
-    const handleDismiss = () => {
-        setIsDismissed(true);
-    };
-
-    if (isDismissed) return null;
+function RelevantCardHeader() {
 
     return (
-        <CardHeader className="flex flex-col items-start justify-between px-4 mb-6">
-            <div className="flex flex-col">
+        <CardHeader className="w-full flex flex-col items-start justify-between px-4 mb-6">
+            <div className="flex flex-col w-full ">
                 <div className="flex justify-between w-full">
                     <div className="text-lg font-bold">
                         Want to see more posts like this?
@@ -55,52 +51,46 @@ function RelevantCardHeader({ cardData }: { cardData: CardData }) {
             </div>
             <div className="flex gap-2 mt-3">
                 <Button variant="outline" className="!border-foreground/40 bg-background/50 text-foreground size-10 hover:!bg-foreground/10 hover:text-foreground" size="icon">
-                    <ArrowBigUp className="ưsize-6" />
+                    <ArrowBigUp className="size-6" />
                 </Button>
                 <Button variant="outline" className="!border-foreground/40 bg-background/50 text-foreground size-10 hover:!bg-foreground/10 hover:text-foreground" size="icon">
-                    <ArrowBigDown className="ưsize-6" />
+                    <ArrowBigDown className="size-6" />
                 </Button>
             </div>
         </CardHeader>
     );
 }
-
-function RelevantCardBody({ cardData }: { cardData: CardData }) {
-    const { title, subtitle, description } = cardData;
-
-    return (
-        <CardContent className="p-2 border-t border-foreground/10 rounded-xl">
-            <h3 className="font-semibold text-xl mb-2 px-2 line-clamp-2">
-                {title}
-            </h3>
-
-            {cardData.imageUrl && (
-                <AspectRatio ratio={15 / 8}>
-                    <Image
-                        src={cardData.imageUrl}
-                        alt={title || "Card image"}
-                        className="object-cover w-full h-full rounded-lg"
-                    />
-                </AspectRatio>
-            )}
-        </CardContent>
+const RelevantCardContent = ({ cardData, isMobile, isPhone }: { cardData: CardData; isMobile: boolean, isPhone: boolean }) => {
+    return isMobile ? (
+        <div className="flex flex-row gap-x-3 mt-3">
+            <div className={cn("flex flex-col mx-3 w-full justify-between", !cardData.imageUrl ? "" : "basis-2/3")}>
+                <div className="mb-2">
+                    <FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
+                </div>
+            </div>
+            {cardData.imageUrl && <div className="basis-1/3">
+                <FeedImageArea cardData={cardData} isMobile={isMobile} />
+            </div>}
+        </div>
+    ) : (
+        <>
+            <FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
+            <FeedImageArea cardData={cardData} isMobile={isMobile} />
+        </>
     );
-}
+};
 
 
-function RelevantCard({ cardData }: { cardData: CardData }) {
-    const [isDismissed, setIsDismissed] = useState(false);
-
-    if (isDismissed) return null;
-
-
+function RelevantCard({ cardData, isPhone, isMobile }: { cardData: CardData, isPhone: boolean, isMobile: boolean }) {
     return (
         <Card
-            className="w-full lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
+            className={cn("w-full lg:max-w-xs md:max-w-sm  group relative", isMobile ? "bg-background border-0 border-t !shadow-none" : "bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl")}
         >
-            <div className="w-full max-w-sm mx-auto flex flex-col content-between justify-between h-full">
-                <RelevantCardHeader cardData={cardData} />
-                <RelevantCardBody cardData={cardData} />
+            <div className="w-full mx-auto flex flex-col content-between justify-between h-full">
+                <RelevantCardHeader />
+                <CardContent className={cn("w-full p-2 border-t border-foreground/10 rounded-xl", isMobile ? "border-y" : "")}>
+                    <RelevantCardContent cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
+                </CardContent>
             </div>
         </Card>
 
@@ -108,4 +98,4 @@ function RelevantCard({ cardData }: { cardData: CardData }) {
 }
 
 
-export { RelevantCard, RelevantCardHeader, RelevantCardBody };
+export { RelevantCard, RelevantCardHeader };
