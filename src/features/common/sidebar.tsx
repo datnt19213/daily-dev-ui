@@ -1,35 +1,39 @@
 "use client";
 
-import * as React from "react";
+import * as React from 'react';
 
 import {
-	Bookmark,
-	ChevronDown,
-	Clock,
-	Compass,
-	FolderPlus,
-	Globe,
-	Hash,
-	History,
-	LinkIcon,
-	MessageSquare,
-	Plus,
-	Search,
-	SidebarClose,
-	SidebarOpen,
-	Trophy,
-	UserPlus,
-	Users,
-} from "lucide-react";
-import Link from "next/link";
+  Bookmark,
+  ChevronDown,
+  Clock,
+  Compass,
+  FolderPlus,
+  Globe,
+  Hash,
+  History,
+  LinkIcon,
+  MessageSquare,
+  Plus,
+  Search,
+  SidebarClose,
+  SidebarOpen,
+  Trophy,
+  UserPlus,
+  Users,
+} from 'lucide-react';
+import Link from 'next/link';
 
-import {DailyButton} from "@/components/customs/DailyButton";
-import {FlexLayout} from "@/components/customs/FlexLayout";
-import Image from "@/components/customs/Image";
-import {Collapsible, CollapsibleContent, CollapsibleTrigger} from "@/components/ui/collapsible";
-import {Sidebar} from "@/components/ui/sidebar";
-import {cn} from "@/lib/utils";
-import {useSidebarStore} from "@/store/state";
+import { DailyButton } from '@/components/customs/DailyButton';
+import { FlexLayout } from '@/components/customs/FlexLayout';
+import Image from '@/components/customs/Image';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { Sidebar } from '@/components/ui/sidebar';
+import { cn } from '@/lib/utils';
+import { useSidebarStore } from '@/store/state';
 
 const sampleUser = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
@@ -246,7 +250,7 @@ function CollapseItems({
 }) {
 	const {isOpen, toggle} = useSidebarStore();
 	return (
-		<Collapsible defaultOpen>
+		<Collapsible defaultOpen className='w-full'>
 			{isOpen && (
 				<CollapsibleTrigger className="flex items-center justify-between px-3 w-full font-bold text-muted-foreground">
 					<span className="text-nowrap">{title}</span>

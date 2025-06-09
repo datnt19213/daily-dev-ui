@@ -1,12 +1,19 @@
-import * as React from "react";
-import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
-import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
-import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { AspectRatio } from "@radix-ui/react-aspect-ratio";
-import { FeedTagList } from "./FeedCard";
+import * as React from 'react';
 
+import { X } from 'lucide-react';
+
+import {
+  Avatar,
+  AvatarImage,
+} from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 interface CardData {
     type: "feature" | "promo" | "info";
@@ -114,7 +121,7 @@ function FeedReportFooter() {
 function FeedCardReport({ cardData, setIsReport }: { cardData: CardData, setIsReport: React.Dispatch<React.SetStateAction<boolean>> }) {
     return (
         <Card
-            className="w-full lg:max-w-xs md:max-w-sm bg-background rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
+            className="w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm bg-background rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
         >
             <div className="flex flex-col justify-between h-full">
                 <div>
@@ -129,4 +136,4 @@ function FeedCardReport({ cardData, setIsReport }: { cardData: CardData, setIsRe
     )
 }
 
-export { FeedCardReport, FeedReportFooter, FeedReportBody, FeedReportHeader }
+export { FeedCardReport, FeedReportBody, FeedReportFooter, FeedReportHeader };

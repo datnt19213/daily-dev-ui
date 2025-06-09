@@ -1,16 +1,23 @@
-import * as React from "react";
-import { useRef, useEffect, useState } from "react";
-import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
-import { Avatar, AvatarImage } from "@radix-ui/react-avatar";
-import { Button } from "@/components/ui/button";
-import { AspectRatio } from "../ui/aspect-ratio";
-import Image from "./Image";
-import { BookmarkPlus, EllipsisVertical, ExternalLink, Link, MessageSquareText, Repeat, X, ChevronUp, ChevronDown, ArrowBigUp, ArrowBigDown } from "lucide-react";
-import { ButtonGroup, ButtonGroupItem } from "./ButtonGroup";
-import { FeedCardReport } from "./ReportCard";
-import { FeedImageArea, FeedTitle } from "./FeedCard";
-import { cn } from "@/lib/utils";
-import { useIsMobile } from "@/hooks/common/useMobile";
+import * as React from 'react';
+
+import {
+  ArrowBigDown,
+  ArrowBigUp,
+  X,
+} from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+} from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+
+import {
+  FeedImageArea,
+  FeedTitle,
+} from './FeedCard';
 
 interface CardData {
     type: "feature" | "promo" | "info";
@@ -84,7 +91,7 @@ const RelevantCardContent = ({ cardData, isMobile, isPhone }: { cardData: CardDa
 function RelevantCard({ cardData, isPhone, isMobile }: { cardData: CardData, isPhone: boolean, isMobile: boolean }) {
     return (
         <Card
-            className={cn("w-full lg:max-w-xs md:max-w-sm  group relative", isMobile ? "bg-background border-0 border-t !shadow-none" : "bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl")}
+            className={cn("w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm  group relative", isMobile ? "bg-background border-0 border-t !shadow-none" : "bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl")}
         >
             <div className="w-full mx-auto flex flex-col content-between justify-between h-full">
                 <RelevantCardHeader />
@@ -96,6 +103,5 @@ function RelevantCard({ cardData, isPhone, isMobile }: { cardData: CardData, isP
 
     );
 }
-
 
 export { RelevantCard, RelevantCardHeader };

@@ -75,7 +75,8 @@ export const cardDataList: CardDataList = [
         readTime: "7m read time",
         avatar: "https://media.daily.dev/image/upload/s--6Q2lnUNa--/f_auto/v1715581987/avatars/avatar_gKJMx9kKXdRpYViAnTF4H",
         interactions: 7,
-    }, {
+    }, 
+    {
         id: "info-001",
         type: "info" as const,
         techIcon: "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
@@ -133,4 +134,17 @@ export const cardDataList: CardDataList = [
         readTime: "3m read",
         isViewed: true, // Added required isViewed field
     },
+    {
+        id: "promo-001",
+        type: "promo" as const,
+        title: "Build Your Own Tech Course & Start Earning: 30% off with code '10XR",
+        imageUrl: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?&auto=format&fit=crop&w=1200&q=80", // Placeholder image
+        discount: "30% OFF",
+        promoCode: "10XR",
+        ctaText: "Learn More",
+        isPromoted: true,
+        isViewed: false,
+        timestamp: "Jun 06, 2025", 
+    },
+    
 ];
