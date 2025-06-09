@@ -50,8 +50,8 @@ function SideNavigation(props: SideNavigationProps) {
                             </Link>
                         </li>
                     </div>
-                    <li className="flex flex-row border-t py-2">
-                        <div className="w-full flex items-center p-2 hover:bg-foreground/5 rounded">
+                    <li className="flex flex-row border-t py-2 hover:bg-foreground/5 rounded">
+                        <div className="w-full flex items-center p-2  ">
                             Theme
                         </div>
                         <Card className="rounded-lg shadow-lg flex flex-row gap-x-1 p-1">

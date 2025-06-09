@@ -2,8 +2,8 @@
 import React, { useEffect } from 'react';
 
 import {
-  Settings2,
-  ShieldCheck,
+	Settings2,
+	ShieldCheck,
 } from 'lucide-react';
 
 import { FeedCard } from '@/components/customs/FeedCard';
@@ -13,8 +13,8 @@ import LoadMoreTrigger from '@/components/customs/LoadMoreTrigger';
 import { SkeletonCard } from '@/components/customs/SkeletonLoaders';
 import { Button } from '@/components/ui/button';
 import {
-  cardDataList,
-  CardDataList,
+	cardDataList,
+	CardDataList,
 } from '@/configs/common';
 import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
@@ -23,13 +23,13 @@ import { useWrapperRefStore } from '@/store/state/wrapper';
 import { useItemsForRows } from '@/utils/itemsInRows';
 
 const breakpoints = [
-	{minWidth: 0, columns: 1},
-	{minWidth: 656, columns: 1},
-	{minWidth: 1020, columns: 2},
-	{minWidth: 1260, columns: 3},
-	{minWidth: 1600, columns: 4},
-	{minWidth: 1908, columns: 5},
-	{minWidth: 2216, columns: 6},
+	{ minWidth: 0, columns: 1 },
+	{ minWidth: 656, columns: 1 },
+	{ minWidth: 1020, columns: 2 },
+	{ minWidth: 1260, columns: 3 },
+	{ minWidth: 1600, columns: 4 },
+	{ minWidth: 1908, columns: 5 },
+	{ minWidth: 2216, columns: 6 },
 ];
 
 const NUMBER_ITEMS = 2;
@@ -126,28 +126,27 @@ export const HomePage = () => {
 
 				</GridLayout>
 				<LoadMoreTrigger
-					
 					isLoading={isLoading}
 					hasMore={hasMore}
-						threshold={100}
+					threshold={100}
 					containerRef={containerRef}
 					onLoadMore={() => loadMore()}
 					position="at-last"
 					loader={
-							<GridLayout
-								breakpoints={breakpoints}
-								className="w-full !flex !flex-col md:!grid md:w-fit gap-8"
-							>
-								{Array.from({length: itemCount}).map((_, index) => (
-									<SkeletonCard key={index} />
-								))}
-							</GridLayout>
-						}
+						<GridLayout
+							breakpoints={breakpoints}
+							className="w-full !flex !flex-col md:!grid md:w-fit gap-8"
+						>
+							{Array.from({ length: itemCount }).map((_, index) => (
+								<SkeletonCard key={index} />
+							))}
+						</GridLayout>
+					}
 					endMessage={
-							<div className="text-gray-400 mt-2 font-bold flex items-center justify-center h-[100px]">
-								No more data
-							</div>
-						}
+						<div className="text-gray-400 mt-2 font-bold flex items-center justify-center h-[100px]">
+							No more data
+						</div>
+					}
 					triggerType={"scroll"}
 				/>
 			</FlexLayout>
