@@ -10,13 +10,12 @@ import Image from "@/components/customs/Image";
 import { SearchBar } from "@/components/customs/SearchBar";
 import { useIsMobile } from "@/hooks/common/useMobile";
 import Avartar from "./components/avartar";
-import SideNavigation from "./side-navigation";
+import SideNavigation from "./sidenavigation";
 
 const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 const Header = () => {
 	const isMobile = useIsMobile(1020);
-	const [isActive, setIsActive] = useState<boolean>(false)
 	return (
 		<FlexLayout
 			style={{
@@ -75,8 +74,7 @@ const Header = () => {
 						<LucideWalletMinimal className="!size-5 !text-chart-4" />
 						<span className="text-chart-4 font-bold pt-1.5 text-[15px]">5</span>
 					</DailyButton>
-					<SideNavigation isActive={isActive} />
-					<Avartar src={sampleLogo} type="base" setIsActive={setIsActive} isActive={isActive} />
+					<Avartar src={sampleLogo} type="base" />
 				</FlexLayout>
 			</FlexLayout>
 		</FlexLayout>

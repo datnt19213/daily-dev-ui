@@ -6,7 +6,8 @@
 @plugin "tailwind-scrollbar";
 @plugin "tailwindcss-animated";
 
-html, body {
+html,
+body {
   font-family: var(--font-svn-gilroy) !important;
   font-weight: 500;
 }
@@ -57,6 +58,7 @@ html, body {
   --shadow-down-white: var(--shadow-down);
   --shadow-down-greeen: var(--shadow-down-green);
   --shadow-down-dark: var(--shadow-down-dark);
+  --breakpoint-xs: 500px;
   --breakpoint-sm: 656px;
   --breakpoint-md: 1020px;
   --breakpoint-lg: 1260px;
@@ -152,33 +154,35 @@ html, body {
   * {
     @apply border-border outline-ring/50;
   }
-  
+
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-  
+
   /* Daily.dev specific styling */
   .daily-card {
     @apply bg-card border border-border rounded-lg p-4 shadow-sm hover:shadow-md transition-all duration-200;
     background: linear-gradient(135deg, var(--card) 0%, rgba(124, 58, 237, 0.02) 100%);
   }
-  
+
   .daily-button {
     @apply bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg px-4 py-2 font-medium transition-colors;
     box-shadow: 0 1px 3px rgba(124, 58, 237, 0.2);
   }
-  
+
   .daily-tag {
     @apply bg-accent text-accent-foreground px-2 py-1 rounded-md text-xs font-medium;
   }
-  
+
   .daily-input {
     @apply bg-input border border-border rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-transparent;
   }
 }
 
-button, input, textarea {
+button,
+input,
+textarea {
   @apply focus:outline-none focus-visible:ring-0 focus-visible:ring-ring focus-visible:ring-offset-0 focus-visible:ring-offset-background;
   @apply transition-all
 }
@@ -189,7 +193,7 @@ button {
 
 * {
   box-sizing: border-box;
-  
+
 }
 
 /* Daily.dev inspired gradient backgrounds */
