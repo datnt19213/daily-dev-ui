@@ -10,13 +10,10 @@ import HeaderMobile from '@/features/common/header-mobile';
 import TheSidebar from '@/features/common/sidebar';
 import TheSidebarMobile from '@/features/common/sidebar-mobile';
 import TheSidebarPhone from '@/features/common/sidebar-phone';
+import SideNavigationPhone from '@/features/common/sidenavigation-phone';
 import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
 import { useWrapperRefStore } from '@/store/state/wrapper';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { useSideNavStore } from '@/store/state/sidenav';
-import SideNavigation from '@/features/common/sidenavigation';
-import SideNavigationPhone from '@/features/common/sidenavigation-phone';
 
 interface Props {
 	children: React.ReactNode
@@ -68,3 +65,38 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 		</div>
 	);
 };
+
+
+
+// <div className={cn("w-full h-dvh flex items-start", className)}>
+// 			{!isSwap && <Header />}
+// 			<Button
+// 				className="fixed bottom-4 right-4 z-10"
+// 				onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+// 			>
+// 				Toggle Theme
+// 			</Button>
+// 			<div className={cn("flex w-full h-full sticky")}>
+// 				{!isPhone && (
+// 					<div
+// 						style={{
+// 							maxWidth: "240px",
+// 							minWidth: "44px",
+// 							width: !isMobile ? "100%" : "fit-content",
+// 						}}
+// 						className={cn(
+// 							" border-r bg-white dark:bg-background border-gray-300 dark:border-gray-700",
+// 							isMobile ? "pt-0 flex justify-center" : "pt-16",
+// 							isSwap ? "z-[10]" : "z-[0]"
+// 						)}
+// 					>
+// 						{isSwap && <TheSidebarMobile />}
+// 						{!isSwap && <TheSidebar isCollapsed={isMobile} />}
+// 					</div>
+// 				)}
+// 				{isPhone && <TheSidebarPhone />}
+// 				{isSwap && <HeaderMobile />}
+// 				{children}
+// 			</div>
+// 			<SideNavigationPhone isPhone={isPhone} />
+// 		</div>
