@@ -8,7 +8,7 @@ type Props = {
 } & HTMLAttributes<HTMLDivElement>
 const PageContainer: React.FC<Props> = ({ children, className, ...props }) => {
   return (
-    <div className={cn('pt-[100px] sm:pt-16 w-full', className)}>
+    <div className={cn('pt-[100px] sm:pt-16 w-full', className)} {...props}>
       {children}
     </div>
   )

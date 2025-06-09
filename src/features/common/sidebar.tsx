@@ -42,17 +42,17 @@ const mainNavItems = [
 	{
 		title: "Following",
 		icon: <Users strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/following",
 	},
 	{
 		title: "Explore",
 		icon: <Compass strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/explore",
 	},
 	{
 		title: "History",
 		icon: <History strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/history",
 	},
 ];
 
@@ -60,7 +60,7 @@ const customFeedsItems: ItemSidebar[] = [
 	{
 		title: "Custom feed",
 		icon: <Plus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/custom-feed",
 	},
 ];
 
@@ -68,7 +68,7 @@ const networkItems: ItemSidebar[] = [
 	{
 		title: "Find Squads",
 		icon: <Search strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/find-squads",
 	},
 ];
 
@@ -76,37 +76,37 @@ const bookmarksItems: ItemSidebar[] = [
 	{
 		title: "Quick saves",
 		icon: <Bookmark strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/quick-saves",
 	},
 	{
 		title: "Read it later",
 		icon: <Clock strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/read-it-later",
 	},
 	{
 		title: "New folder",
 		icon: <FolderPlus strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/new-folder",
 	},
 ];
 
 const discoverItems: ItemSidebar[] = [
-	{title: "Tags", icon: <Hash strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "#"},
-	{title: "Sources", icon: <Globe strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "#"},
+	{title: "Tags", icon: <Hash strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "/tags"},
+	{title: "Sources", icon: <Globe strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "/sources"},
 	{
 		title: "Leaderboard",
 		icon: <Trophy strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/leaderboard",
 	},
 	{
 		title: "Discussions",
 		icon: <MessageSquare strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/discussions",
 	},
 	{
 		title: "Submit a link",
 		icon: <LinkIcon strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "#",
+		url: "/submit-a-link",
 	},
 ];
 

@@ -1,16 +1,22 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState } from 'react';
 
-import { LucideBell, LucideFlame, LucideSparkle, LucideWalletMinimal, LucideZap } from "lucide-react";
-import Link from "next/link";
+import {
+  LucideBell,
+  LucideFlame,
+  LucideSparkle,
+  LucideWalletMinimal,
+} from 'lucide-react';
+import Link from 'next/link';
 
-import { DailyButton } from "@/components/customs/DailyButton";
-import { FlexLayout } from "@/components/customs/FlexLayout";
-import Image from "@/components/customs/Image";
-import { SearchBar } from "@/components/customs/SearchBar";
-import { useIsMobile } from "@/hooks/common/useMobile";
-import Avartar from "./components/avartar";
-import SideNavigation from "./side-navigation";
+import { DailyButton } from '@/components/customs/DailyButton';
+import { FlexLayout } from '@/components/customs/FlexLayout';
+import Image from '@/components/customs/Image';
+import { SearchBar } from '@/components/customs/SearchBar';
+import { useIsMobile } from '@/hooks/common/useMobile';
+
+import Avartar from './components/avartar';
+import SideNavigation from './side-navigation';
 
 const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
@@ -63,14 +69,14 @@ const Header = () => {
 				>
 					<DailyButton
 						variant="ghost"
-						className="!h-8 !w-fit !rounded-[8px] flex items-center justify-center !px-2 hover:!bg-gray-200"
+						className="!h-8 !w-fit !rounded-[8px] flex items-center justify-center !px-2 hover:!bg-gray-200 dark:hover:!bg-border"
 					>
 						<LucideFlame className="!size-5 !text-destructive" />
 						<span className="text-destructive font-bold pt-1.5 text-[15px]">5</span>
 					</DailyButton>
 					<DailyButton
 						variant="ghost"
-						className="!h-8 !w-fit !rounded-[8px] flex items-center justify-center !px-2 hover:!bg-gray-200"
+						className="!h-8 !w-fit !rounded-[8px] flex items-center justify-center !px-2 hover:!bg-gray-200 dark:hover:!bg-border"
 					>
 						<LucideWalletMinimal className="!size-5 !text-chart-4" />
 						<span className="text-chart-4 font-bold pt-1.5 text-[15px]">5</span>
