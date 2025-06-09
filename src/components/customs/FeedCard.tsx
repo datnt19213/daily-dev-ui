@@ -88,49 +88,52 @@ function FeedCardBlock({ cardData, config }: FeedCardProps) {
 
     return (
         <>
-            {/* Desktop */}
-            <Card
-                className={cn(
-                    `hidden md:block w-full animate-fade-up lg:max-w-xs md:max-w-sm rounded-xl  py-3 gap-2 group relative`,
-                    isPhone
-                        ? "bg-background border-0 border-t !shadow-none"
-                        : "bg-foreground/8 shadow-md transition-all hover:border-foreground/40 hover:shadow-xl"
-                )}
-            >
-                <div className="flex flex-col justify-between h-full">
-                    <div>
-                        {cardData.type == "promo" && (
-                            <FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
-                        )}
-                        <FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
-                    </div>
-                    <CardFooter
-                        className={cn(
-                            "flex flex-col items-start justify-between mt-1 gap-y-1",
-                            isMobile ? "px-2" : "px-3",
-                            cardData.imageUrl ? "" : "h-full"
-                        )}
-                    >
-                        <div className="w-full">
-                            <div className="flex flex-col gap-y-1 px-1">
-                                {cardData.imageUrl && <FeedTagList cardData={cardData} />}
-                                {!isMobile && <FeedTimeStamp cardData={cardData} isMobile={isMobile} />}
-                            </div>
-                            <FeedImageArea cardData={cardData} isMobile={isMobile} />
+            {isReport ? (
+                <FeedCardReport cardData={cardData} setIsReport={setIsReport} />
+            ) :
+                <Card
+                    className={cn(
+                        `hidden md:block w-full animate-fade-up lg:max-w-xs md:max-w-sm rounded-xl  py-3 gap-2 group relative`,
+                        isPhone
+                            ? "bg-background border-0 border-t !shadow-none"
+                            : "bg-foreground/8 shadow-md transition-all hover:border-foreground/40 hover:shadow-xl"
+                    )}
+                >
+                    <div className="flex flex-col justify-between h-full">
+                        <div>
+                            {cardData.type == "promo" && (
+                                <FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
+                            )}
+                            <FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
                         </div>
-                        {cardData.type !== "promo" ? (
-                            <FooterButtonGroup
-                                cardData={cardData}
-                                isMobile={isMobile}
-                                isReport={isReport}
-                                setIsReport={setIsReport}
-                            />
-                        ) : (
-                            <PromoteCardFooter isMobile={isMobile} />
-                        )}
-                    </CardFooter>
-                </div>
-            </Card>
+                        <CardFooter
+                            className={cn(
+                                "flex flex-col items-start justify-between mt-1 gap-y-1",
+                                isMobile ? "px-2" : "px-3",
+                                cardData.imageUrl ? "" : "h-full"
+                            )}
+                        >
+                            <div className="w-full">
+                                <div className="flex flex-col gap-y-1 px-1">
+                                    {cardData.imageUrl && <FeedTagList cardData={cardData} />}
+                                    {!isMobile && <FeedTimeStamp cardData={cardData} isMobile={isMobile} />}
+                                </div>
+                                <FeedImageArea cardData={cardData} isMobile={isMobile} />
+                            </div>
+                            {cardData.type !== "promo" ? (
+                                <FooterButtonGroup
+                                    cardData={cardData}
+                                    isMobile={isMobile}
+                                    isReport={isReport}
+                                    setIsReport={setIsReport}
+                                />
+                            ) : (
+                                <PromoteCardFooter isMobile={isMobile} />
+                            )}
+                        </CardFooter>
+                    </div>
+                </Card>
+            }
             {/* Mobile */}
             <Card
                 className={`block md:hidden animate-fade-up w-full px-0 !bg-background border-0 border-t rounded-xl shadow-none transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative`}

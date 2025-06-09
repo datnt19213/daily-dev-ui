@@ -12,7 +12,7 @@ interface SideNavigationProps {
 function SideNavigation(props: SideNavigationProps) {
     const { theme } = useTheme()
     return (
-        <Card className={cn("absolute top-15 right-4 w-64 bg-background p-3 flex-col text-sm gap-y-0", props.isActive ? "flex" : "hidden")}>
+        <Card className={cn("absolute top-15 right-4 w-64 bg-background p-3 flex-col text-sm gap-y-0 font-normal", props.isActive ? "flex" : "hidden")}>
             <div className="mb-0">
                 <div className="flex items-center gap-x-2">
                     <Avatar className='size-10 rounded-lg'>
@@ -31,7 +31,7 @@ function SideNavigation(props: SideNavigationProps) {
                 </Button>
             </div>
 
-            <nav className="flex-1 mt-3 text-sm font-light">
+            <nav className="flex-1 mt-3 text-[14px] ">
                 <ul className="space-y-0">
                     <div className='border-t py-2'>
                         <li className="">
