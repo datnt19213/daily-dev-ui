@@ -1,21 +1,22 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 
-import {LucideBell, LucideFlame, LucideSparkle, LucideWalletMinimal, LucideZap} from "lucide-react";
+import { LucideBell, LucideFlame, LucideSparkle, LucideWalletMinimal, LucideZap } from "lucide-react";
 import Link from "next/link";
 
-import {DailyButton} from "@/components/customs/DailyButton";
-import {FlexLayout} from "@/components/customs/FlexLayout";
+import { DailyButton } from "@/components/customs/DailyButton";
+import { FlexLayout } from "@/components/customs/FlexLayout";
 import Image from "@/components/customs/Image";
-import {SearchBar} from "@/components/customs/SearchBar";
-import {useIsMobile} from "@/hooks/common/useMobile";
+import { SearchBar } from "@/components/customs/SearchBar";
+import { useIsMobile } from "@/hooks/common/useMobile";
 import Avartar from "./components/avartar";
+import SideNavigation from "./side-navigation";
 
 const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 const Header = () => {
 	const isMobile = useIsMobile(1020);
-
+	const [isActive, setIsActive] = useState<boolean>(false)
 	return (
 		<FlexLayout
 			style={{
@@ -74,7 +75,8 @@ const Header = () => {
 						<LucideWalletMinimal className="!size-5 !text-chart-4" />
 						<span className="text-chart-4 font-bold pt-1.5 text-[15px]">5</span>
 					</DailyButton>
-					<Avartar src={sampleLogo} type="base" />
+					<SideNavigation isActive={isActive} />
+					<Avartar src={sampleLogo} type="base" setIsActive={setIsActive} isActive={isActive} />
 				</FlexLayout>
 			</FlexLayout>
 		</FlexLayout>

@@ -1,18 +1,22 @@
-import {DailyButton} from "@/components/customs/DailyButton";
+import { DailyButton } from "@/components/customs/DailyButton";
 import React from "react";
 import Image from "@/components/customs/Image";
-import {LucideZap} from "lucide-react";
+import { LucideZap } from "lucide-react";
 
 type Props = {
 	src: string;
 	type: "base" | "mobile";
+	setIsActive: React.Dispatch<React.SetStateAction<boolean>>;
+	isActive: boolean;
 };
-const Avartar: React.FC<Props> = ({src, type}) => {
+const Avartar: React.FC<Props> = ({ src, type, setIsActive, isActive }) => {
 	if (type === "base")
 		return (
 			<DailyButton
 				variant="ghost"
 				className=" !w-fit flex items-center justify-center hover:!bg-transparent pl-2 !pr-0"
+				onClick={() => setIsActive(!isActive)}
+
 			>
 				<LucideZap className="!size-5 !text-primary" />
 				<span className="text-primary font-bold pt-1.5 text-[15px]">5</span>

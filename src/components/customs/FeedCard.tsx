@@ -70,7 +70,7 @@ function FeedCardVertical({ cardData, config }: FeedCardProps) {
                     >
                         <div className="flex flex-col justify-between h-full">
                             <div>
-                                {!cardData.isPromoted && <FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />}
+                                {cardData.type == "promo" && <FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />}
                                 <FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
                             </div>
                             <CardFooter className={cn("flex flex-col items-start justify-between mt-1 gap-y-1", isMobile ? "px-2" : "px-3", cardData.imageUrl ? "" : "h-full")}>
@@ -98,12 +98,12 @@ function FeedCardHorizontal({ cardData, config }: FeedCardProps) {
             <Card
                 className={`w-full px-0 !bg-background border-0 border-t rounded-xl shadow-none transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative`}>
 
-                {!cardData.isPromoted && <FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />}
+                {cardData.type == "promo" && <FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />}
                 <div className="flex flex-row gap-x-3 mt-3">
                     <div className={cn("flex flex-col mx-3 w-full justify-between", !cardData.imageUrl ? "" : "basis-2/3")}>
                         <div className="mb-2">
                             <FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
-                            {cardData.isPromoted && (
+                            {cardData.type == "promo" && (
                                 <div className='flex items-center gap-1 text-xs text-foreground/60 dark:text-gray-400'>
                                     <span>Promoted</span>
                                 </div>)
