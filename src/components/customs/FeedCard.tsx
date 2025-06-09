@@ -91,7 +91,7 @@ function FeedCardBlock({cardData, config}: FeedCardProps) {
 			{/* Desktop */}
 			<Card
 				className={cn(
-					`hidden md:blockw-full animate-fade-up lg:max-w-xs md:max-w-sm rounded-xl  py-3 gap-2 group relative`,
+					`hidden md:block w-full animate-fade-up lg:max-w-xs md:max-w-sm rounded-xl  py-3 gap-2 group relative`,
 					isPhone
 						? "bg-background border-0 border-t !shadow-none"
 						: "bg-foreground/8 shadow-md transition-all hover:border-foreground/40 hover:shadow-xl"

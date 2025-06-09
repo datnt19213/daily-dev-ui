@@ -36,7 +36,7 @@ const NUMBER_ITEMS = 2;
 
 export const HomePage = () => {
 	const itemCount = useItemsForRows(breakpoints, NUMBER_ITEMS, 200);
-	const [items, setItems] = React.useState<CardDataList>(cardDataList);
+	const [items, setItems] = React.useState<CardDataList>([]);
 
 	const [isLoading, setIsLoading] = React.useState(false);
 	const [hasMore, setHasMore] = React.useState(true);
@@ -55,20 +55,18 @@ export const HomePage = () => {
 		if (isLoading || !hasMore) return;
 
 		setIsLoading(true);
-		setTimeout(() => {
 			setItems(prev => {
 				if (prev.length >= 100) {
 					setHasMore(false);
 					return prev;
 				}
-				const newItems = cardDataList.length >= NUMBER_ITEMS
-					? cardDataList.slice(0, NUMBER_ITEMS)
+				const newItems = cardDataList.length >= itemCount
+					? cardDataList.slice(0, itemCount)
 					: generateRandomCards();
 
 				return [...prev, ...newItems];
 			});
 			setIsLoading(false);
-		}, 0);
 	};
 
 	useEffect(() => {
