@@ -1,3 +1,4 @@
+import Image from '@/components/customs/Image';
 import { Avatar, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -7,6 +8,7 @@ import { useSideNavStore } from '@/store/state/sidenav';
 import { Moon, Sun, Settings, LogOut, User, Wallet, FileText, HelpCircle, Users, Bell, BookOpen, LucideSparkle, Contrast } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import Link from 'next/link';
+const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 function SideNavigation() {
     const { theme } = useTheme()
@@ -15,7 +17,7 @@ function SideNavigation() {
         <Popover open={status} onOpenChange={() => close()}>
             <PopoverTrigger >
             </PopoverTrigger>
-            <PopoverContent asChild className='absolute right-0 w-64 top-5 px-2 py-2 bg-background'>
+            <PopoverContent asChild className='absolute right-0 w-64 top-5 px-2 py-2 bg-background overflow-y-scroll scrollbar-none h-[calc(100vh-6rem)]'>
                 <div className="w-64 p-3 flex-col text-sm gap-y-0 font-normal z-50 !text-muted-foreground">
                     <div className="mb-0">
                         <div className="flex items-center gap-x-2 mt-0">
@@ -59,13 +61,13 @@ function SideNavigation() {
                                     Theme
                                 </div>
                                 <Card className="rounded-lg shadow-none flex flex-row gap-x-1 p-1">
-                                    <Button size="icon" variant={theme == "dark" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "dark" ? "!bg-foreground/10" : "")}>
+                                    <Button size="icon" variant={theme == "dark" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "dark" ? "!bg-foreground/10 text-white" : "")}>
                                         <Moon />
                                     </Button>
-                                    <Button size="icon" variant={theme == "light" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "light" ? "!bg-foreground/10" : "")}>
+                                    <Button size="icon" variant={theme == "light" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "light" ? "!bg-foreground/10 text-white" : "")}>
                                         <Sun />
                                     </Button>
-                                    <Button size="icon" variant={theme == "optional" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "optional" ? "!bg-foreground/10" : "")}>
+                                    <Button size="icon" variant={theme == "optional" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "optional" ? "!bg-foreground/10 text-white" : "")}>
                                         <Contrast />
                                     </Button>
                                 </Card>
@@ -122,13 +124,19 @@ function SideNavigation() {
                         </ul>
                     </nav>
 
-                    <div className="mt-auto text-xs text-gray-500 flex gap-x-1">
-                        <>
+                    <div className="mt-auto text-xs text-gray-500 flex gap-x-1 items-center">
+                        <div className='w-full flex flex-row gap-x-1'>
                             <p>Terms</p>
                             <p>Privacy</p>
                             <p>Guidelines</p>
-                        </>
-
+                        </div>
+                        <div>
+                            <Image
+                                src={sampleLogo}
+                                alt="logo"
+                                className="size-5 object-contain overflow-hidden"
+                            />
+                        </div>
                     </div>
                 </div>
             </PopoverContent>

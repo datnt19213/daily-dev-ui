@@ -35,15 +35,11 @@ const Avartar: React.FC<Props> = ({ src, type }) => {
 		);
 	if (type === "mobile")
 		return (
-			<div
-				onClick={() => open()}>
-				<Image
-					src={src}
-					alt="logo"
-					className="!size-8 w-fit object-contain rounded-[8px] border border-gray-200"
-
-				/>
-			</div>
+			<Image
+				src={src}
+				alt="logo"
+				className="!size-8 w-fit object-contain rounded-[8px] border border-gray-200"
+			/>
 		);
 };
 

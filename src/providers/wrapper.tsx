@@ -16,6 +16,7 @@ import { useWrapperRefStore } from '@/store/state/wrapper';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { useSideNavStore } from '@/store/state/sidenav';
 import SideNavigation from '@/features/common/sidenavigation';
+import SideNavigationPhone from '@/features/common/sidenavigation-phone';
 
 interface Props {
 	children: React.ReactNode
@@ -29,7 +30,6 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 	const { setTheme, theme } = useTheme();
 	const ref = React.useRef<HTMLDivElement | any>(null);
 	const { setContainerRef } = useWrapperRefStore();
-	const { close, open, status } = useSideNavStore();
 
 	React.useEffect(() => {
 		if (ref.current) {
@@ -63,14 +63,7 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 					{children}
 				</SmartLayout.Body>
 			</SmartLayout>
-			{isPhone && <Sheet open={status} onOpenChange={() => close()}>
-				<SheetContent side='left' className='w-full !min-w-full'>
-					<SheetHeader>
-						<SheetTitle>Are you absolutely sure?</SheetTitle>
-					</SheetHeader>
-				</SheetContent>
-			</Sheet>}
-			{/* <SideNavigation /> */}
+			<SideNavigationPhone isPhone={isPhone} />
 		</div>
 	);
 };

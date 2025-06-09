@@ -2,9 +2,9 @@
 import React, { FC } from 'react';
 
 import {
-  LucideFlame,
-  Plus,
-  Settings,
+	LucideFlame,
+	Plus,
+	Settings,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -17,6 +17,7 @@ import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
 
 import Avartar from './components/avartar';
+import { useSideNavStore } from '@/store/state/sidenav';
 
 const listTabs = [
 	{
@@ -76,7 +77,8 @@ type PartProps = {
 	pathName: string;
 	isPhone: boolean;
 };
-const PartTop: FC<PartProps> = ({pathName, isPhone}) => {
+const PartTop: FC<PartProps> = ({ pathName, isPhone }) => {
+	const { open } = useSideNavStore();
 	return (
 		<FlexLayout direction="row" align="center" justify="between" className="sm:hidden gap-3 w-full pt-1 px-4">
 			{isPhone && (
@@ -104,6 +106,7 @@ const PartTop: FC<PartProps> = ({pathName, isPhone}) => {
 				<DailyButton
 					variant="ghost"
 					className="!h-8 !w-fit !rounded-[8px] flex items-center justify-center !px-2 hover:!bg-gray-200"
+					onClick={() => open()}
 				>
 					<Settings className="!size-5 !text-chart-4" />
 				</DailyButton>
@@ -114,7 +117,7 @@ const PartTop: FC<PartProps> = ({pathName, isPhone}) => {
 	);
 };
 
-const PartBottom: FC<PartProps> = ({pathName, isPhone}) => {
+const PartBottom: FC<PartProps> = ({ pathName, isPhone }) => {
 	return (
 		<FlexLayout
 			justify="between"
@@ -155,7 +158,7 @@ const PartBottom: FC<PartProps> = ({pathName, isPhone}) => {
 	);
 };
 
-const ExploreHeaderMobile: FC<PartProps> = ({pathName, isPhone}) => {
+const ExploreHeaderMobile: FC<PartProps> = ({ pathName, isPhone }) => {
 	return (
 		<FlexLayout direction="row" align="center" className="relative h-[60px] bg w-full mt-4">
 			<SearchBar
@@ -165,7 +168,7 @@ const ExploreHeaderMobile: FC<PartProps> = ({pathName, isPhone}) => {
 				inputClassName="border border-gray-300 dark:border-gray-700 rounded-[12px]"
 				panelClassName="bg-white dark:bg-background border border-gray-300 dark:border-gray-700 rounded-[12px] mt-1"
 			>
-				{({hide}) => (
+				{({ hide }) => (
 					<DailyButton
 						onClick={() => hide()}
 						className="!bg-transparent hover:!bg-transparent font-semibold !rounded-l-none border-l border-gray-300 dark:border-gray-700 !shadow-none h-12 text-[15px] !text-black dark:!text-muted-foreground"
