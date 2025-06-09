@@ -16,6 +16,7 @@ import {
   cardDataList,
   CardDataList,
 } from '@/configs/common';
+import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
 import PageContainer from '@/providers/page-container';
 import { useWrapperRefStore } from '@/store/state/wrapper';
@@ -39,7 +40,7 @@ export const HomePage = () => {
 
 	const [isLoading, setIsLoading] = React.useState(false);
 	const [hasMore, setHasMore] = React.useState(true);
-	const {containerRef} = useWrapperRefStore();
+	const { containerRef } = useWrapperRefStore();
 
 	const loadMore = () => {
 		setIsLoading(true);
@@ -89,7 +90,8 @@ export const HomePage = () => {
 
 		return () => clearTimeout(timeout);
 	}, [items.length, hasMore, isLoading, containerRef?.current]);
-
+	const isPhone = useIsMobile(656);
+	const isMobile = useIsMobile(1020);
 	return (
 		<PageContainer>
 			<FlexLayout
@@ -120,24 +122,31 @@ export const HomePage = () => {
 					</Button>
 				</FlexLayout>
 				<GridLayout
-					breakpoints={breakpoints}
-					className={cn(
-						"w-full !flex !flex-col md:!grid md:w-fit gap-8",
-						items.length === 0 && "w-full"
-					)}
+					className={cn("w-fit gap-8", isMobile ? "w-full gap-4" : "")}
+					breakpoints={[
+						{ minWidth: 0, columns: 1 },
+						{ minWidth: 656, columns: 1 },
+						{ minWidth: 1020, columns: 2 },
+						{ minWidth: 1260, columns: 3 },
+						{ minWidth: 1600, columns: 4 },
+						{ minWidth: 1908, columns: 5 },
+						{ minWidth: 2216, columns: 6 },
+					]}
 				>
 					{items.map((cardData, index) => (
-						<FeedCard key={index} cardData={cardData} />
+						<FeedCard key={index} cardData={cardData} isPhone={isPhone} isMobile={isMobile} />
 					))}
-					<LoadMoreTrigger
-						className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 2xl:col-span-5 3xl:col-span-6"
-						isLoading={isLoading}
-						hasMore={hasMore}
+
+				</GridLayout>
+				<LoadMoreTrigger
+					className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 2xl:col-span-5 3xl:col-span-6"
+					isLoading={isLoading}
+					hasMore={hasMore}
 						threshold={100}
-						containerRef={containerRef}
-						onLoadMore={() => loadMore()}
-						position="at-last"
-						loader={
+					containerRef={containerRef}
+					onLoadMore={() => loadMore()}
+					position="at-last"
+					loader={
 							<GridLayout
 								breakpoints={breakpoints}
 								className="w-full !flex !flex-col md:!grid md:w-fit gap-8"
@@ -147,14 +156,13 @@ export const HomePage = () => {
 								))}
 							</GridLayout>
 						}
-						endMessage={
+					endMessage={
 							<div className="text-gray-400 mt-2 font-bold flex items-center justify-center h-[100px]">
 								No more data
 							</div>
 						}
-						triggerType={"scroll"}
-					/>
-				</GridLayout>
+					triggerType={"scroll"}
+				/>
 			</FlexLayout>
 		</PageContainer>
 	);

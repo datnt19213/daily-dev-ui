@@ -34,16 +34,16 @@ interface CardData {
     squads?: string;
 }
 
-function FeedReportHeader({ cardData }: { cardData: CardData }) {
+function FeedReportHeader({ cardData, setIsReport }: { cardData: CardData, setIsReport: React.Dispatch<React.SetStateAction<boolean>> }) {
     return (
-        <CardHeader className="flex flex-row items-center justify-between px-4">
-            <div className="flex flex-col">
+        <CardHeader className="w-full flex flex-row items-center justify-between px-4">
+            <div className="flex flex-col w-full ">
                 <div className="flex justify-between w-full">
                     <div className="line-clamp-1 text-lg font-bold">
                         Don't show me post from {cardData.squads}
                     </div>
                     <div>
-                        <Button size="icon" className="size-8 hover:!bg-foreground/10 text-foreground/70" variant="ghost">
+                        <Button size="icon" className="size-8 hover:!bg-foreground/10 text-foreground/70" variant="ghost" onClick={() => setIsReport(false)}>
                             <X strokeWidth={3} />
                         </Button>
                     </div>
@@ -59,9 +59,9 @@ function FeedReportHeader({ cardData }: { cardData: CardData }) {
 function FeedReportBody({ cardData }: { cardData: CardData }) {
     const { tags, squads, techIcon } = cardData
     return (
-        <CardContent className="px-3 mt-5">
+        <CardContent className="w-full px-3 mt-5">
             {tags && tags.length > 0 && (
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 w-full items-center mb-5 ">
                     <Button
                         variant="ghost"
                         className="text-base font-bold !rounded-sm text-foreground/70 !bg-foreground/5 px-3 py-1 whitespace-nowrap"
@@ -118,14 +118,14 @@ function FeedReportFooter() {
     );
 }
 
-function FeedCardReport({ cardData }: { cardData: CardData }) {
+function FeedCardReport({ cardData, setIsReport }: { cardData: CardData, setIsReport: React.Dispatch<React.SetStateAction<boolean>> }) {
     return (
         <Card
-            className="w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
+            className="w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm bg-background rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
         >
             <div className="flex flex-col justify-between h-full">
                 <div>
-                    <FeedReportHeader cardData={cardData} />
+                    <FeedReportHeader cardData={cardData} setIsReport={setIsReport} />
                     <FeedReportBody cardData={cardData} />
                 </div>
                 <div>
