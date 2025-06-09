@@ -1,9 +1,9 @@
 import React from 'react';
 
-const page = () => {
-  return (
-    <div>page</div>
-  )
-}
+import { Explores } from '@/features/explore';
 
-export default page
+const page = () => {
+	return <Explores />;
+};
+
+export default page;
