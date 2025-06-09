@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useEffect } from 'react';
 
 import {
@@ -30,17 +30,17 @@ const breakpoints = [
 
 const NUMBER_ITEMS = 2;
 export const Followings = () => {
-  	const itemCount = useItemsForRows(breakpoints, NUMBER_ITEMS, 200);
+	const itemCount = useItemsForRows(breakpoints, NUMBER_ITEMS, 200);
 	const [items, setItems] = React.useState<CardDataList>([]);
 
 	const [isLoading, setIsLoading] = React.useState(false);
 	const [hasMore, setHasMore] = React.useState(true);
-	const { containerRef } = useWrapperRefStore();
+	const {containerRef} = useWrapperRefStore();
 	const isPhone = useIsMobile(656);
 	const isMobile = useIsMobile(1020);
 
 	const generateRandomCards = () => {
-		return Array.from({ length: NUMBER_ITEMS }, () => {
+		return Array.from({length: NUMBER_ITEMS}, () => {
 			const randomIndex = Math.floor(Math.random() * cardDataList.length);
 			return cardDataList[randomIndex];
 		});
@@ -50,18 +50,17 @@ export const Followings = () => {
 		if (isLoading || !hasMore) return;
 
 		setIsLoading(true);
-			setItems(prev => {
-				if (prev.length >= 100) {
-					setHasMore(false);
-					return prev;
-				}
-				const newItems = cardDataList.length >= itemCount
-					? cardDataList.slice(0, itemCount)
-					: generateRandomCards();
+		setItems((prev) => {
+			if (prev.length >= 100) {
+				setHasMore(false);
+				return prev;
+			}
+			const newItems =
+				cardDataList.length >= itemCount ? cardDataList.slice(0, itemCount) : generateRandomCards();
 
-				return [...prev, ...newItems];
-			});
-			setIsLoading(false);
+			return [...prev, ...newItems];
+		});
+		setIsLoading(false);
 	};
 
 	useEffect(() => {
@@ -80,10 +79,9 @@ export const Followings = () => {
 
 		return () => clearTimeout(timeout);
 	}, [items.length, hasMore, isLoading, containerRef]);
-  return (
-    <PageContainer>
-
-<FlexLayout
+	return (
+		<PageContainer>
+			<FlexLayout
 				direction="col"
 				align="center"
 				justify="start"
@@ -96,34 +94,32 @@ export const Followings = () => {
 					{items.map((cardData, index) => (
 						<FeedCard key={index} cardData={cardData} isPhone={isPhone} isMobile={isMobile} />
 					))}
-
 				</GridLayout>
-<LoadMoreTrigger
-					
+				<LoadMoreTrigger
 					isLoading={isLoading}
 					hasMore={hasMore}
-						threshold={100}
+					threshold={100}
 					containerRef={containerRef}
 					onLoadMore={() => loadMore()}
 					position="at-last"
 					loader={
-							<GridLayout
-								breakpoints={breakpoints}
-								className="w-full !flex !flex-col md:!grid md:w-fit gap-8"
-							>
-								{Array.from({length: itemCount}).map((_, index) => (
-									<SkeletonCard key={index} />
-								))}
-							</GridLayout>
-						}
+						<GridLayout
+							breakpoints={breakpoints}
+							className="w-full !flex !flex-col md:!grid md:w-fit gap-8"
+						>
+							{Array.from({length: itemCount}).map((_, index) => (
+								<SkeletonCard key={index} />
+							))}
+						</GridLayout>
+					}
 					endMessage={
-							<div className="text-gray-400 mt-2 font-bold flex items-center justify-center h-[100px]">
-								No more data
-							</div>
-						}
+						<div className="text-gray-400 mt-2 font-bold flex items-center justify-center h-[100px]">
+							No more data
+						</div>
+					}
 					triggerType={"scroll"}
 				/>
-     </FlexLayout> 
-    </PageContainer>
-  )
-}
+			</FlexLayout>
+		</PageContainer>
+	);
+};
