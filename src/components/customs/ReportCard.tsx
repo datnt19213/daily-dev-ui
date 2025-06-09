@@ -2,6 +2,10 @@ import * as React from 'react';
 
 import { X } from 'lucide-react';
 
+import {
+  Avatar,
+  AvatarImage,
+} from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -10,10 +14,6 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import {
-  Avatar,
-  AvatarImage,
-} from '@radix-ui/react-avatar';
 
 interface CardData {
     type: "feature" | "promo" | "info";
