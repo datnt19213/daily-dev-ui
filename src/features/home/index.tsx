@@ -36,34 +36,36 @@ const NUMBER_ITEMS = 2;
 
 export const HomePage = () => {
 	const itemCount = useItemsForRows(breakpoints, NUMBER_ITEMS, 200);
-	const [items, setItems] = React.useState<CardDataList>([]);
+	const [items, setItems] = React.useState<CardDataList>(cardDataList);
 
 	const [isLoading, setIsLoading] = React.useState(false);
 	const [hasMore, setHasMore] = React.useState(true);
 	const { containerRef } = useWrapperRefStore();
+	const isPhone = useIsMobile(656);
+	const isMobile = useIsMobile(1020);
+
+	const generateRandomCards = () => {
+		return Array.from({ length: NUMBER_ITEMS }, () => {
+			const randomIndex = Math.floor(Math.random() * cardDataList.length);
+			return cardDataList[randomIndex];
+		});
+	};
 
 	const loadMore = () => {
-		setIsLoading(true);
-		const listUpdate = () => {
-			let data = [];
-			for (let i = 0; i < NUMBER_ITEMS; i++) {
-				const randomIndex = Math.floor(Math.random() * cardDataList.length);
-				data.push(cardDataList[randomIndex]);
-			}
-			return data;
-		}
-		setTimeout(() => {
-			setItems((prev) => {
-				
+		if (isLoading || !hasMore) return;
 
+		setIsLoading(true);
+		setTimeout(() => {
+			setItems(prev => {
 				if (prev.length >= 100) {
 					setHasMore(false);
 					return prev;
 				}
-				
+				const newItems = cardDataList.length >= NUMBER_ITEMS
+					? cardDataList.slice(0, NUMBER_ITEMS)
+					: generateRandomCards();
 
-
-				return [...prev, ...(cardDataList.length > NUMBER_ITEMS ? cardDataList.slice(0, NUMBER_ITEMS) : listUpdate())];
+				return [...prev, ...newItems];
 			});
 			setIsLoading(false);
 		}, 0);
@@ -75,23 +77,16 @@ export const HomePage = () => {
 
 	useEffect(() => {
 		const el = containerRef?.current;
-		if (!el || !hasMore || isLoading) return;
-
-		const checkAndLoadMore = () => {
-			const hasVerticalScroll = el.scrollHeight > el.clientHeight;
-			if (!hasVerticalScroll) {
-				loadMore();
-			}
-		};
+		if (!el || !hasMore || isLoading || items.length > 0) return;
 
 		const timeout = setTimeout(() => {
-			checkAndLoadMore();
+			if (el.scrollHeight <= el.clientHeight) {
+				loadMore();
+			}
 		}, 300);
 
 		return () => clearTimeout(timeout);
-	}, [items.length, hasMore, isLoading, containerRef?.current]);
-	const isPhone = useIsMobile(656);
-	const isMobile = useIsMobile(1020);
+	}, [items.length, hasMore, isLoading, containerRef]);
 	return (
 		<PageContainer>
 			<FlexLayout
@@ -123,15 +118,7 @@ export const HomePage = () => {
 				</FlexLayout>
 				<GridLayout
 					className={cn("w-fit gap-8", isMobile ? "w-full gap-4" : "")}
-					breakpoints={[
-						{ minWidth: 0, columns: 1 },
-						{ minWidth: 656, columns: 1 },
-						{ minWidth: 1020, columns: 2 },
-						{ minWidth: 1260, columns: 3 },
-						{ minWidth: 1600, columns: 4 },
-						{ minWidth: 1908, columns: 5 },
-						{ minWidth: 2216, columns: 6 },
-					]}
+					breakpoints={breakpoints}
 				>
 					{items.map((cardData, index) => (
 						<FeedCard key={index} cardData={cardData} isPhone={isPhone} isMobile={isMobile} />
@@ -139,7 +126,7 @@ export const HomePage = () => {
 
 				</GridLayout>
 				<LoadMoreTrigger
-					className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 2xl:col-span-5 3xl:col-span-6"
+					
 					isLoading={isLoading}
 					hasMore={hasMore}
 						threshold={100}

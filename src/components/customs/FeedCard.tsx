@@ -14,6 +14,10 @@ import {
   Repeat,
 } from 'lucide-react';
 
+import {
+  Avatar,
+  AvatarImage,
+} from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -21,10 +25,6 @@ import {
   CardFooter,
 } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import {
-  Avatar,
-  AvatarImage,
-} from '@radix-ui/react-avatar';
 
 import { AspectRatio } from '../ui/aspect-ratio';
 import {
@@ -80,6 +80,7 @@ function FeedCard({
 	if (cardData.type === "feature") {
 		return <RelevantCard cardData={cardData} isPhone={isPhone} isMobile={isMobile} />;
 	}
+	
 	return <FeedCardBlock cardData={cardData} config={config} />;
 }
 function FeedCardBlock({cardData, config}: FeedCardProps) {
@@ -87,100 +88,94 @@ function FeedCardBlock({cardData, config}: FeedCardProps) {
 
 	return (
 		<>
-			{isReport ? (
-				<FeedCardReport cardData={cardData} setIsReport={setIsReport} />
-			) : (
-				<>
-					{/* Desktop */}
-					<Card
+			{/* Desktop */}
+			<Card
+				className={cn(
+					`hidden md:blockw-full animate-fade-up lg:max-w-xs md:max-w-sm rounded-xl  py-3 gap-2 group relative`,
+					isPhone
+						? "bg-background border-0 border-t !shadow-none"
+						: "bg-foreground/8 shadow-md transition-all hover:border-foreground/40 hover:shadow-xl"
+				)}
+			>
+				<div className="flex flex-col justify-between h-full">
+					<div>
+						{!cardData.isPromoted && (
+							<FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
+						)}
+						<FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
+					</div>
+					<CardFooter
 						className={cn(
-							`hidden md:blockw-full animate-fade-up lg:max-w-xs md:max-w-sm rounded-xl  py-3 gap-2 group relative`,
-							isPhone
-								? "bg-background border-0 border-t !shadow-none"
-								: "bg-foreground/8 shadow-md transition-all hover:border-foreground/40 hover:shadow-xl"
+							"flex flex-col items-start justify-between mt-1 gap-y-1",
+							isMobile ? "px-2" : "px-3",
+							cardData.imageUrl ? "" : "h-full"
 						)}
 					>
-						<div className="flex flex-col justify-between h-full">
-							<div>
-								{!cardData.isPromoted && (
-									<FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
-								)}
-								<FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
+						<div className="w-full">
+							<div className="flex flex-col gap-y-1 px-1">
+								{cardData.imageUrl && <FeedTagList cardData={cardData} />}
+								{!isMobile && <FeedTimeStamp cardData={cardData} isMobile={isMobile} />}
 							</div>
-							<CardFooter
-								className={cn(
-									"flex flex-col items-start justify-between mt-1 gap-y-1",
-									isMobile ? "px-2" : "px-3",
-									cardData.imageUrl ? "" : "h-full"
-								)}
-							>
-								<div className="w-full">
-									<div className="flex flex-col gap-y-1 px-1">
-										{cardData.imageUrl && <FeedTagList cardData={cardData} />}
-										{!isMobile && <FeedTimeStamp cardData={cardData} isMobile={isMobile} />}
-									</div>
-									<FeedImageArea cardData={cardData} isMobile={isMobile} />
+							<FeedImageArea cardData={cardData} isMobile={isMobile} />
+						</div>
+						{cardData.type !== "promo" ? (
+							<FooterButtonGroup
+								cardData={cardData}
+								isMobile={isMobile}
+								isReport={isReport}
+								setIsReport={setIsReport}
+							/>
+						) : (
+							<PromoteCardFooter isMobile={isMobile} />
+						)}
+					</CardFooter>
+				</div>
+			</Card>
+			{/* Mobile */}
+			<Card
+				className={`block md:hidden animate-fade-up w-full px-0 !bg-background border-0 border-t rounded-xl shadow-none transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative`}
+			>
+				{!cardData.isPromoted && (
+					<FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
+				)}
+				<div className="flex flex-row gap-x-3 mt-3">
+					<div
+						className={cn(
+							"flex flex-col mx-3 w-full justify-between",
+							!cardData.imageUrl ? "" : "basis-2/3"
+						)}
+					>
+						<div className="mb-2">
+							<FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
+							{cardData.isPromoted && (
+								<div className="flex items-center gap-1 text-xs text-foreground/60 dark:text-gray-400">
+									<span>Promoted</span>
 								</div>
-								{cardData.type !== "promo" ? (
+							)}
+							<FeedTagList cardData={cardData} />
+						</div>
+						<>
+							{cardData.type !== "promo" && (
+								<div className="flex flex-col gap-y-2">
 									<FooterButtonGroup
 										cardData={cardData}
 										isMobile={isMobile}
 										isReport={isReport}
 										setIsReport={setIsReport}
 									/>
-								) : (
-									<PromoteCardFooter isMobile={isMobile} />
-								)}
-							</CardFooter>
-						</div>
-					</Card>
-					{/* Mobile */}
-					<Card
-						className={`block md:hidden animate-fade-up w-full px-0 !bg-background border-0 border-t rounded-xl shadow-none transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative`}
-					>
-						{!cardData.isPromoted && (
-							<FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
-						)}
-						<div className="flex flex-row gap-x-3 mt-3">
-							<div
-								className={cn(
-									"flex flex-col mx-3 w-full justify-between",
-									!cardData.imageUrl ? "" : "basis-2/3"
-								)}
-							>
-								<div className="mb-2">
-									<FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
-									{cardData.isPromoted && (
-										<div className="flex items-center gap-1 text-xs text-foreground/60 dark:text-gray-400">
-											<span>Promoted</span>
-										</div>
-									)}
-									<FeedTagList cardData={cardData} />
+									{isReport && <FeedCardReport cardData={cardData} setIsReport={setIsReport} />}
 								</div>
-								<>
-									{cardData.type !== "promo" && (
-										<div className="flex flex-col gap-y-2">
-											<FooterButtonGroup
-												cardData={cardData}
-												isMobile={isMobile}
-												isReport={isReport}
-												setIsReport={setIsReport}
-											/>
-											{isReport && <FeedCardReport cardData={cardData} setIsReport={setIsReport} />}
-										</div>
-									)}
-								</>
-							</div>
-							<div className="basis-1/3">
-								<FeedImageArea cardData={cardData} isMobile={isMobile} />
-							</div>
-						</div>
-						<div className="mx-4">
-							{cardData.type === "promo" && <PromoteCardFooter isMobile={isMobile} />}
-						</div>
-					</Card>
-				</>
-			)}
+							)}
+						</>
+					</div>
+					<div className="basis-1/3">
+						<FeedImageArea cardData={cardData} isMobile={isMobile} />
+					</div>
+				</div>
+				<div className="mx-4">
+					{cardData.type === "promo" && <PromoteCardFooter isMobile={isMobile} />}
+				</div>
+			</Card>
 		</>
 	);
 }

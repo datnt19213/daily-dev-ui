@@ -74,6 +74,8 @@ const LoadMoreTrigger: React.FC<LoadMoreTriggerProps> = ({
 		threshold,
 		disabled: disabled || isLoading || !hasMore,
 	});
+	
+	
 
 	if (triggerType === "button") {
 		return (
@@ -108,7 +110,7 @@ export default LoadMoreTrigger;
 // ----------------------------------------------------------------------
 
 interface UseLoadMoreTriggerOptions {
-	onLoadMore: () => void;
+	onLoadMore: () => void | boolean;
 	enabled?: boolean;
 	position?: TriggerPosition;
 	containerRef?: React.RefObject<HTMLElement | Window>;
