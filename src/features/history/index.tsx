@@ -9,6 +9,7 @@ import { Avatar, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import HistoryCard from './components/historycard';
 import { useIsMobile } from '@/hooks/common/useMobile';
+import HeaderMobile from '../common/header-mobile';
 
 const HistoryPage = () => {
     const historyItems = [
@@ -48,7 +49,7 @@ const HistoryPage = () => {
             ],
         },
     ];
-    const isMobile = useIsMobile(656)
+    const isPhone = useIsMobile(656);
     return (
         <PageContainer>
             <FlexLayout
@@ -61,7 +62,7 @@ const HistoryPage = () => {
                     <DailyInput placeholder="Search reading history" className="w-full p-2 border rounded-xl bg-background !border-foreground/10 px-5 !py-6" />
                 </div>
                 {historyItems.map((section, index) => (
-                    <HistoryCard key={index} section={section} isMobile={isMobile} />
+                    <HistoryCard key={index} section={section} isPhone={isPhone} />
                 ))}
             </FlexLayout>
         </PageContainer>

@@ -33,11 +33,12 @@ import {
 import { Sidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import { useSidebarStore } from '@/store/state';
+import { useNewFolderStore } from '@/store/state/newfolder-modal';
 
 const sampleUser = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 const mainNavItems = [
-	{title: "My feed", icon: sampleUser, url: "#"},
+	{ title: "My feed", icon: sampleUser, url: "#" },
 	{
 		title: "Following",
 		icon: <Users strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
@@ -75,19 +76,18 @@ const bookmarksItems: ItemSidebar[] = [
 	{
 		title: "Quick saves",
 		icon: <Bookmark strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
-		url: "/quick-saves",
+		url: "/bookmarks",
 	},
 	{
 		title: "Read it later",
-		icon: <Clock strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
-		url: "/read-it-later",
+		icon: <Clock strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		url: "/bookmarks/later",
 	},
-
 ];
 
 const discoverItems: ItemSidebar[] = [
-	{title: "Tags", icon: <Hash strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />, url: "/tags"},
-	{title: "Sources", icon: <Globe strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />, url: "/sources"},
+	{ title: "Tags", icon: <Hash strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />, url: "/tags" },
+	{ title: "Sources", icon: <Globe strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />, url: "/sources" },
 	{
 		title: "Leaderboard",
 		icon: <Trophy strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
@@ -116,8 +116,8 @@ type Props = React.ComponentProps<typeof Sidebar> & {
 };
 
 export default function TheSidebar(props: Props) {
-	const {isOpen, open, close} = useSidebarStore();
-	const {isCollapsed} = props;
+	const { isOpen, open, close } = useSidebarStore();
+	const { isCollapsed } = props;
 	React.useEffect(() => {
 		if (isCollapsed) {
 			close();
@@ -152,7 +152,7 @@ export default function TheSidebar(props: Props) {
 }
 
 function Header() {
-	const {isOpen, toggle} = useSidebarStore();
+	const { isOpen, toggle } = useSidebarStore();
 	return (
 		<FlexLayout
 			direction="col"
@@ -209,8 +209,8 @@ function Header() {
 	);
 }
 
-function NavGroup({items}: {items: ItemSidebar[]}) {
-	const {isOpen, toggle} = useSidebarStore();
+function NavGroup({ items }: { items: ItemSidebar[] }) {
+	const { isOpen, toggle } = useSidebarStore();
 	return (
 		<FlexLayout direction="col" align="start" className={cn("!font-medium !text-muted-foreground !text-sm", isOpen ? "w-full " : "w-fit ml-1.5")}>
 			{mainNavItems.map((item) => (
@@ -243,7 +243,9 @@ function CollapseItems({
 	items: ItemSidebar[];
 	type?: "network" | "bookmarks";
 }) {
-	const {isOpen, toggle} = useSidebarStore();
+	const { isOpen, toggle } = useSidebarStore();
+	const { open } = useNewFolderStore();
+
 	return (
 		<Collapsible defaultOpen className='w-full'>
 			{isOpen && (
@@ -298,13 +300,13 @@ function CollapseItems({
 						</Link>
 					)}
 					{type === "bookmarks" && (
-						<Link
-							href="#"
+						<DailyButton
+							onClick={() => open()}
 							className={cn(
-								"flex items-center gap-2  group hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								"flex items-center gap-2 text-left !shadow-none !text-muted-foreground !bg-background justify-start rounded-none border-x !px-0 group hover:!bg-hover !h-8 relative transition-all flex-nowrap dark:hover:!text-white dark:hover:!bg-muted",
 								isOpen
-									? " px-3 w-full"
-									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
+									? " !px-3 w-full"
+									: "ml-1.5 w-8 aspect-square justify-center !rounded-[8px] border-none"
 							)}
 						>
 							<div className="min-w-5 min-h-5 flex items-center justify-center"><FolderPlus strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" /></div>
@@ -314,9 +316,9 @@ function CollapseItems({
 									isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
 								)}
 							>
-								New Bookmark
+								New Folder
 							</div>}
-						</Link>
+						</DailyButton>
 					)}
 				</FlexLayout>
 			</CollapsibleContent>

@@ -102,7 +102,7 @@ function FeedCardBlock({ cardData, config }: FeedCardProps) {
                 >
                     <div className="flex flex-col justify-between h-full">
                         <div>
-                            {cardData.type == "promo" && (
+                            {cardData.type !== "promo" && (
                                 <FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
                             )}
                             <FeedTitle cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
@@ -137,9 +137,9 @@ function FeedCardBlock({ cardData, config }: FeedCardProps) {
             }
             {/* Mobile */}
             <Card
-                className={`hidden xs:block md:hidden animate-fade-up w-full px-0 !bg-background border-0 border-t rounded-xl shadow-none transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative`}
+                className={`hidden xs:block md:hidden animate-fade-up w-full px-0 !bg-background border-0 border-t rounded-xl shadow-none transition-all hover:border-foreground/40 hover:shadow-t-xl py-3 gap-2 group relative`}
             >
-                {cardData.type == "promo" && (
+                {cardData.type !== "promo" && (
                     <FeedCardHeader cardData={cardData} isMobile={isMobile} isPhone={isPhone} />
                 )}
                 <div className="flex flex-row gap-x-3 mt-3">

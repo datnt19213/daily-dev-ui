@@ -2,9 +2,9 @@
 import React, { FC } from 'react';
 
 import {
-  LucideFlame,
-  Plus,
-  Settings,
+	LucideFlame,
+	Plus,
+	Settings,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils';
 import { useSideNavStore } from '@/store/state/sidenav';
 
 import Avartar from './components/avartar';
+import path from 'path';
 
 const listTabs = [
 	{
@@ -61,7 +62,7 @@ const HeaderMobile = () => {
 	const isMobile = useIsMobile(1020);
 	const pathName = usePathname();
 
-	if (pathName === "/")
+	if (pathName === "/" || pathName.startsWith("/bookmarks") || pathName.startsWith("/history"))
 		return (
 			<FlexLayout direction="col" align="center" style={{
 				width: isMobile && !isPhone ? "calc(100% - 64px)" : "100%",
