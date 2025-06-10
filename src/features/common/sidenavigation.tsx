@@ -61,13 +61,13 @@ function SideNavigation() {
                                     Theme
                                 </div>
                                 <Card className="rounded-lg shadow-none flex flex-row gap-x-1 p-1">
-                                    <Button size="icon" variant={theme == "dark" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "dark" ? "!bg-foreground/10 text-white" : "")}>
+                                    <Button size="icon" variant={theme == "dark" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "dark" ? "!bg-foreground/10 text-foreground" : "")}>
                                         <Moon />
                                     </Button>
-                                    <Button size="icon" variant={theme == "light" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "light" ? "!bg-foreground/10 text-white" : "")}>
+                                    <Button size="icon" variant={theme == "light" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "light" ? "!bg-foreground/10 text-foreground" : "")}>
                                         <Sun />
                                     </Button>
-                                    <Button size="icon" variant={theme == "optional" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "optional" ? "!bg-foreground/10 text-white" : "")}>
+                                    <Button size="icon" variant={theme == "optional" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "optional" ? "!bg-foreground/10 text-foreground" : "")}>
                                         <Contrast />
                                     </Button>
                                 </Card>

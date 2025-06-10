@@ -67,7 +67,7 @@ function ButtonGroupItem({
                 children
             ) : (
                 <>
-                    <Icon className={isMobile?"size-8":"size-6"} strokeWidth={2} />
+                    <Icon className={isMobile?"size-8":"size-6"} strokeWidth={1.7} />
                     {count !== undefined && count > 0 && (
                         <span className="text-sm" >{count}</span>
                     )}
