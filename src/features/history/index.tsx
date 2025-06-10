@@ -58,7 +58,7 @@ const HistoryPage = () => {
                 className="w-full relative pt-4 md:pt-6 gap-0 pb-6  max-w-4xl mx-auto bg-background text-foreground border-x shadow-md rounded-none"
             >
                 <div className="mb-4 w-full px-4">
-                    <DailyInput placeholder="Search reading history" className="w-full p-2 border rounded-lg bg-background !border-foreground/10 px-5 !py-6" />
+                    <DailyInput placeholder="Search reading history" className="w-full p-2 border rounded-xl bg-background !border-foreground/10 px-5 !py-6" />
                 </div>
                 {historyItems.map((section, index) => (
                     <HistoryCard key={index} section={section} isMobile={isMobile} />

@@ -23,7 +23,7 @@ interface Props {
 function HistoryCard({ section, isMobile }: Props) {
     return (
         <div className="mb-4 w-full">
-            <h2 className="text-sm font-semibold text-gray-500 mb-4 uppercase tracking-wide px-4">{section.date}</h2>
+            <h2 className="text-sm font-semibold text-muted-foreground mb-4 uppercase tracking-wide px-4">{section.date}</h2>
             {
                 section.items.map((item) => (
                     <div
