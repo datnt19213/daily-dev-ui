@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React from 'react';
 
 import {
   LucideBell,
@@ -9,13 +9,13 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 
-import { DailyButton } from "@/components/customs/DailyButton";
-import { FlexLayout } from "@/components/customs/FlexLayout";
-import Image from "@/components/customs/Image";
-import { SearchBar } from "@/components/customs/SearchBar";
-import { useIsMobile } from "@/hooks/common/useMobile";
-import Avartar from "./components/avartar";
-import SideNavigation from "./sidenavigation";
+import { DailyButton } from '@/components/customs/DailyButton';
+import { FlexLayout } from '@/components/customs/FlexLayout';
+import Image from '@/components/customs/Image';
+import { SearchBar } from '@/components/customs/SearchBar';
+import { useIsMobile } from '@/hooks/common/useMobile';
+
+import Avartar from './components/avartar';
 
 const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
@@ -29,7 +29,7 @@ const Header = () => {
 			}}
 			justify="between"
 			align="center"
-			className="border-b bg-white dark:bg-background absolute top-0 left-0 border-gray-300 dark:border-gray-700 w-full px-4"
+			className="border-b bg-white dark:bg-background fixed top-0 left-0 border-gray-300 dark:border-gray-700 w-full px-4"
 		>
 			<div className="flex items-center justify-start min-w-[105px] w-fit lg:w-[400px]">
 				<Link href="/" className="flex items-center justify-start">

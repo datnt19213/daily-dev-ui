@@ -3,7 +3,6 @@ import React from 'react';
 
 import { useTheme } from 'next-themes';
 
-import { SmartLayout } from '@/components/customs/SmartLayout';
 import { Button } from '@/components/ui/button';
 import Header from '@/features/common/header';
 import HeaderMobile from '@/features/common/header-mobile';
@@ -14,6 +13,8 @@ import SideNavigationPhone from '@/features/common/sidenavigation-phone';
 import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
 import { useWrapperRefStore } from '@/store/state/wrapper';
+
+import { useSidebarStore } from '../store/state/sidebar';
 
 interface Props {
 	children: React.ReactNode
@@ -28,6 +29,7 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 	const { setTheme, theme } = useTheme();
 	const ref = React.useRef<HTMLDivElement | any>(null);
 	const { setContainerRef } = useWrapperRefStore();
+	const {isOpen} = useSidebarStore();
 
 	React.useEffect(() => {
 		if (ref.current) {
@@ -35,34 +37,68 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 		}
 	}, [ref.current]);
 	return (
-		<div className={cn("w-full h-dvh", className)}>
-			{!isSwap && <Header />}
-			<Button className='fixed bottom-4 right-4 z-10' onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>Toggle Theme</Button>
-			<SmartLayout direction="horizontal" className={cn("w-full")}>
-				{!isPhone && (
-					<SmartLayout.Header
-						maxSize="240px"
-						minSize="44px"
-						className={cn(
-							"border-r bg-white dark:bg-background border-gray-300 dark:border-gray-700",
-							isMobile ? "pt-0 flex justify-center" : "pt-16",
-							isSwap ? "z-[10]" : "z-[0]"
-						)}
+		<div className={cn("w-full h-dvh flex relative items-start", className)}>
+					{!isSwap && <Header />}
+					<Button
+						className="fixed bottom-4 right-4 z-10"
+						onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
 					>
-						{isSwap && <TheSidebarMobile />}
-						{!isSwap && <TheSidebar isCollapsed={isMobile} />}
-					</SmartLayout.Header>
-				)}
-				<SmartLayout.Body ref={ref} scroll={{
-					y: true
-				}} className={cn("w-full")}>
-					{isPhone && <TheSidebarPhone />}
-					{isSwap && <HeaderMobile />}
-					{children}
-				</SmartLayout.Body>
-			</SmartLayout>
-			<SideNavigationPhone isPhone={isPhone} />
-		</div>
+						Toggle Theme
+					</Button>
+					<div className={cn("flex w-full h-full")}>
+						{!isPhone && (
+							<div
+								style={{
+									maxWidth: isSwap ? "64px" : "240px",
+									minWidth: "44px",
+									width: isOpen ? "100%" : "fit-content",
+								}}
+								className={cn(
+									" fixed left-0 top-0 h-full border-r bg-white dark:bg-background border-gray-300 dark:border-gray-700",
+									isMobile ? "pt-0 flex justify-center" : "pt-16",
+									isSwap ? "z-[10]" : "z-[1]"
+								)}
+							>
+								{isSwap && <TheSidebarMobile />}
+								{!isSwap && <TheSidebar isCollapsed={isMobile} />}
+							</div>
+						)}
+						{isPhone && <TheSidebarPhone />}
+						{isSwap && <HeaderMobile />}
+						<div style={{
+							paddingLeft: isOpen && !isSwap && !isPhone ? "240px" : isSwap && !isPhone ? "64px" : isPhone ? "0px" : "44px",
+						}} className='transition-all w-full'>{children}</div>
+					</div>
+					<SideNavigationPhone isPhone={isPhone} />
+				</div>
+		// <div className={cn("w-full h-dvh", className)}>
+		// 	{!isSwap && <Header />}
+		// 	<Button className='fixed bottom-4 right-4 z-10' onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>Toggle Theme</Button>
+		// 	<SmartLayout direction="horizontal" className={cn("w-full")}>
+		// 		{!isPhone && (
+		// 			<SmartLayout.Header
+		// 				maxSize="240px"
+		// 				minSize="44px"
+		// 				className={cn(
+		// 					"border-r bg-white dark:bg-background border-gray-300 dark:border-gray-700",
+		// 					isMobile ? "pt-0 flex justify-center" : "pt-16",
+		// 					isSwap ? "z-[10]" : "z-[0]"
+		// 				)}
+		// 			>
+		// 				{isSwap && <TheSidebarMobile />}
+		// 				{!isSwap && <TheSidebar isCollapsed={isMobile} />}
+		// 			</SmartLayout.Header>
+		// 		)}
+		// 		<SmartLayout.Body ref={ref} scroll={{
+		// 			y: true
+		// 		}} className={cn("w-full")}>
+		// 			{isPhone && <TheSidebarPhone />}
+		// 			{isSwap && <HeaderMobile />}
+		// 			{children}
+		// 		</SmartLayout.Body>
+		// 	</SmartLayout>
+		// 	<SideNavigationPhone isPhone={isPhone} />
+		// </div>
 	);
 };
 

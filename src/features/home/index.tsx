@@ -2,8 +2,8 @@
 import React, { useEffect } from 'react';
 
 import {
-	Settings2,
-	ShieldCheck,
+  Settings2,
+  ShieldCheck,
 } from 'lucide-react';
 
 import { FeedCard } from '@/components/customs/FeedCard';
@@ -13,8 +13,8 @@ import LoadMoreTrigger from '@/components/customs/LoadMoreTrigger';
 import { SkeletonCard } from '@/components/customs/SkeletonLoaders';
 import { Button } from '@/components/ui/button';
 import {
-	cardDataList,
-	CardDataList,
+  cardDataList,
+  CardDataList,
 } from '@/configs/common';
 import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
@@ -45,7 +45,7 @@ export const HomePage = () => {
 	const isMobile = useIsMobile(1020);
 
 	const generateRandomCards = () => {
-		return Array.from({ length: NUMBER_ITEMS }, () => {
+		return Array.from({ length: itemCount }, () => {
 			const randomIndex = Math.floor(Math.random() * cardDataList.length);
 			return cardDataList[randomIndex];
 		});
@@ -74,17 +74,28 @@ export const HomePage = () => {
 	}, []);
 
 	useEffect(() => {
-		const el = containerRef?.current;
-		if (!el || !hasMore || isLoading || items.length > 0) return;
+		if (!hasMore || isLoading || items.length > 0) return;
 
 		const timeout = setTimeout(() => {
-			if (el.scrollHeight <= el.clientHeight) {
+			if (window.innerHeight >= document.documentElement.scrollHeight) {
 				loadMore();
 			}
 		}, 300);
 
 		return () => clearTimeout(timeout);
-	}, [items.length, hasMore, isLoading, containerRef]);
+	}, [items.length, hasMore, isLoading]);
+	// 	useEffect(() => {
+	// 	const el = containerRef?.current;
+	// 	if (!el || !hasMore || isLoading || items.length > 0) return;
+
+	// 	const timeout = setTimeout(() => {
+	// 		if (el.scrollHeight <= el.clientHeight) {
+	// 			loadMore();
+	// 		}
+	// 	}, 300);
+
+	// 	return () => clearTimeout(timeout);
+	// }, [items.length, hasMore, isLoading, containerRef]);
 	return (
 		<PageContainer>
 			<FlexLayout
@@ -93,6 +104,10 @@ export const HomePage = () => {
 				justify="start"
 				className="w-full relative pt-4 md:pt-5 gap-3 pb-5 px-1 md:px-10"
 			>
+				<GridLayout
+					className={cn("w-fit gap-8", isMobile ? "w-full gap-4" : "")}
+					breakpoints={breakpoints}
+				>
 				<FlexLayout
 					direction="row"
 					justify="start"
@@ -114,10 +129,6 @@ export const HomePage = () => {
 						<ShieldCheck strokeWidth={1.8} className="size-7" />
 					</Button>
 				</FlexLayout>
-				<GridLayout
-					className={cn("w-fit gap-8", isMobile ? "w-full gap-4" : "")}
-					breakpoints={breakpoints}
-				>
 					{items.map((cardData, index) => (
 						<FeedCard key={index} cardData={cardData} isPhone={isPhone} isMobile={isMobile} />
 					))}

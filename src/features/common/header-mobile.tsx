@@ -2,9 +2,9 @@
 import React, { FC } from 'react';
 
 import {
-	LucideFlame,
-	Plus,
-	Settings,
+  LucideFlame,
+  Plus,
+  Settings,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -15,9 +15,9 @@ import Image from '@/components/customs/Image';
 import { SearchBar } from '@/components/customs/SearchBar';
 import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
+import { useSideNavStore } from '@/store/state/sidenav';
 
 import Avartar from './components/avartar';
-import { useSideNavStore } from '@/store/state/sidenav';
 
 const listTabs = [
 	{
@@ -58,11 +58,15 @@ const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 const HeaderMobile = () => {
 	const isPhone = useIsMobile(656);
+	const isMobile = useIsMobile(1020);
 	const pathName = usePathname();
 
 	if (pathName === "/")
 		return (
-			<FlexLayout direction="col" align="center" className={cn("w-full z-10 bg-white dark:bg-background", isPhone ? "fixed top-0 left-0" : "absolute")}>
+			<FlexLayout direction="col" align="center" style={{
+				width: isMobile && !isPhone ? "calc(100% - 64px)" : "100%",
+				left: isMobile && !isPhone ? "64px" : "0",
+			}} className={cn("w-full z-10 bg-white dark:bg-background", isPhone ? "fixed top-0 left-0" : "absolute")}>
 				<PartTop pathName={pathName} isPhone={isPhone} />
 				<PartBottom pathName={pathName} isPhone={isPhone} />
 			</FlexLayout>
