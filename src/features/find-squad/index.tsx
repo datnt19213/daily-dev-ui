@@ -74,6 +74,34 @@ export const FindTheSquads = () => {
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
 						type={"simple"}
 					/>
+					<BoxScroller
+						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
+						type={"simple"}
+					/>
+					<BoxScroller
+						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
+						type={"simple"}
+					/>
+					<BoxScroller
+						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
+						type={"simple"}
+					/>
+					<BoxScroller
+						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
+						type={"simple"}
+					/>
+					<BoxScroller
+						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
+						type={"simple"}
+					/>
+					<BoxScroller
+						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
+						type={"simple"}
+					/>
+					<BoxScroller
+						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
+						type={"simple"}
+					/>
 				</FlexLayout>
 			</FlexLayout>
 		</PageContainer>
