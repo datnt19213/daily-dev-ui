@@ -21,7 +21,7 @@ const DailyButton = React.forwardRef<HTMLButtonElement, DailyButtonProps>(
       primary: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm rounded-lg",
       secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border rounded-lg",
       tertiary: "bg-background text-foreground hover:bg-muted border border-border rounded-lg",
-      ghost: "text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg",
+      ghost: "text-muted-foreground hover:text-foreground hover:bg-muted/50 dark:hover:bg-white/10 rounded-lg",
       floating: "bg-card text-card-foreground shadow-lg border border-border hover:shadow-xl hover:scale-[1.02] rounded-xl backdrop-blur-sm",
       upvote: `${isActive ? 'bg-primary text-primary-foreground' : 'bg-background text-muted-foreground hover:text-foreground hover:bg-muted/50'} rounded-lg border border-border transition-colors`,
       bookmark: `${isActive ? 'bg-amber-500 text-white' : 'bg-background text-muted-foreground hover:text-foreground hover:bg-muted/50'} rounded-lg border border-border transition-colors`,

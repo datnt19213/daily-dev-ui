@@ -45,6 +45,7 @@
     "crypto-js": "^4.2.0",
     "date-fns": "^3.6.0",
     "embla-carousel-react": "^8.6.0",
+    "extract-colors": "^4.2.0",
     "framer-motion": "^12.16.0",
     "i18next": "^25.2.1",
     "input-otp": "^1.4.2",

@@ -1,13 +1,36 @@
-import Image from '@/components/customs/Image';
-import { Avatar, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { cn } from '@/lib/utils';
-import { useSideNavStore } from '@/store/state/sidenav';
-import { Moon, Sun, Settings, LogOut, User, Wallet, FileText, HelpCircle, Users, Bell, BookOpen, LucideSparkle, Contrast } from 'lucide-react';
+import {
+  Bell,
+  BookOpen,
+  Contrast,
+  FileText,
+  HelpCircle,
+  LogOut,
+  LucideSparkle,
+  Moon,
+  Settings,
+  Sun,
+  User,
+  Users,
+  Wallet,
+} from 'lucide-react';
 import { useTheme } from 'next-themes';
 import Link from 'next/link';
+
+import Image from '@/components/customs/Image';
+import {
+  Avatar,
+  AvatarImage,
+} from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
+import { useSideNavStore } from '@/store/state/sidenav';
+
 const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 function SideNavigation() {

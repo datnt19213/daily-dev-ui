@@ -57,8 +57,8 @@ const Header = () => {
 						Level Up<span className="hidden xl:inline-block">&nbsp;with Plus</span>{" "}
 					</span>
 				</DailyButton>
-				<DailyButton variant="secondary" size="icon" className="min-w-10 h-10 border-none">
-					<LucideBell className="min-w-7 h-7 text-gray-500" strokeWidth={1.5} />
+				<DailyButton variant="secondary" size="icon" className="min-w-10 h-10 border-none group">
+					<LucideBell className="min-w-7 h-7 text-gray-500 group-hover:text-black dark:group-hover:text-white transition-all" strokeWidth={1.5} />
 				</DailyButton>
 				<FlexLayout
 					direction="row"
