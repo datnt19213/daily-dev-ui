@@ -35,6 +35,8 @@ import {
 import Image from './Image';
 import { RelevantCard } from './RelevantCard';
 import { FeedCardReport } from './ReportCard';
+import { useFeedModalStore } from '@/store/state/feed-modal';
+import FeedModal from '@/features/feeds';
 
 interface CardData {
     type: "feature" | "promo" | "info";
@@ -86,13 +88,13 @@ function FeedCard({
 }
 function FeedCardBlock({ cardData, config }: FeedCardProps) {
     const { isMobile, isPhone, isReport, setIsReport } = config;
-
+    const { openFeedModal } = useFeedModalStore();
     return (
         <>
             {isReport ? (
                 <FeedCardReport cardData={cardData} setIsReport={setIsReport} />
             ) :
-                <Card
+                <Card onClick={() => openFeedModal()}
                     className={cn(
                         `block xs:hidden md:block w-full animate-fade-up lg:max-w-xs md:max-w-sm rounded-xl  py-3 gap-2 group relative`,
                         isPhone
@@ -136,7 +138,7 @@ function FeedCardBlock({ cardData, config }: FeedCardProps) {
                 </Card>
             }
             {/* Mobile */}
-            <Card
+            <Card onClick={() => openFeedModal()}
                 className={`hidden xs:block md:hidden animate-fade-up w-full px-0 !bg-background border-0 border-t rounded-xl shadow-none transition-all hover:border-foreground/40 hover:shadow-t-xl py-3 gap-2 group relative`}
             >
                 {cardData.type !== "promo" && (
@@ -180,6 +182,7 @@ function FeedCardBlock({ cardData, config }: FeedCardProps) {
                     {cardData.type === "promo" && <PromoteCardFooter isMobile={isMobile} />}
                 </div>
             </Card>
+            <FeedModal cardData={cardData} />
         </>
     );
 }

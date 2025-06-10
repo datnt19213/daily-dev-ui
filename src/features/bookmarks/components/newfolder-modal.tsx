@@ -85,9 +85,9 @@ const NewFolderModal = ({ isPhone }: Props) => {
                         </div>
                     </div>
 
-                    <Button className="mt-4 text-center bg-foreground w-full text-base font-bold hover:bg-foreground/85" size="lg">
+                    <Button className="mt-4 text-center bg-foreground w-full text-base font-bold hover:bg-foreground/85 " size="lg">
                         <LucideSparkle strokeWidth={1.5} className="size-5 text-chart-5" />
-                        Upgrade to Plus
+                        <span className='!text-background'>Upgrade to Plus</span>
                     </Button>
                 </div>
             </Modal>}

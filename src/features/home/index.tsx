@@ -159,6 +159,7 @@ export const HomePage = () => {
 					triggerType={"scroll"}
 				/>
 			</FlexLayout>
+			
 		</PageContainer>
 	);
 };
