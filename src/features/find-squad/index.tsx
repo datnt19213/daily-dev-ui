@@ -10,6 +10,7 @@ import {
   DailyButton,
   FlexLayout,
 } from '@/components/customs';
+import { useIsMobile } from '@/hooks/common/useMobile';
 import PageContainer from '@/providers/page-container';
 
 import { BoxScroller } from './components/box-scroller';
@@ -32,11 +33,12 @@ const list = [
 ];
 
 export const FindTheSquads = () => {
+  const isMobile = useIsMobile(1020);
 	return (
-		<PageContainer className="w-full !pt-0 ">
+		<PageContainer className="w-full !pt-0 md:!pt-16 ">
 			<FlexLayout direction="col" className="relative h-full w-full px-1 sm:px-4 py-4 md:px-20 md:py-5">
 				<BgGradient />
-				<FlexLayout
+				{isMobile && <FlexLayout
 					direction="row"
 					justify="between"
 					align="center"
@@ -46,7 +48,7 @@ export const FindTheSquads = () => {
 					<DailyButton className="bg-black dark:bg-white text-white w-fit dark:text-black hover:bg-black/90 !text-base h-10 !font-bold dark:hover:bg-white/90 transition-all duration-300">
 						<Plus strokeWidth={1.5} className="text-white dark:text-black" /> New Squad
 					</DailyButton>
-				</FlexLayout>
+				</FlexLayout>}
 				<FlexLayout direction="col" className="relative z-[2] w-full h-14">
 					<ListCategory items={list} />
 				</FlexLayout>
