@@ -1,6 +1,7 @@
 import { DailyInput, FlexLayout } from '@/components/customs'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils';
+import { useNewFolderStore } from '@/store/state/newfolder-modal';
 import { BookmarkPlus, ChevronRight, ClockPlus, FileText, Forward, Plus, User, Wallet } from 'lucide-react'
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -8,10 +9,10 @@ import React from 'react'
 
 interface Props {
     isMobile: boolean;
-    onNewFolderClick: () => void;
 }
 
-const SearchBar = ({ isMobile, onNewFolderClick }: Props) => {
+const SearchBar = ({ isMobile }: Props) => {
+    const { open } = useNewFolderStore();
     const pathName = usePathname();
     const isLater = pathName === "/bookmarks/later";
     return (
@@ -60,7 +61,7 @@ const SearchBar = ({ isMobile, onNewFolderClick }: Props) => {
                         <li>
                             <div
                                 className="flex items-center h-10 hover:bg-muted rounded px-4 w-full hover:!text-foreground pl-2"
-                                onClick={onNewFolderClick}
+                                onClick={() => open()}
                             >
                                 <div className='pl-3 flex'>
                                     <Plus className="!size-5 bg-muted px-1 !rounded-sm mr-3" />

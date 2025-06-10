@@ -1,17 +1,11 @@
 "use client";
 import React, { useEffect } from 'react';
 
-import {
-    Settings2,
-    ShieldCheck,
-} from 'lucide-react';
-
 import { FeedCard } from '@/components/customs/FeedCard';
 import { FlexLayout } from '@/components/customs/FlexLayout';
 import { GridLayout } from '@/components/customs/GridLayout';
 import LoadMoreTrigger from '@/components/customs/LoadMoreTrigger';
 import { SkeletonCard } from '@/components/customs/SkeletonLoaders';
-import { Button } from '@/components/ui/button';
 import {
     cardDataList,
     CardDataList,
@@ -22,8 +16,8 @@ import PageContainer from '@/providers/page-container';
 import { useWrapperRefStore } from '@/store/state/wrapper';
 import { useItemsForRows } from '@/utils/itemsInRows';
 import SearchBar from './components/searchbar';
-import Modal from '@/components/customs/Modal';
-import NewFolderModal from './components/newfolder';
+import NewFolderModal from './components/newfolder-modal';
+import NewFolderSheet from './components/newfolder-modal-mobile';
 
 const breakpoints = [
     { minWidth: 0, columns: 1 },
@@ -46,11 +40,7 @@ export const BookmarksPage = () => {
     const { containerRef } = useWrapperRefStore();
     const isPhone = useIsMobile(656);
     const isMobile = useIsMobile(1020);
-    const [isModalOpen, setIsModalOpen] = React.useState(true);
 
-    const handleNewFolderClick = () => {
-        setIsModalOpen(!isModalOpen);
-    };
     const generateRandomCards = () => {
         return Array.from({ length: itemCount }, () => {
             const randomIndex = Math.floor(Math.random() * cardDataList.length);
@@ -99,7 +89,7 @@ export const BookmarksPage = () => {
                 justify="start"
                 className="w-full relative pt-10 md:pt-5 gap-3 pb-5 px-1 md:px-10"
             >
-                <SearchBar isMobile={isMobile} onNewFolderClick={handleNewFolderClick} />
+                <SearchBar isMobile={isMobile} />
                 <GridLayout
                     className={cn("w-fit gap-8", isMobile ? "w-full gap-4" : "")}
                     breakpoints={breakpoints}
@@ -133,11 +123,7 @@ export const BookmarksPage = () => {
                     }
                     triggerType={"scroll"}
                 />
-                <NewFolderModal
-                    isOpen={isModalOpen}
-                    onClose={() => setIsModalOpen(false)}
-                    
-                />
+                {isPhone && <NewFolderSheet />}
             </FlexLayout>
         </PageContainer>
     );

@@ -34,7 +34,8 @@ import {
 import { Sidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import { useSidebarStore } from '@/store/state';
-
+import { useNewFolderStore } from '@/store/state/newfolder-modal';
+import { Button } from '@/components/ui/button';
 const sampleUser = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 const mainNavItems = [
@@ -82,11 +83,6 @@ const bookmarksItems: ItemSidebar[] = [
 		title: "Read it later",
 		icon: <Clock strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
 		url: "/bookmarks/later",
-	},
-	{
-		title: "New folder",
-		icon: <FolderPlus strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "/new-folder",
 	},
 ];
 
@@ -249,6 +245,8 @@ function CollapseItems({
 	type?: "network" | "bookmarks";
 }) {
 	const { isOpen, toggle } = useSidebarStore();
+	const { open } = useNewFolderStore();
+
 	return (
 		<Collapsible defaultOpen className='w-full'>
 			{isOpen && (
@@ -303,13 +301,13 @@ function CollapseItems({
 						</Link>
 					)}
 					{type === "bookmarks" && (
-						<Link
-							href="#"
+						<DailyButton
+							onClick={() => open()}
 							className={cn(
-								"flex items-center gap-2  hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								"flex items-center gap-2 text-left !shadow-none !text-muted-foreground !bg-background justify-start rounded-none border-x !px-0 hover:!bg-hover !h-8 relative transition-all flex-nowrap dark:hover:!text-white dark:hover:!bg-muted",
 								isOpen
-									? " px-3 w-full"
-									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
+									? " !px-3 w-full"
+									: "ml-1.5 w-8 aspect-square justify-center !rounded-[8px] border-none"
 							)}
 						>
 							<div className="min-w-5 min-h-5 flex items-center justify-center"><FolderPlus strokeWidth={1.5} className="!w-5 h-5 text-gray-600" /></div>
@@ -319,9 +317,9 @@ function CollapseItems({
 									isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
 								)}
 							>
-								New Bookmark
+								New Folder
 							</div>}
-						</Link>
+						</DailyButton>
 					)}
 				</FlexLayout>
 			</CollapsibleContent>
