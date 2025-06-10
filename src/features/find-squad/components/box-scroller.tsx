@@ -1,16 +1,23 @@
 "use client";
-import React, {
-  forwardRef,
-  ReactNode,
-} from 'react';
+import React, { FC } from 'react';
+
+import {
+  Atom,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 
 import { FlexLayout } from '@/components/customs';
+import { Button } from '@/components/ui/button';
+import { useIsMobile } from '@/hooks/common/useMobile';
+import { useHorizontalScroll } from '@/hooks/common/useScrollHorizonal';
 
 import { Card } from './card';
 
 interface BoxScrollerProps {
-	boxLabel: ReactNode | string;
+	boxLabel: string | React.ReactNode;
 	type: "simple" | "complex";
+	navigate?: () => void;
 }
 
 const cardData = [
@@ -31,9 +38,10 @@ const cardData = [
 			],
 			numbers: "2.6K",
 		},
-		membersCount: "2.6K",
-		accessTag: null,
+		membersCount: "2.6K members",
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "MongoDB_Official",
@@ -52,9 +60,10 @@ const cardData = [
 			],
 			numbers: "1K",
 		},
-		membersCount: "1K",
-		accessTag: null,
+		membersCount: "1K members",
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "DevOps",
@@ -73,9 +82,10 @@ const cardData = [
 			],
 			numbers: "6.3K",
 		},
-		membersCount: "6.3K",
-		accessTag: null,
+		membersCount: "6.3K members",
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "Node.js developers",
@@ -90,8 +100,9 @@ const cardData = [
 			numbers: "31.3K",
 		},
 		membersCount: "31.3K members",
-		accessTag: null,
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "PHP Dev",
@@ -110,8 +121,9 @@ const cardData = [
 			numbers: "17.4K",
 		},
 		membersCount: "17.4K members",
-		accessTag: null,
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "Learn Python",
@@ -126,8 +138,9 @@ const cardData = [
 			numbers: "16.0K",
 		},
 		membersCount: "16.0K members",
-		accessTag: null,
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "Svelte Developers",
@@ -146,9 +159,10 @@ const cardData = [
 			],
 			numbers: "2.6K",
 		},
-		membersCount: "2.6K",
-		accessTag: null,
+		membersCount: "2.6K members",
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "MongoDB_Official",
@@ -167,9 +181,10 @@ const cardData = [
 			],
 			numbers: "1K",
 		},
-		membersCount: "1K",
-		accessTag: null,
+		membersCount: "1K members",
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "DevOps",
@@ -188,9 +203,10 @@ const cardData = [
 			],
 			numbers: "6.3K",
 		},
-		membersCount: "6.3K",
-		accessTag: null,
+		membersCount: "6.3K members",
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "Node.js developers",
@@ -209,8 +225,9 @@ const cardData = [
 			numbers: "31.3K",
 		},
 		membersCount: "31.3K members",
-		accessTag: null,
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "PHP Dev",
@@ -229,8 +246,9 @@ const cardData = [
 			numbers: "17.4K",
 		},
 		membersCount: "17.4K members",
-		accessTag: null,
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 	{
 		title: "Learn Python",
@@ -252,20 +270,56 @@ const cardData = [
 			numbers: "16.0K",
 		},
 		membersCount: "16.0K members",
-		accessTag: null,
+		accessTag: "@technical",
 		button: "Join Squad",
+		buttonSmall: "Join",
 	},
 ];
 
-export const BoxScroller = forwardRef<HTMLDivElement, BoxScrollerProps>(({boxLabel, type}, ref) => {
-  return (
-    <FlexLayout direction="col" className="w-full gap-4">
-      {typeof boxLabel === "string" && <h2 className="text-2xl font-bold mb-4 text-black dark:text-white">{boxLabel}</h2> || boxLabel}
-      <FlexLayout ref={ref} className="overflow-x-scroll scrollbar-none gap-4">
-        {cardData.map((card, index) => (
-          <Card key={index} type={type} {...card} />
-        ))}
-      </FlexLayout>
-    </FlexLayout>
-  );
-});
+export const BoxScroller: FC<BoxScrollerProps> = ({boxLabel, type, navigate}) => {
+	const {containerRef, scroll, canScrollLeft, canScrollRight} = useHorizontalScroll();
+	const isPhone = useIsMobile(656)
+	return (
+		<FlexLayout direction="col" className="w-full gap-4 px-4 sm:px-0">
+			<FlexLayout direction="row" align="center" justify="between" className="gap-2">
+				{typeof boxLabel === "string" && <FlexLayout direction="row" align="center" className="gap-2">
+					<Atom size={32} className="text-black dark:text-white" />
+					<h2 className="text-2xl font-bold text-black dark:text-white">{boxLabel}</h2>
+				</FlexLayout> || boxLabel}
+				<FlexLayout direction="row" align="center" className="gap-2">
+					<Button
+						variant="ghost"
+						disabled={!canScrollLeft}
+						className="text-black dark:text-white hover:bg-white/10 dark:hover:bg-white/10 hidden sm:flex"
+						onClick={() => scroll("left")}
+					>
+						<ChevronLeft size={24} />
+					</Button>
+					<Button
+						variant="ghost"
+						disabled={!canScrollRight}
+						className="text-black dark:text-white hover:bg-white/10 dark:hover:bg-white/10 hidden sm:flex"
+						onClick={() => scroll("right")}
+					>
+						<ChevronRight size={24} />
+					</Button>
+					<Button
+						onClick={() => navigate && navigate()}
+						variant="ghost"
+						className="text-gray-600 dark:text-white hover:text-black font-semibold text-base  hover:bg-black/5 dark:hover:bg-white/10"
+					>
+						See All
+					</Button>
+				</FlexLayout>
+			</FlexLayout>
+			<FlexLayout ref={containerRef} className="overflow-visible flex-col w-full sm:flex-row sm:overflow-x-scroll scrollbar-none gap-0 sm:gap-4">
+				{isPhone && cardData.slice(0, 5).map((card, index) => (
+					<Card key={index} type={type} {...card} />
+				))}
+				{!isPhone && cardData.map((card, index) => (
+					<Card key={index} type={type} {...card} />
+				))}
+			</FlexLayout>
+		</FlexLayout>
+	);
+};
