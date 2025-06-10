@@ -18,9 +18,9 @@ interface Props {
             upvotes: string;
         }[];
     }
-    isMobile: boolean;
+    isPhone: boolean;
 }
-function HistoryCard({ section, isMobile }: Props) {
+function HistoryCard({ section, isPhone }: Props) {
     return (
         <div className="mb-4 w-full">
             <h2 className="text-sm font-semibold text-muted-foreground mb-4 uppercase tracking-wide px-4">{section.date}</h2>
@@ -28,11 +28,11 @@ function HistoryCard({ section, isMobile }: Props) {
                 section.items.map((item) => (
                     <div
                         key={item.id}
-                        className={"flex items-center justify-between p-3 px-10 hover:bg-muted w-full transition-all "}
+                        className={"animate-fade duration-800 flex items-center justify-between p-3 px-10 hover:bg-muted w-full transition-all "}
                     >
                         <div className="flex lex-row space-x-3 w-full">
                             <div className='flex !w-3/12 !h-2/12 relative'>
-                                <AspectRatio ratio={isMobile ? 1 : 11 / 6} className="mr-3 overflow-hidden relative rounded-lg w-full">
+                                <AspectRatio ratio={isPhone ? 1 : 11 / 6} className="mr-3 overflow-hidden relative rounded-lg w-full">
                                     <Image
                                         src={item.image}
                                         alt={item.title || "Card image"}
@@ -40,13 +40,13 @@ function HistoryCard({ section, isMobile }: Props) {
                                     />
 
                                 </AspectRatio>
-                                <Avatar className={cn("size-8 absolute top-1/2 -translate-y-1/2 -left-4 !border-4 !border-white z-10",isMobile?"!size-7":"")}>
+                                <Avatar className={cn("size-8 absolute top-1/2 -translate-y-1/2 -left-4 !border-4 !border-white z-10", isPhone ? "!size-7" : "")}>
                                     <AvatarImage src={item.avatar}
                                         alt="Tech icon" />
                                 </Avatar>
 
                             </div>
-                            <div className={cn('flex flex-row justify-between w-full items-center', isMobile ? "flex-col items-start" : "flex-row")}>
+                            <div className={cn('flex flex-row justify-between w-full items-center', isPhone ? "flex-col items-start" : "flex-row")}>
                                 <div className="flex-row min-w-0">
                                     <h3 className="text-sm font-medium text-foreground text-clip">{item.title}</h3>
                                     <p className="text-xs text-muted-foreground">

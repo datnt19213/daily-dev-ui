@@ -3,23 +3,23 @@
 import * as React from 'react';
 
 import {
-  Bookmark,
-  ChevronDown,
-  Clock,
-  Compass,
-  FolderPlus,
-  Globe,
-  Hash,
-  History,
-  LinkIcon,
-  MessageSquare,
-  Plus,
-  Search,
-  SidebarClose,
-  SidebarOpen,
-  Trophy,
-  UserPlus,
-  Users,
+	Bookmark,
+	ChevronDown,
+	Clock,
+	Compass,
+	FolderPlus,
+	Globe,
+	Hash,
+	History,
+	LinkIcon,
+	MessageSquare,
+	Plus,
+	Search,
+	SidebarClose,
+	SidebarOpen,
+	Trophy,
+	UserPlus,
+	Users,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -27,9 +27,9 @@ import { DailyButton } from '@/components/customs/DailyButton';
 import { FlexLayout } from '@/components/customs/FlexLayout';
 import Image from '@/components/customs/Image';
 import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
+	Collapsible,
+	CollapsibleContent,
+	CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 import { Sidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
@@ -38,7 +38,7 @@ import { useSidebarStore } from '@/store/state';
 const sampleUser = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 const mainNavItems = [
-	{title: "My feed", icon: sampleUser, url: "#"},
+	{ title: "My feed", icon: sampleUser, url: "#" },
 	{
 		title: "Following",
 		icon: <Users strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
@@ -76,12 +76,12 @@ const bookmarksItems: ItemSidebar[] = [
 	{
 		title: "Quick saves",
 		icon: <Bookmark strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "/quick-saves",
+		url: "/bookmarks",
 	},
 	{
 		title: "Read it later",
 		icon: <Clock strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "/read-it-later",
+		url: "/bookmarks/later",
 	},
 	{
 		title: "New folder",
@@ -91,8 +91,8 @@ const bookmarksItems: ItemSidebar[] = [
 ];
 
 const discoverItems: ItemSidebar[] = [
-	{title: "Tags", icon: <Hash strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "/tags"},
-	{title: "Sources", icon: <Globe strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "/sources"},
+	{ title: "Tags", icon: <Hash strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "/tags" },
+	{ title: "Sources", icon: <Globe strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "/sources" },
 	{
 		title: "Leaderboard",
 		icon: <Trophy strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
@@ -121,8 +121,8 @@ type Props = React.ComponentProps<typeof Sidebar> & {
 };
 
 export default function TheSidebar(props: Props) {
-	const {isOpen, open, close} = useSidebarStore();
-	const {isCollapsed} = props;
+	const { isOpen, open, close } = useSidebarStore();
+	const { isCollapsed } = props;
 	React.useEffect(() => {
 		if (isCollapsed) {
 			close();
@@ -157,7 +157,7 @@ export default function TheSidebar(props: Props) {
 }
 
 function Header() {
-	const {isOpen, toggle} = useSidebarStore();
+	const { isOpen, toggle } = useSidebarStore();
 	return (
 		<FlexLayout
 			direction="col"
@@ -214,8 +214,8 @@ function Header() {
 	);
 }
 
-function NavGroup({items}: {items: ItemSidebar[]}) {
-	const {isOpen, toggle} = useSidebarStore();
+function NavGroup({ items }: { items: ItemSidebar[] }) {
+	const { isOpen, toggle } = useSidebarStore();
 	return (
 		<FlexLayout direction="col" align="start" className={cn("!font-medium !text-muted-foreground !text-sm", isOpen ? "w-full " : "w-fit ml-1.5")}>
 			{mainNavItems.map((item) => (
@@ -248,7 +248,7 @@ function CollapseItems({
 	items: ItemSidebar[];
 	type?: "network" | "bookmarks";
 }) {
-	const {isOpen, toggle} = useSidebarStore();
+	const { isOpen, toggle } = useSidebarStore();
 	return (
 		<Collapsible defaultOpen className='w-full'>
 			{isOpen && (

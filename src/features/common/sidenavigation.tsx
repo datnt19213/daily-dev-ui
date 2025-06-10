@@ -11,7 +11,7 @@ import Link from 'next/link';
 const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 function SideNavigation() {
-    const { theme } = useTheme()
+    const { setTheme, theme } = useTheme();
     const { close, status } = useSideNavStore()
     return (
         <Popover open={status} onOpenChange={() => close()}>
@@ -41,84 +41,106 @@ function SideNavigation() {
                         <ul className="space-y-0">
                             <div className='border-t py-1'>
                                 <li className="">
-                                    <Link href="/profile" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <User className="!size-4 mr-3" /> Your profile
+                                    <Link href="/profile" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <User className="!size-5 mr-3" /> Your profile
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/wallet" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <Wallet className="!size-4 mr-3" /> Core wallet
+                                    <Link href="/wallet" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <Wallet className="!size-5 mr-3" /> Core wallet
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/devcard" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <FileText className="!size-4 mr-3" /> DevCard
+                                    <Link href="/devcard" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <FileText className="!size-5 mr-3" /> DevCard
                                     </Link>
                                 </li>
                             </div>
-                            <li className="flex flex-row border-t py-1 hover:bg-foreground/5 rounded">
-                                <div className="w-full flex items-center p-2  ">
-                                    Theme
-                                </div>
+                            <li className="flex flex-row border-t py-1">
+                                <div className="w-full flex items-center px-2 h-8">Theme</div>
                                 <Card className="rounded-lg shadow-none flex flex-row gap-x-1 p-1">
-                                    <Button size="icon" variant={theme == "dark" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "dark" ? "!bg-foreground/10 text-foreground" : "")}>
+                                    <Button
+                                        size="icon"
+                                        variant={theme === 'dark' ? 'outline' : 'ghost'}
+                                        onClick={() => setTheme('dark')}
+                                        className={cn(
+                                            'flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7',
+                                            theme === 'dark' ? '!bg-foreground/10 text-foreground' : ''
+                                        )}
+                                    >
                                         <Moon />
                                     </Button>
-                                    <Button size="icon" variant={theme == "light" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "light" ? "!bg-foreground/10 text-foreground" : "")}>
+                                    <Button
+                                        size="icon"
+                                        variant={theme === 'light' ? 'outline' : 'ghost'}
+                                        onClick={() => setTheme('light')}
+                                        className={cn(
+                                            'flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7',
+                                            theme === 'light' ? '!bg-foreground/10 text-foreground' : ''
+                                        )}
+                                    >
                                         <Sun />
                                     </Button>
-                                    <Button size="icon" variant={theme == "optional" ? "outline" : "ghost"} className={cn("flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7", theme == "optional" ? "!bg-foreground/10 text-foreground" : "")}>
+                                    <Button
+                                        size="icon"
+                                        variant={theme === 'default' ? 'outline' : 'ghost'}
+                                        onClick={() => setTheme('default')}
+                                        className={cn(
+                                            'flex items-center hover:!bg-foreground/5 hover:text-foreground text-muted-foreground rounded-md size-7',
+                                            theme === 'default' ? '!bg-foreground/10 text-foreground' : ''
+                                        )}
+                                    >
                                         <Contrast />
                                     </Button>
                                 </Card>
                             </li>
                             <div className='border-t py-1'>
                                 <li>
-                                    <Link href="/settings" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <Settings className="!size-4 mr-3" /> Settings
+                                    <Link href="/settings" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <Settings className="!size-5 mr-3" /> Settings
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/subscriptions" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <Bell className="!size-4 mr-3" /> Subscriptions
+                                    <Link href="/subscriptions" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <Bell className="!size-5 mr-3" /> Subscriptions
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/organizations" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <Users className="!size-4 mr-3" /> Organizations
+                                    <Link href="/organizations" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <Users className="!size-5 mr-3" /> Organizations
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/invite" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <Users className="!size-4 mr-3" /> Invite friends
+                                    <Link href="/invite" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <Users className="!size-5 mr-3" /> Invite friends
                                     </Link>
                                 </li>
                             </div>
                             <div className='border-t py-1'>
                                 <li>
-                                    <Link href="/changelog" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <BookOpen className="!size-4 mr-3" /> Changelog
+                                    <Link href="/changelog" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <BookOpen className="!size-5 mr-3" /> Changelog
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/advertise" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <Bell className="!size-4 mr-3" /> Advertise
+                                    <Link href="/advertise" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <Bell className="!size-5 mr-3" /> Advertise
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/docs" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <FileText className="!size-4 mr-3" /> Docs
+                                    <Link href="/docs" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <FileText className="!size-5 mr-3" /> Docs
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/support" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                        <HelpCircle className="!size-4 mr-3" /> Support
+                                    <Link href="/support" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                        <HelpCircle className="!size-5 mr-3" /> Support
                                     </Link>
                                 </li>
                             </div>
                             <li className='border-t py-1'>
-                                <Link href="/logout" className="flex items-center p-2 hover:bg-foreground/5 rounded">
-                                    <LogOut className="!size-4 mr-3" /> Log out
+                                <Link href="/logout" className="flex items-center px-2 h-8 hover:bg-muted rounded">
+                                    <LogOut className="!size-5 mr-3" /> Log out
                                 </Link>
                             </li>
                         </ul>

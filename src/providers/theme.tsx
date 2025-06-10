@@ -10,7 +10,7 @@ export function ThemeProvider({
 	children,
 	...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
-  const {theme} = useTheme();
+	const { theme } = useTheme();
 	return (
 		<NextThemesProvider
 			attribute="class"
