@@ -68,17 +68,16 @@ export const Followings = () => {
 	}, []);
 
 	useEffect(() => {
-		const el = containerRef?.current;
-		if (!el || !hasMore || isLoading || items.length > 0) return;
+		if (!hasMore || isLoading || items.length > 0) return;
 
 		const timeout = setTimeout(() => {
-			if (el.scrollHeight <= el.clientHeight) {
+			if (window.innerHeight >= document.documentElement.scrollHeight) {
 				loadMore();
 			}
 		}, 300);
 
 		return () => clearTimeout(timeout);
-	}, [items.length, hasMore, isLoading, containerRef]);
+	}, [items.length, hasMore, isLoading]);
 	return (
 		<PageContainer>
 			<FlexLayout

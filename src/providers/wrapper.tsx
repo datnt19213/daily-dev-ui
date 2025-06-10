@@ -54,7 +54,7 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 									width: isOpen ? "100%" : "fit-content",
 								}}
 								className={cn(
-									" fixed left-0 top-0 h-full border-r bg-white dark:bg-background border-gray-300 dark:border-gray-700",
+									" fixed left-0 top-0 h-full border-r bg-white dark:bg-background border-gray-300 dark:border-gray-700 overflow-y-scroll scrollbar-none pb-4",
 									isMobile ? "pt-0 flex justify-center" : "pt-16",
 									isSwap ? "z-[10]" : "z-[1]"
 								)}

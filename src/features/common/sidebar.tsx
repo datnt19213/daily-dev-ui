@@ -3,6 +3,7 @@
 import * as React from 'react';
 
 import {
+  Atom,
   Bookmark,
   ChevronDown,
   Clock,
@@ -14,11 +15,9 @@ import {
   LinkIcon,
   MessageSquare,
   Plus,
-  Search,
   SidebarClose,
   SidebarOpen,
   Trophy,
-  UserPlus,
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -41,17 +40,17 @@ const mainNavItems = [
 	{title: "My feed", icon: sampleUser, url: "#"},
 	{
 		title: "Following",
-		icon: <Users strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
+		icon: <Users strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/following",
 	},
 	{
 		title: "Explore",
-		icon: <Compass strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
+		icon: <Compass strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/explore",
 	},
 	{
 		title: "History",
-		icon: <History strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
+		icon: <History strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/history",
 	},
 ];
@@ -59,7 +58,7 @@ const mainNavItems = [
 const customFeedsItems: ItemSidebar[] = [
 	{
 		title: "Custom feed",
-		icon: <Plus strokeWidth={1.5} className="w-5 h-5 text-gray-600" />,
+		icon: <Plus strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/custom-feed",
 	},
 ];
@@ -67,7 +66,7 @@ const customFeedsItems: ItemSidebar[] = [
 const networkItems: ItemSidebar[] = [
 	{
 		title: "Find Squads",
-		icon: <Search strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		icon: <Atom strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/find-squads",
 	},
 ];
@@ -75,37 +74,33 @@ const networkItems: ItemSidebar[] = [
 const bookmarksItems: ItemSidebar[] = [
 	{
 		title: "Quick saves",
-		icon: <Bookmark strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		icon: <Bookmark strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/quick-saves",
 	},
 	{
 		title: "Read it later",
-		icon: <Clock strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		icon: <Clock strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/read-it-later",
 	},
-	{
-		title: "New folder",
-		icon: <FolderPlus strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
-		url: "/new-folder",
-	},
+
 ];
 
 const discoverItems: ItemSidebar[] = [
-	{title: "Tags", icon: <Hash strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "/tags"},
-	{title: "Sources", icon: <Globe strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />, url: "/sources"},
+	{title: "Tags", icon: <Hash strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />, url: "/tags"},
+	{title: "Sources", icon: <Globe strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />, url: "/sources"},
 	{
 		title: "Leaderboard",
-		icon: <Trophy strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		icon: <Trophy strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/leaderboard",
 	},
 	{
 		title: "Discussions",
-		icon: <MessageSquare strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		icon: <MessageSquare strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/discussions",
 	},
 	{
 		title: "Submit a link",
-		icon: <LinkIcon strokeWidth={1.5} className="!w-5 h-5 text-gray-600" />,
+		icon: <LinkIcon strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
 		url: "/submit-a-link",
 	},
 ];
@@ -223,7 +218,7 @@ function NavGroup({items}: {items: ItemSidebar[]}) {
 					key={item.title}
 					href={item.url}
 					className={cn(
-						"flex items-center gap-2 mx-auto hover:bg-hover h-8 dark:hover:text-white dark:hover:bg-muted ",
+						"flex items-center group gap-2 mx-auto hover:bg-hover h-8 dark:hover:text-white dark:hover:bg-muted ",
 						isOpen ? "px-3 w-full" : "px-1 w-fit aspect-square justify-center rounded-[8px]"
 					)}
 				>
@@ -264,7 +259,7 @@ function CollapseItems({
 							key={item.title}
 							href={item.url}
 							className={cn(
-								"flex items-center gap-2  hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								"flex items-center gap-2 group hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
 								isOpen
 									? " px-3 w-full"
 									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
@@ -285,13 +280,13 @@ function CollapseItems({
 						<Link
 							href="#"
 							className={cn(
-								"flex items-center gap-2  hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								"flex items-center gap-2 group hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
 								isOpen
 									? " px-3 w-full"
 									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
 							)}
 						>
-							<div className="min-w-5 min-h-5 flex items-center justify-center"><UserPlus strokeWidth={1.8} className="!w-5 h-5 text-gray-600" /></div>
+							<div className="min-w-5 min-h-5 flex items-center justify-center"><Plus strokeWidth={1.8} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" /></div>
 							{isOpen && <div
 								className={cn(
 									"text-nowrap overflow-hidden",
@@ -306,13 +301,13 @@ function CollapseItems({
 						<Link
 							href="#"
 							className={cn(
-								"flex items-center gap-2  hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								"flex items-center gap-2  group hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
 								isOpen
 									? " px-3 w-full"
 									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
 							)}
 						>
-							<div className="min-w-5 min-h-5 flex items-center justify-center"><FolderPlus strokeWidth={1.5} className="!w-5 h-5 text-gray-600" /></div>
+							<div className="min-w-5 min-h-5 flex items-center justify-center"><FolderPlus strokeWidth={1.5} className="bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" /></div>
 							{isOpen && <div
 								className={cn(
 									"text-nowrap overflow-hidden",

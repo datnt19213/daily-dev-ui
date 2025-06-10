@@ -58,6 +58,7 @@ body {
   --shadow-down-white: var(--shadow-down);
   --shadow-down-greeen: var(--shadow-down-green);
   --shadow-down-dark: var(--shadow-down-dark);
+  --shadow-down-dark-strong: var(--shadow-down-dark-strong);
   --breakpoint-xs: 500px;
   --breakpoint-sm: 656px;
   --breakpoint-md: 1020px;
@@ -107,6 +108,7 @@ body {
   --shadow-down: 0 8px 25px -8px rgba(0, 0, 0, 0.1);
   --shadow-down-green: 0 8px 25px -8px #1ddc6fa3;
   --shadow-down-dark: 0 8px 25px -8px #525866;
+  --shadow-down-dark-strong: 0 14px 14px -6px #000000a3;
 }
 
 .dark {
@@ -148,6 +150,7 @@ body {
   --shadow-down-white: 0 8px 25px -8px rgba(255, 255, 255, 0.1);
   --shadow-down-green: 0 8px 25px -8px #1ddc6fa3;
   --shadow-down-dark: 0 8px 25px -8px #525866;
+  --shadow-down-dark-strong: 0 14px 14px -6px #000000a3;
 }
 
 @layer base {
