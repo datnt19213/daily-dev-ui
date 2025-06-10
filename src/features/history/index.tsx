@@ -1,3 +1,4 @@
+'use client';
 import PageContainer from '@/providers/page-container';
 import React from 'react';
 import { Bookmark, Share2, ArrowUp, ArrowBigUp, ArrowBigDown, EllipsisVertical } from 'lucide-react';
@@ -6,6 +7,8 @@ import { AspectRatio } from '@/components/ui/aspect-ratio';
 import Image from '@/components/customs/Image';
 import { Avatar, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import HistoryCard from './components/historycard';
+import { useIsMobile } from '@/hooks/common/useMobile';
 
 const HistoryPage = () => {
     const historyItems = [
@@ -33,7 +36,7 @@ const HistoryPage = () => {
         {
             date: 'Fri, Jun 6',
             items: [
-                { id: 7, title: 'New Awards just dropped', image: 'https://media.daily.dev/image/upload/s--KKvr2G0L--/f_auto/v1749043837/posts/UrrHDlv48?_a=BAMClqUq0', readTime: '12m read time', avatar: 'https://media.daily.dev/image/upload/s--vJBHs0AN--/f_auto/v1725372436/squads/33f80cec-bf85-40a3-b3e1-c34718b1b7d7', upvotes: '70 upvotes', new: true },
+                { id: 7, title: 'New Awards just dropped', image: 'https://media.daily.dev/image/upload/s--KKvr2G0L--/f_auto/v1749043837/posts/UrrHDlv48?_a=BAMClqUq0', readTime: '12m read time', avatar: 'https://media.daily.dev/image/upload/s--vJBHs0AN--/f_auto/v1725372436/squads/33f80cec-bf85-40a3-b3e1-c34718b1b7d7', upvotes: '70 upvotes' },
                 { id: 8, title: 'How to Create a User-Friendly User Interface: A Beginner’s Guide', image: 'https://media.daily.dev/image/upload/s--KKvr2G0L--/f_auto/v1749043837/posts/UrrHDlv48?_a=BAMClqUq0', readTime: '8m read time', avatar: 'https://media.daily.dev/image/upload/s--vJBHs0AN--/f_auto/v1725372436/squads/33f80cec-bf85-40a3-b3e1-c34718b1b7d7', upvotes: '1 upvote' },
             ],
         },
@@ -45,70 +48,20 @@ const HistoryPage = () => {
             ],
         },
     ];
-
+    const isMobile = useIsMobile(656)
     return (
         <PageContainer>
             <FlexLayout
                 direction="col"
                 align="stretch"
                 justify="start"
-                className="w-full relative pt-4 md:pt-6 gap-6 pb-6  max-w-4xl mx-auto bg-background text-foreground border-x shadow-md rounded-none"
+                className="w-full relative pt-4 md:pt-6 gap-0 pb-6  max-w-4xl mx-auto bg-background text-foreground border-x shadow-md rounded-none"
             >
                 <div className="mb-4 w-full px-4">
                     <DailyInput placeholder="Search reading history" className="w-full p-2 border rounded-lg bg-background !border-foreground/10 px-5 !py-6" />
                 </div>
                 {historyItems.map((section, index) => (
-                    <div key={index} className="mb-6 w-full ">
-                        <h2 className="text-sm font-semibold text-gray-500 mb-3 uppercase tracking-wide px-4">{section.date}</h2>
-                        {section.items.map((item) => (
-                            <div
-                                key={item.id}
-                                className="flex items-center justify-between p-3 px-10 hover:bg-muted w-full transition-all "
-                            >
-                                <div className="flex items-center flex-row space-x-3 w-full">
-                                    <div className='flex w-3/12 h-2/12 relative'>
-                                        <AspectRatio ratio={12 / 6} className="mr-3 overflow-hidden relative rounded-2xl">
-                                            <Image
-                                                src={item.image}
-                                                alt={item.title || "Card image"}
-                                                className="w-full h-full object-cover rounded-lg"
-                                            />
-
-                                        </AspectRatio>
-                                        <Avatar className="size-8 absolute top-1/2 -translate-y-1/2 -left-4 !border-4 !border-white z-10">
-                                            <AvatarImage src={item.avatar}
-                                                alt="Tech icon" />
-                                        </Avatar>
-
-                                    </div>
-                                    <div className="flex-row min-w-0 w-full">
-                                        <h3 className="text-sm font-medium text-foreground truncate">{item.title}</h3>
-                                        <p className="text-xs text-muted-foreground">
-                                            {item.readTime} • {item.upvotes}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center space-x-2">
-                                    <ButtonGroupItem
-                                        variant="upvote"
-                                        className='!p-0 !size-8'
-                                    />
-                                    <ButtonGroupItem
-                                        variant='downvote'
-                                        className='!p-0 !size-8'
-                                    >
-                                    </ButtonGroupItem>
-                                    <Button
-                                        variant="default"
-                                        size="icon"
-                                        className={`hover:bg-foreground/20 bg-background text-foreground/80 size-8`}
-                                    >
-                                        <EllipsisVertical size={16} />
-                                    </Button>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <HistoryCard key={index} section={section} isMobile={isMobile} />
                 ))}
             </FlexLayout>
         </PageContainer>
