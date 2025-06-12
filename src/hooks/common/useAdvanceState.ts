@@ -1,5 +1,10 @@
+"use client"
 // hooks/useAdvancedState.ts
-import {useState, useCallback, useRef} from "react";
+import {
+  useCallback,
+  useRef,
+  useState,
+} from 'react';
 
 /**
  * A custom React hook that provides advanced state management capabilities.

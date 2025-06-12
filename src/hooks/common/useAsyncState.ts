@@ -1,5 +1,9 @@
+"use client";
 // hooks/useAsyncState.ts
-import {useState, useCallback} from "react";
+import {
+  useCallback,
+  useState,
+} from 'react';
 
 interface AsyncState<T> {
   data: T | null;

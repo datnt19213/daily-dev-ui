@@ -1,8 +1,10 @@
 import React from 'react';
 
-const page = () => {
+import { SquadDetail } from '@/features/squad/squad-detail';
+
+const page: React.FC<{ params: { slug: string } }> = ({ params }) => {
   return (
-    <div>page</div>
+    <SquadDetail slug={params.slug} />
   )
 }
 

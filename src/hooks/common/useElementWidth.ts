@@ -1,3 +1,4 @@
+"use client";
 // hooks/useElementWidth.ts
 import {
   useEffect,

@@ -1,5 +1,9 @@
+"use client";
 // hooks/useEventListener.ts
-import {useEffect, useRef} from "react";
+import {
+  useEffect,
+  useRef,
+} from 'react';
 
 /**
  * A custom React hook that adds an event listener to the window object and removes it when the component unmounts.

@@ -236,7 +236,7 @@ function Header() {
 					<DailyButton
 						variant="ghost"
 						size="icon"
-						className={cn("!rounded-[8px]", !isOpen && "ml-0.5")}
+						className={cn("!rounded-[8px] !shadow-none !aspect-square min-w-8", !isOpen && "ml-0.5")}
 						onClick={() => toggle()}
 					>
 						<SidebarClose strokeWidth={1.5} className="w-5 h-5" />
@@ -245,7 +245,7 @@ function Header() {
 					<DailyButton
 						variant="ghost"
 						size="icon"
-						className={cn("!rounded-[8px]", !isOpen && "ml-0.5")}
+						className={cn("!rounded-[8px] !shadow-none !aspect-square min-w-8", !isOpen && "ml-0.5")}
 						onClick={() => toggle()}
 					>
 						<SidebarOpen strokeWidth={1.5} className="w-5 h-5" />
