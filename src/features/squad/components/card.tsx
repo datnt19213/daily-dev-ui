@@ -84,8 +84,7 @@ function navigateTo(path: string) {
 					justify="end"
 					align="center"
 					className="overflow-hidden !hidden sm:!flex min-w-[318px] max-w-[318px] min-h-[366px] max-h-[366px] rounded-2xl bg-transparent cursor-pointer"
-					onClick={() => navigateTo(`/squad/abcxyz`)}
-					// onClick={onClick}
+					onClick={onClick}
 				>
 					<FlexLayout
 						direction="col"
@@ -139,7 +138,6 @@ function navigateTo(path: string) {
 					direction="row"
 					align="center"
 					className="sm:hidden w-full gap-4 bg-transparent py-4 rounded-lg cursor-pointer"
-					onClick={() => navigateTo(`/squad/abcxyz`)}
 				>
 					<FlexLayout direction="row" align="center" className="gap-2 w-full">
 						<Image src={bgImage} className="rounded-full min-w-[56px] max-w-[56px] h-[56px] object-cover" />
@@ -161,8 +159,7 @@ function navigateTo(path: string) {
 		<>
 			<FlexLayout
 				className="min-w-[320px] !hidden sm:!flex max-w-[320px] h-[196px] bg-[#f5f8fc] dark:bg-[#1c1f26] rounded-lg p-4 cursor-pointer"
-				onClick={() => navigateTo(`/squad/abcxyz`)}
-				// onClick={onClick}
+				onClick={onClick}
 				direction="col"
 			>
 				<FlexLayout direction="row" align="center" justify="between" className="gap-4">
@@ -199,7 +196,6 @@ function navigateTo(path: string) {
 				direction="row"
 				align="center"
 				className="sm:hidden w-full gap-4 bg-transparent py-4 rounded-lg cursor-pointer"
-				onClick={() => navigateTo(`/squad/abcxyz`)}
 			>
 				<FlexLayout direction="row" align="center" className="gap-2 w-full">
 					<Image src={bgImage} className="rounded-full min-w-[56px] max-w-[56px] h-[56px] object-cover" />

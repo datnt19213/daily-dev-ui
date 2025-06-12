@@ -322,10 +322,10 @@ export const BoxScroller: FC<BoxScrollerProps> = ({boxLabel, type, navigateSeeAl
 			</FlexLayout>
 			<FlexLayout ref={containerRef} className="overflow-visible flex-col w-full sm:flex-row sm:overflow-x-scroll scrollbar-none gap-0 sm:gap-4">
 				{isPhone && cardData.slice(0, 5).map((card, index) => (
-					<Card key={index} type={type} {...card} onClick={() => navigate(`/find-squads/${card.title}`)} />
+					<Card key={index} type={type} {...card} onClick={() => navigate(`/squads/${card.title}`)} />
 				))}
 				{!isPhone && cardData.map((card, index) => (
-					<Card key={index} type={type} {...card} onClick={() => navigate(`/find-squads/${card.title}`)} />
+					<Card key={index} type={type} {...card} onClick={() => navigate(`/squads/${card.title}`)} />
 				))}
 			</FlexLayout>
 		</FlexLayout>

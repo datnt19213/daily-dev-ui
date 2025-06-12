@@ -1,3 +1,4 @@
+"use client";
 /**
  * A custom React hook for managing WebSocket connections with automatic reconnection capabilities.
  *
@@ -46,7 +47,12 @@
  * }, []);
  * ```
  */
-import {useState, useCallback, useEffect, useRef} from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 interface WebSocketOptions {
   onOpen?: (event: Event) => void;

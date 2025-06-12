@@ -22,7 +22,7 @@ import PageContainer from '@/providers/page-container';
 import { useWrapperRefStore } from '@/store/state/wrapper';
 import { useItemsForRows } from '@/utils/itemsInRows';
 
-const breakpoints = [
+export const breakpoints = [
 	{ minWidth: 0, columns: 1 },
 	{ minWidth: 656, columns: 1 },
 	{ minWidth: 1020, columns: 2 },
