@@ -3,7 +3,7 @@ import Modal from '@/components/customs/Modal';
 import { Button } from '@/components/ui/button';
 import { useFeedModalStore } from '@/store/state/feed-modal';
 import { LucideSparkle, LucideUser, LucideClock, LucideThumbsUp, ChevronLeft, ChevronRight, EllipsisVertical, X, ExternalLink } from 'lucide-react';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import FeedContentDetail from './components/feedcontent-detail';
 import CommentSection from './components/comment-section';
 import { SquadCard } from './components/squad-card';
@@ -11,6 +11,9 @@ import Recommend from './components/recommend-block';
 import Table from './components/table';
 import PostNavigation from './components/post-navigation';
 import UserSection from './components/user-section';
+import { useScrollPosition } from '@/hooks/common/useScrollVertical';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { cn } from '@/lib/utils';
 
 interface CardData {
     type: 'feature' | 'promo' | 'info';
@@ -97,80 +100,94 @@ function FeedModal({ cardData, detailType }: Props) {
     const { status, closeFeedModal } = useFeedModalStore();
     const content = "The post details an individual's comprehensive knowledge management workflow using Obsidian for note-taking. It emphasizes the significance of plaintext files and Markdown, utilizing Vim motions for efficient note creation. The workflow aims to achieve a 'Deeper Life' by maintaining a 'Second Brain' for all personal and professional knowledge. Key components include a well-defined note-taking process, essential plugins, and the importance of open file formats. The author also shares insights on how this systematic approach has enhanced clarity, organization, and the ease of retrieving information.";
 
+    const handleClose = () => {
+        setShowPostNavigation(false);
+        closeFeedModal();
+    };
+
     const [showPostNavigation, setShowPostNavigation] = useState(false);
 
+    const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+        const scrollTop = e.currentTarget.scrollTop;
+        setShowPostNavigation(scrollTop > 80);
+    };
 
     return (
-        <Modal
-            isOpen={status}
-            onClose={() => closeFeedModal()}
-            className="px-0 gap-y-0 py-0 !rounded-2xl w-full min-w-[1020px] mx-auto h-[90vh] max-h-[90vh]"
-            contentClassName="overflow-y-auto scrollbar-none"
-            showHeader={false}
-        >
-            <div className='relative z-[2] bg-background !rounded-2xl '>
-                <PostNavigation closeFeedModal={closeFeedModal} showPostNavigation={showPostNavigation} />
-                <div className="w-full relative flex-1  md:flex-row md:pb-0 flex flex-col pb-6">
-                    <div className='relative flex min-w-0 flex-1 flex-col px-4 md:px-8'>
-                        <div className='flex gap-x-2 py-6'>
-                            <Button className='!bg-background hover:!bg-muted text-muted-foreground hover:text-foreground shadow-none h-10 w-10 !p-0'><ChevronLeft className='size-7' strokeWidth={1.2} /></Button>
-                            <Button className='!bg-background hover:!bg-muted text-muted-foreground hover:text-foreground shadow-none h-10 w-10 !p-0'><ChevronRight className='size-7' strokeWidth={1.2} /></Button>
-                        </div>
-                        <FeedContentDetail
-                            content={content}
-                            squad={{
-                                name: "nuxtandvue",
-                                avatar: "https://media.daily.dev/image/upload/s--AQhhKEtm--/f_auto/v1735316658/squads/a41f99d2-8439-4100-a646-848ba12512f6"
-                            }}
-                            type={detailType}
-                            user={{
-                                fullName: "Ismael garcia",
-                                username: "@leamsigc",
-                                avatar: "https://avatars.githubusercontent.com/u/23272293?v=4",
-                                role: "Admin"
-                            }}
-                            source={{
-                                name: "nuxt_source",
-                                avatar: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/b35a100e22dc4eddbddf32c32667a57b",
-                                readTime: readTime,
-                                url: "https://vercel.com/blog/how-were-adapting-seo-for-llms-and-ai-search"
-                            }}
-                            timestamp={timestamp}
-                            interactions={interactions}
-                            tags={['#nuxt', '#vue', '#nuxtjs', '#vuejs']}
-                        />
-                        <CommentSection />
-                    </div>
+        <Sheet open={status} onOpenChange={handleClose}>
+            <Suspense fallback={<div>Loading...</div>}>
+                <SheetContent side='bottom' className='!rounded-t-2xl !h-[95vh] max-w-[1020px] mx-auto'>
+                    <div onScroll={handleScroll} className='relative z-[2] bg-background !rounded-2xl overflow-y-auto scrollbar-none'>
+                        <PostNavigation closeFeedModal={handleClose} showPostNavigation={showPostNavigation} />
+                        <div className="w-full relative flex-1 md:flex-row md:pb-0 flex flex-col pb-6">
+                            <div className='relative flex min-w-0 flex-1 flex-col px-4 md:px-8'>
+                                <div className='flex gap-x-2 py-6'>
+                                    <Button className='!bg-background hover:!bg-muted text-muted-foreground hover:text-foreground shadow-none h-10 w-10 !p-0'>
+                                        <ChevronLeft className='size-7' strokeWidth={1.2} />
+                                    </Button>
+                                    <Button className='!bg-background hover:!bg-muted text-muted-foreground hover:text-foreground shadow-none h-10 w-10 !p-0'>
+                                        <ChevronRight className='size-7' strokeWidth={1.2} />
+                                    </Button>
+                                </div>
+                                <FeedContentDetail
+                                    content={content}
+                                    squad={{
+                                        name: "nuxtandvue",
+                                        avatar: "https://media.daily.dev/image/upload/s--AQhhKEtm--/f_auto/v1735316658/squads/a41f99d2-8439-4100-a646-848ba12512f6"
+                                    }}
+                                    type={detailType}
+                                    user={{
+                                        fullName: "Ismael garcia",
+                                        username: "@leamsigc",
+                                        avatar: "https://avatars.githubusercontent.com/u/23272293?v=4",
+                                        role: "Admin"
+                                    }}
+                                    source={{
+                                        name: "nuxt_source",
+                                        avatar: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/b35a100e22dc4eddbddf32c32667a57b",
+                                        readTime: readTime,
+                                        url: "https://vercel.com/blog/how-were-adapting-seo-for-llms-and-ai-search"
+                                    }}
+                                    timestamp={timestamp}
+                                    interactions={interactions}
+                                    tags={['#nuxt', '#vue', '#nuxtjs', '#vuejs']}
+                                />
+                                <CommentSection />
+                            </div>
 
-                    <div className="mb-6 border-l md:mb-0 md:w-[21.25rem] md:max-w-[21.25rem] flex flex-col gap-6 px-4 w-full max-w-full">
-                        <div className='justify-between items-center hidden md:flex pt-6'>
-                            {detailType == "self" && <Button
-                                variant="default"
-                                className={`text-[15px] bg-foreground/90 hover:bg-foreground text-background px-3 h-10 text-md rounded-xl font-bold hover:shadow-2xl`}
-                            >
-                                <ExternalLink className="size-6" strokeWidth={1.8} />Read Post
-                            </Button>}
-                            <div>
-                                <Button className='bg-transparent hover:bg-muted size-10 rounded-lg'>
-                                    <EllipsisVertical className='size-7' strokeWidth={1.2} />
-                                </Button>
-                                <Button className='bg-transparent hover:bg-muted size-10 rounded-lg' onClick={() => closeFeedModal()}>
-                                    <X className='size-7' strokeWidth={1.2} />
-                                </Button>
+                            <div className="mb-6 border-l md:mb-0 md:w-[21.25rem] md:max-w-[21.25rem] flex flex-col gap-6 px-4 w-full max-w-full">
+                                <div className={cn('justify-between items-center hidden md:flex pt-6 w-full', detailType == "share" ? "justify-end" : "justify-between")}>
+                                    {detailType == "self" && <Button
+                                        variant="default"
+                                        className={`text-[15px] bg-foreground/90 hover:bg-foreground text-background px-3 h-10 text-md rounded-xl font-bold hover:shadow-2xl`}
+                                    >
+                                        <ExternalLink className="size-6" strokeWidth={1.8} />Read post
+                                    </Button>}
+                                    {detailType == "video" && <Button
+                                        variant="default"
+                                        className={`text-[15px] bg-foreground/90 hover:bg-foreground text-background px-3 h-10 text-md rounded-xl font-bold hover:shadow-2xl`}
+                                    >
+                                        <ExternalLink className="size-6" strokeWidth={1.8} />Watch video
+                                    </Button>}
+                                    <div>
+                                        <Button className='bg-transparent text-foreground shadow-none hover:bg-muted size-10 rounded-lg'>
+                                            <EllipsisVertical className='size-7' strokeWidth={1.2} />
+                                        </Button>
+                                        <Button className='bg-transparent text-foreground shadow-none hover:bg-muted size-10 rounded-lg' onClick={() => handleClose()}>
+                                            <X className='size-7' strokeWidth={1.2} />
+                                        </Button>
+                                    </div>
+                                </div>
+                                {detailType == "self" ? <UserSection data={cardData} /> : <SquadCard type="complex" {...squadData} />}
+                                <Recommend />
+                                {detailType == "self" && <Table title="Table of contents" items={tocItems} type="toc" />}
+                                <Table title="You might like" items={mightLikeItems} type="mightLike" onViewAll={() => console.log('View all clicked')} />
+                                <Table title="Best discussions" items={bestItems} type="best" />
+                                <Table title="More posts from Vuejs&Nuxtjs" items={morePostsItems} type="morePosts" />
                             </div>
                         </div>
-                        <div className=''>
-                            {detailType == "self" ? <UserSection data={cardData} /> : <SquadCard type="complex" {...squadData} />}
-
-                        </div>
-                        <Recommend />
-                        <Table title="Table of contents" items={tocItems} type="toc" />
-                        <Table title="You might like" items={mightLikeItems} type="mightLike" onViewAll={() => console.log('View all clicked')} />
-                        <Table title="Best discussions" items={bestItems} type="best" />
-                        <Table title="More posts from Vuejs&Nuxtjs" items={morePostsItems} type="morePosts" />
                     </div>
-                </div>
-            </div>
-        </Modal>
+                </SheetContent>
+            </Suspense >
+        </Sheet >
     );
 } export default FeedModal;

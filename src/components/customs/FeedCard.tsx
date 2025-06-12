@@ -58,6 +58,7 @@ export interface CardData {
 	squads?: string;
 	username?: string;
     fullName?: string,
+	detailType: "self" | "share" | "video";
 }
 
 export interface FeedCardProps {
@@ -190,7 +191,7 @@ function FeedCardBlock({cardData, config}: FeedCardProps) {
 							{cardData.type === "promo" && <PromoteCardFooter isMobile={isMobile} />}
 						</div>
 					</Card>
-            <FeedModal cardData={cardData} detailType="self" />
+            <FeedModal cardData={cardData} detailType={cardData.detailType} />
 				</>
 			)}
 			{isHorizontal && (

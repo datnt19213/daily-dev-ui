@@ -5,10 +5,9 @@ import { Dot, ExternalLink, LucideZap } from 'lucide-react';
 import { getLinkPreview } from 'link-preview-js';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import Image from '@/components/customs/Image';
-import ButtonList from './postcontent-section';
 import Link from 'next/link';
-import { set } from 'lodash';
 import ActionGroup from './action-group';
+import ContentSection from './postcontent-section';
 
 interface ContentProps {
     content: string;
@@ -117,7 +116,7 @@ const FeedContentDetail = ({ content, squad, type, user, timestamp, showRole = t
                         </Link>
                     </div>
                 )}
-                <ButtonList content={content} />
+                <ContentSection content={content} tags={tags} type={type} />
             </div>
             <ActionGroup interactions={interactions} />
         </div>

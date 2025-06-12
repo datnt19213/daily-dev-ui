@@ -113,7 +113,7 @@ const CommentSection = () => {
 
     const CommentItem = ({ isReply, comment }: { isReply?: boolean, comment: Comment }) => {
         return (
-            <div className={cn("flex items-start gap-3 hover:!bg-muted/40 p-4 rounded-[16px]", isReply ? "" : "border")}>
+            <div className={cn("flex items-start gap-3 hover:!bg-muted-foreground/10 p-4 rounded-[16px]", isReply ? "border-0" : "border", comment.replies?"border-0 border-b":"")}>
                 <div className="flex-1">
                     <div className="flex items-center">
                         <Avatar className="w-fit h-fit !rounded-xl">
@@ -146,7 +146,7 @@ const CommentSection = () => {
         )
     }
     const renderComment = (comment: Comment) => (
-        <section key={comment.id} className="comment border rounded-[16px]">
+        <section key={comment.id} className={cn("comment flex flex-col border rounded-[16px]", comment.replies ? "border" : "border-0")}>
             <CommentItem comment={comment} isReply={false} />
             {comment.replies && comment.replies.length > 0 && (
                 <div className="relative">
@@ -175,7 +175,7 @@ const CommentSection = () => {
                     </Button>
                 )}
             </div>
-            <div className="mt-6 border p-3 rounded-[16px] bg-muted/40 border-muted-foreground/30 flex justify-between cursor-pointer hover:!border-foreground transition-all">
+            <div className="mt-6 p-3 rounded-[16px] bg-muted/40 border flex justify-between cursor-pointer hover:!border-foreground/30 transition-all">
                 <div className="flex items-center gap-4">
                     <Avatar className="rounded-xl size-10">
                         <AvatarImage src="https://avatars.githubusercontent.com/u/8031572?v=4&s=64" className="w-full h-full" />

@@ -9,6 +9,7 @@ export interface BaseCard {
     isReport?: boolean; // Added isReport as optional
     username?: string;
     fullName?: string;
+    detailType: "self" | "share" | "video";
 }
 
 // Interface for Promotional Card
@@ -19,6 +20,7 @@ export interface PromoCard extends BaseCard {
     ctaText: string;
     isPromoted: boolean;
     isViewed: boolean;
+    
 }
 
 // Interface for Informational Card
@@ -62,6 +64,7 @@ export const cardDataList: CardDataList = [
         isViewed: false, // Added required isViewed field
         timestamp: "Jun 06, 2025",
         fullName: "Ismael garcia",
+        detailType:"self"
     },
     {
         id: "info-001",
@@ -77,6 +80,7 @@ export const cardDataList: CardDataList = [
         readTime: "7m read time",
         avatar: "https://media.daily.dev/image/upload/s--6Q2lnUNa--/f_auto/v1715581987/avatars/avatar_gKJMx9kKXdRpYViAnTF4H",
         fullName: "Ismael garcia",
+        detailType:"share",
         interactions: 7,
     }, 
     {
@@ -93,6 +97,7 @@ export const cardDataList: CardDataList = [
         readTime: "7m read time",
         avatar: "https://media.daily.dev/image/upload/s--6Q2lnUNa--/f_auto/v1715581987/avatars/avatar_gKJMx9kKXdRpYViAnTF4H",
         fullName: "Ismael garcia",
+        detailType:"share",
         interactions: 7,
     },
     // Feature Card (Visual Studio Code)
@@ -110,6 +115,7 @@ export const cardDataList: CardDataList = [
         readTime: "3m read",
         isViewed: true, // Added required isViewed field
         fullName: "Ismael garcia",
+        detailType:"video",
         isReport: true,
     },
     {
@@ -124,6 +130,7 @@ export const cardDataList: CardDataList = [
         timestamp: "Jun 06, 2025",
         tags: ["#security", "#cyber", "#osint"],
         fullName: "Ismael garcia",
+        detailType:"share",
         readTime: "3m read",
         isViewed: true, // Added required isViewed field
     },
@@ -139,6 +146,7 @@ export const cardDataList: CardDataList = [
         tags: ["#security", "#cyber", "#osint"],
         fullName: "Ismael garcia",
         readTime: "3m read",
+        detailType:"self",
         isViewed: true, // Added required isViewed field
     },
     {
@@ -151,6 +159,7 @@ export const cardDataList: CardDataList = [
         ctaText: "Learn More",
         fullName: "Ismael garcia",
         isPromoted: true,
+        detailType:"self",
         isViewed: false,
         timestamp: "Jun 06, 2025", 
     },

@@ -2,10 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { FileInput, Loader, ChevronDown, Pencil } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { PostContent } from '../../user-info/components/post-content';
 interface Props {
     content: string
+    tags?: string[]
+    type: 'self' | 'share' | 'video'
 }
-const ButtonList: React.FC<Props> = ({ content }) => {
+const ContentSection: React.FC<Props> = ({ content, tags, type }) => {
     const [active, setActive] = React.useState<string>("tldr");
     const [isShowmore, setIsShowmore] = useState<boolean>(false);
     const [showMore, setShowMore] = React.useState<boolean>(false);
@@ -132,8 +135,24 @@ const ButtonList: React.FC<Props> = ({ content }) => {
                     </span>
                 </span>
             </div>
+            {type == "self" && <>
+                {tags && tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                        {tags.map((tag, index) => (
+                            <Button
+                                key={index}
+                                variant="outline"
+                                className="text-xs h-6 font-normal !rounded-sm text-foreground dark:text-foreground border-foreground/30 dark:border-foreground px-2 py-0 whitespace-nowrap"
+                                disabled
+                            >
+                                #{tag.toLocaleLowerCase()}
+                            </Button>
+                        ))}
+
+                    </div>
+                )}</>}
         </div>
     );
 };
 
-export default ButtonList;
+export default ContentSection;

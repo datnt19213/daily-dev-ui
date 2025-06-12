@@ -28,7 +28,7 @@ const Table = ({ title, items, type, onShowMore, onViewAll }: TableProps) => {
     const visibleItems = isExpanded ? items : items.slice(0, 3); // Hiển thị tối đa 3 item nếu không expand
 
     const renderItem = (item: TableItem, index: number) => {
-        const baseItemClass = 'text-sm p-2 rounded-none transition-all duration-200';
+        const baseItemClass = 'text-sm p-2 rounded-none transition-all duration-200 hover:!bg-muted-foreground/10';
 
         switch (type) {
             case 'toc':
@@ -124,7 +124,7 @@ const Table = ({ title, items, type, onShowMore, onViewAll }: TableProps) => {
     };
 
     return (
-        <div className={cn("bg-background rounded-[16px] border border-foreground/10 shadow-md", type === 'toc' ? "pb-3" : "")}>
+        <div className={cn("bg-background rounded-[16px] border border-foreground/10 ", type === 'toc' ? "pb-3" : "")}>
             <h3 className={cn("flex items-center py-3 px-4 text-muted-foreground border-b font-semibold ", type === 'toc' ? "mb-3" : "")}>
                 {type === 'toc' && <AlignLeft className='size-5 mr-2' />}
                 {title}
