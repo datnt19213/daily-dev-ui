@@ -46,7 +46,7 @@ const Modal = ({
 
 	return (
 		<Dialog open={isOpen} onOpenChange={onClose}>
-			<DialogContent className={cn("max-h-[85vh] w-[calc(100%-30px)] border-none !animate-inout !slide-in-from-top-20 !slide-out-to-bottom-20 transition-all !duration-500 !zoom-in-90 !fade-in-20", sizeClasses[size], className)}>
+			<DialogContent className={cn("max-h-[85vh] w-[calc(100%-30px)] border-none !animate-inout !slide-in-from-top-20 !slide-out-to-bottom-20 transition-all !duration-500 !zoom-in-90 !fade-in-20 ", sizeClasses[size], className)}>
 				{showHeader && (title || description) && ( 
 					<DialogHeader>
 						{title && <DialogTitle className={titleClassName}>{title}</DialogTitle>}

@@ -57,6 +57,7 @@ interface CardData {
     isReport?: boolean;
     squads?: string;
     username?: string;
+    fullName?: string,
 }
 
 interface FeedCardProps {
@@ -182,7 +183,7 @@ function FeedCardBlock({ cardData, config }: FeedCardProps) {
                     {cardData.type === "promo" && <PromoteCardFooter isMobile={isMobile} />}
                 </div>
             </Card>
-            <FeedModal cardData={cardData} />
+            <FeedModal cardData={cardData} detailType="self" />
         </>
     );
 }

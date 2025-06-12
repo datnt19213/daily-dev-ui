@@ -5,7 +5,7 @@ import { Dot, ExternalLink, LucideZap } from 'lucide-react';
 import { getLinkPreview } from 'link-preview-js';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import Image from '@/components/customs/Image';
-import ButtonList from './button-list';
+import ButtonList from './postcontent-section';
 import Link from 'next/link';
 import { set } from 'lodash';
 import ActionGroup from './action-group';
@@ -36,7 +36,6 @@ interface LinkPreview {
 const FeedContentDetail = ({ content, squad, type, user, timestamp, showRole = true, source, tags, interactions }: ContentProps) => {
     const [preview, setPreview] = useState<LinkPreview | null>(null);
     const [isShowmore, setIsShowmore] = useState<boolean>(false);
-    const [splited, setSplited] = useState<string>(content);
     useEffect(() => {
         const fetchPreview = async () => {
             getLinkPreview(source.url, {
@@ -54,19 +53,6 @@ const FeedContentDetail = ({ content, squad, type, user, timestamp, showRole = t
         };
         fetchPreview();
     }, []);
-    const toggleShowMore = () => {
-        setIsShowmore(prev => !prev);
-    };
-    const WORD_LIMIT = 46;
-
-    useEffect(() => {
-        const words = content.split(' ');
-        if (words.length > WORD_LIMIT && !isShowmore) {
-            setSplited(words.slice(0, WORD_LIMIT).join(' '));
-        } else {
-            setSplited(content);
-        }
-    }, [isShowmore]);
 
     return (
         <div className="feed-content-detail">
@@ -131,21 +117,7 @@ const FeedContentDetail = ({ content, squad, type, user, timestamp, showRole = t
                         </Link>
                     </div>
                 )}
-                <div className=' flex flex-col mx-4 !gap-y-3 mb-6'>
-                    <ButtonList />
-                    <div className="relative">
-                        <span className='text-[17px] text-foreground/75'>
-                            {splited}
-                            <span
-                                className="text-blue-500 hover:underline p-0 h-auto inline ml-1 cursor-pointer"
-
-                                onClick={toggleShowMore}
-                            >
-                                {isShowmore ? "Show less" : "Show more"}
-                            </span>
-                        </span>
-                    </div>
-                </div>
+                <ButtonList content={content} />
             </div>
             <ActionGroup interactions={interactions} />
         </div>

@@ -2,11 +2,15 @@ import { DailyInput } from '@/components/customs';
 import Modal from '@/components/customs/Modal';
 import { Button } from '@/components/ui/button';
 import { useFeedModalStore } from '@/store/state/feed-modal';
-import { LucideSparkle, LucideUser, LucideClock, LucideThumbsUp, ChevronLeft, ChevronRight, EllipsisVertical, X } from 'lucide-react';
-import React from 'react';
+import { LucideSparkle, LucideUser, LucideClock, LucideThumbsUp, ChevronLeft, ChevronRight, EllipsisVertical, X, ExternalLink } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import FeedContentDetail from './components/feedcontent-detail';
 import CommentSection from './components/comment-section';
 import { SquadCard } from './components/squad-card';
+import Recommend from './components/recommend-block';
+import Table from './components/table';
+import PostNavigation from './components/post-navigation';
+import UserSection from './components/user-section';
 
 interface CardData {
     type: 'feature' | 'promo' | 'info';
@@ -27,11 +31,12 @@ interface CardData {
     isReport?: boolean;
     squads?: string;
     username?: string;
+    fullName?: string,
 }
 const squadData =
 {
     title: "Svelte Developers",
-    subtitle: "svelte_developers",
+    subtitle: "@svelte_developers",
     description:
         "Join a vibrant community of Svelte developers, where collaboration sparks creativity, and skill-building happens through shared knowledge and support. Connect, learn, and grow...",
     image:
@@ -59,23 +64,54 @@ const squadData =
 }
 interface Props {
     cardData: CardData;
-}
+    detailType: 'self' | 'share' | 'video';
 
-function FeedModal({ cardData }: Props) {
+}
+const tocItems = [
+    { title: 'How I Finally Understood Docker and K...agagaaga' },
+    { title: 'Containers Are Just Self-Contained Box...gagagagaga' },
+    { title: 'But What Happens When You Have Mo...agagagagagaga' },
+    { title: 'The Day It Finally Made Sense' },
+    { title: 'Advice for Anyone Still Confused' },
+];
+
+const mightLikeItems = [
+    { title: 'Odycjs', hot: false, reads: 75, avatar: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/b7c11ef4e9954addbc4857515fd21609", upVotes: 35, comments: 12 },
+    { title: 'Odycjs', hot: false, reads: 75, avatar: "https://media.daily.dev/image/upload/t_logo,f_auto/v1655817725/logos/community", upVotes: 35, comments: 12 },
+    { title: 'Odycjs', hot: true, reads: 75, avatar: "https://media.daily.dev/image/upload/s--4IHQgTOw--/f_auto/v1710503712/logos/dailydoseofds" },
+];
+
+const bestItems = [
+    { title: 'Edit is now open source', comments: 12 },
+    { title: 'I ditched my laptop for a pocketable mini PC and a pair of AR glasses — here’s what happened', comments: 16 },
+    { title: 'Awesome Docker Compose', comments: 10 },
+];
+
+const morePostsItems = [
+    { title: 'Odycjs', source: 'Vuejs&Nuxtjs' },
+    { title: 'Odycjs', source: 'Vuejs&Nuxtjs' },
+    { title: 'Odycjs', source: 'Vuejs&Nuxtjs' },
+];
+function FeedModal({ cardData, detailType }: Props) {
     const { title, description, avatar, username, timestamp, readTime, interactions, squads, techIcon } = cardData;
     const { status, closeFeedModal } = useFeedModalStore();
     const content = "The post details an individual's comprehensive knowledge management workflow using Obsidian for note-taking. It emphasizes the significance of plaintext files and Markdown, utilizing Vim motions for efficient note creation. The workflow aims to achieve a 'Deeper Life' by maintaining a 'Second Brain' for all personal and professional knowledge. Key components include a well-defined note-taking process, essential plugins, and the importance of open file formats. The author also shares insights on how this systematic approach has enhanced clarity, organization, and the ease of retrieving information.";
+
+    const [showPostNavigation, setShowPostNavigation] = useState(false);
+
 
     return (
         <Modal
             isOpen={status}
             onClose={() => closeFeedModal()}
-            className="px-0 gap-y-0 py-0 !rounded-2xl w-full min-w-[1020px] mx-auto h-[90vh] max-h-[90vh] "
+            className="px-0 gap-y-0 py-0 !rounded-2xl w-full min-w-[1020px] mx-auto h-[90vh] max-h-[90vh]"
+            contentClassName="overflow-y-auto scrollbar-none"
             showHeader={false}
         >
-            <div className='relative z-[2] bg-background !overflow-y-scroll !scrollbar-none  !rounded-2xl'>
-                <div className="w-full flex flex-row">
-                    <div className='basis-2/3 border-r px-8'>
+            <div className='relative z-[2] bg-background !rounded-2xl '>
+                <PostNavigation closeFeedModal={closeFeedModal} showPostNavigation={showPostNavigation} />
+                <div className="w-full relative flex-1  md:flex-row md:pb-0 flex flex-col pb-6">
+                    <div className='relative flex min-w-0 flex-1 flex-col px-4 md:px-8'>
                         <div className='flex gap-x-2 py-6'>
                             <Button className='!bg-background hover:!bg-muted text-muted-foreground hover:text-foreground shadow-none h-10 w-10 !p-0'><ChevronLeft className='size-7' strokeWidth={1.2} /></Button>
                             <Button className='!bg-background hover:!bg-muted text-muted-foreground hover:text-foreground shadow-none h-10 w-10 !p-0'><ChevronRight className='size-7' strokeWidth={1.2} /></Button>
@@ -86,7 +122,7 @@ function FeedModal({ cardData }: Props) {
                                 name: "nuxtandvue",
                                 avatar: "https://media.daily.dev/image/upload/s--AQhhKEtm--/f_auto/v1735316658/squads/a41f99d2-8439-4100-a646-848ba12512f6"
                             }}
-                            type={'self'}
+                            type={detailType}
                             user={{
                                 fullName: "Ismael garcia",
                                 username: "@leamsigc",
@@ -97,7 +133,7 @@ function FeedModal({ cardData }: Props) {
                                 name: "nuxt_source",
                                 avatar: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/b35a100e22dc4eddbddf32c32667a57b",
                                 readTime: readTime,
-                                url: "https://dev.to/code42cate/every-developer-needs-to-self-host-43mm"
+                                url: "https://vercel.com/blog/how-were-adapting-seo-for-llms-and-ai-search"
                             }}
                             timestamp={timestamp}
                             interactions={interactions}
@@ -106,22 +142,35 @@ function FeedModal({ cardData }: Props) {
                         <CommentSection />
                     </div>
 
-                    <div className="border-0 pt-6 basis-1/3 w-full px-4">
-                        <div className='h-8 flex justify-end'>
-                            <Button className='bg-transparent hover:bg-muted size-10 rounded-lg'>
-                                <EllipsisVertical className='size-7' strokeWidth={1.2} />
-                            </Button>
-                            <Button className='bg-transparent hover:bg-muted size-10 rounded-lg' onClick={() => closeFeedModal()}>
-                                <X className='size-7' strokeWidth={1.2} />
-                            </Button>
+                    <div className="mb-6 border-l md:mb-0 md:w-[21.25rem] md:max-w-[21.25rem] flex flex-col gap-6 px-4 w-full max-w-full">
+                        <div className='justify-between items-center hidden md:flex pt-6'>
+                            {detailType == "self" && <Button
+                                variant="default"
+                                className={`text-[15px] bg-foreground/90 hover:bg-foreground text-background px-3 h-10 text-md rounded-xl font-bold hover:shadow-2xl`}
+                            >
+                                <ExternalLink className="size-6" strokeWidth={1.8} />Read Post
+                            </Button>}
+                            <div>
+                                <Button className='bg-transparent hover:bg-muted size-10 rounded-lg'>
+                                    <EllipsisVertical className='size-7' strokeWidth={1.2} />
+                                </Button>
+                                <Button className='bg-transparent hover:bg-muted size-10 rounded-lg' onClick={() => closeFeedModal()}>
+                                    <X className='size-7' strokeWidth={1.2} />
+                                </Button>
+                            </div>
                         </div>
-                        <div className='mt-6'>
-                            <SquadCard type="complex" {...squadData} />
+                        <div className=''>
+                            {detailType == "self" ? <UserSection data={cardData} /> : <SquadCard type="complex" {...squadData} />}
+
                         </div>
+                        <Recommend />
+                        <Table title="Table of contents" items={tocItems} type="toc" />
+                        <Table title="You might like" items={mightLikeItems} type="mightLike" onViewAll={() => console.log('View all clicked')} />
+                        <Table title="Best discussions" items={bestItems} type="best" />
+                        <Table title="More posts from Vuejs&Nuxtjs" items={morePostsItems} type="morePosts" />
                     </div>
                 </div>
             </div>
         </Modal>
     );
-}
-export default FeedModal;
+} export default FeedModal;

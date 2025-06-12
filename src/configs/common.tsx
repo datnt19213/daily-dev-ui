@@ -8,6 +8,7 @@ export interface BaseCard {
     squads?: string; // Added squads as optional
     isReport?: boolean; // Added isReport as optional
     username?: string;
+    fullName?: string;
 }
 
 // Interface for Promotional Card
@@ -60,6 +61,7 @@ export const cardDataList: CardDataList = [
         isPromoted: true,
         isViewed: false, // Added required isViewed field
         timestamp: "Jun 06, 2025",
+        fullName: "Ismael garcia",
     },
     {
         id: "info-001",
@@ -74,6 +76,7 @@ export const cardDataList: CardDataList = [
         timestamp: "May 28, 2025",
         readTime: "7m read time",
         avatar: "https://media.daily.dev/image/upload/s--6Q2lnUNa--/f_auto/v1715581987/avatars/avatar_gKJMx9kKXdRpYViAnTF4H",
+        fullName: "Ismael garcia",
         interactions: 7,
     }, 
     {
@@ -89,6 +92,7 @@ export const cardDataList: CardDataList = [
         timestamp: "May 28, 2025",
         readTime: "7m read time",
         avatar: "https://media.daily.dev/image/upload/s--6Q2lnUNa--/f_auto/v1715581987/avatars/avatar_gKJMx9kKXdRpYViAnTF4H",
+        fullName: "Ismael garcia",
         interactions: 7,
     },
     // Feature Card (Visual Studio Code)
@@ -105,6 +109,7 @@ export const cardDataList: CardDataList = [
         tags: ["#security", "#cyber", "#osint"],
         readTime: "3m read",
         isViewed: true, // Added required isViewed field
+        fullName: "Ismael garcia",
         isReport: true,
     },
     {
@@ -118,6 +123,7 @@ export const cardDataList: CardDataList = [
         techIcon: "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
         timestamp: "Jun 06, 2025",
         tags: ["#security", "#cyber", "#osint"],
+        fullName: "Ismael garcia",
         readTime: "3m read",
         isViewed: true, // Added required isViewed field
     },
@@ -131,6 +137,7 @@ export const cardDataList: CardDataList = [
         techIcon: "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
         timestamp: "Jun 06, 2025",
         tags: ["#security", "#cyber", "#osint"],
+        fullName: "Ismael garcia",
         readTime: "3m read",
         isViewed: true, // Added required isViewed field
     },
@@ -142,6 +149,7 @@ export const cardDataList: CardDataList = [
         discount: "30% OFF",
         promoCode: "10XR",
         ctaText: "Learn More",
+        fullName: "Ismael garcia",
         isPromoted: true,
         isViewed: false,
         timestamp: "Jun 06, 2025", 

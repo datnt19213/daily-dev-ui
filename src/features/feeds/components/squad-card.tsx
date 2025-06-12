@@ -71,24 +71,24 @@ export const SquadCard: React.FC<CardProps> = ({
 					direction="col"
 					justify="end"
 					align="center"
-					className="overflow-hidden !hidden sm:!flex min-w-[318px] max-w-[318px] min-h-[366px] !rounded-[16px] bg-background border"
+					className="!hidden sm:!flex  !rounded-[16px] bg-background border p-4 "
 					onClick={onClick}
 				>
 					<FlexLayout
 						direction="col"
 						justify="start"
-						className="w-full min-h-[318px] !h-full p-4 rounded-t-2xl !bg-background"
+						className="w-full !h-full rounded-t-2xl !bg-background"
 					>
 						<FlexLayout direction="row" align="start" justify="between" className="w-full gap-2">
 							<Image
 								src={image}
-								className="!w-[64px] !h-[64px] object-cover rounded-full -mt-[50px]"
+								className="!w-[64px] !h-[64px] object-cover rounded-full"
 							/>
 							<FlexLayout
 								direction="row"
 								align="center"
 								justify="between"
-								className="gap-0 h-10 rounded-md border px-1 w-fit relative -mt-[50px]"
+								className="gap-0 h-10 rounded-md border px-1 w-fit relative"
 							>
 								<FlexLayout align="center" className="gap-0">
 									{userList.images.slice(0, 5).map((img, index) => (
@@ -113,9 +113,14 @@ export const SquadCard: React.FC<CardProps> = ({
 								</p>
 							</FlexLayout>
 							{typeof button === "string" ? (
-								<DailyButton className="w-full h-10 mt-2 !text-black dark:!text-foreground  border border-black dark:border-white bg-transparent hover:bg-white/10 transition-all hover:shadow-down-dark-strong">
-									{button}
-								</DailyButton>
+								<div>
+									<DailyButton className="w-full h-10 mt-3 !text-background !text-[15px] !font-bold !bg-foreground hover:!bg-foreground/80 transition-all hover:!shadow-down-dark-strong">
+										{button}
+									</DailyButton>
+									<p className='text-[15px] text-black dark:text-muted-foreground mt-3'>
+										Join the {title} Squad to see more posts on your feed
+									</p>
+								</div>
 							) : (
 								button
 							)}
@@ -198,6 +203,7 @@ export const SquadCard: React.FC<CardProps> = ({
 					{buttonSmall}
 				</DailyButton>
 			</FlexLayout>
+
 		</>
 	);
 };

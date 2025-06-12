@@ -21,7 +21,7 @@ interface ButtonGroupItemProps extends React.ComponentProps<"button"> {
     count?: number;
     active?: boolean;
     isMobile?: boolean;
-    iconClaseName?: string;
+    iconClassName?: string;
 }
 
 function ButtonGroupItem({
@@ -31,7 +31,7 @@ function ButtonGroupItem({
     count,
     active,
     children,
-    iconClaseName,
+    iconClassName,
     isMobile,
     ...props
 }: ButtonGroupItemProps) {
@@ -69,7 +69,7 @@ function ButtonGroupItem({
                 children
             ) : (
                 <>
-                    <Icon className={cn(isMobile ? "size-8" : "size-6", iconClaseName)} strokeWidth={1.7} />
+                    <Icon className={cn(isMobile ? "size-8" : "size-6", iconClassName)} strokeWidth={1.7} />
                     {count !== undefined && count > 0 && (
                         <span className="text-sm" >{count}</span>
                     )}
