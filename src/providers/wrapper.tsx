@@ -2,6 +2,7 @@
 import React from 'react';
 
 import { useTheme } from 'next-themes';
+import { usePathname } from 'next/navigation';
 
 import ScrollTopButton from '@/components/customs/ScrollTop';
 import { Button } from '@/components/ui/button';
@@ -12,6 +13,7 @@ import TheSidebar from '@/features/common/sidebar';
 import TheSidebarMobile from '@/features/common/sidebar-mobile';
 import TheSidebarPhone from '@/features/common/sidebar-phone';
 import SideNavigationPhone from '@/features/common/sidenavigation-phone';
+import { DialogNewSquad } from '@/features/squad/components/dialog-new-squad';
 import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
 import { useWrapperRefStore } from '@/store/state/wrapper';
@@ -32,6 +34,7 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 	const ref = React.useRef<HTMLDivElement | any>(null);
 	const { setContainerRef } = useWrapperRefStore();
 	const { isOpen } = useSidebarStore();
+	const pathName = usePathname();
 
 	React.useEffect(() => {
 		if (ref.current) {
@@ -43,7 +46,7 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 			<div className={cn("w-full h-dvh flex relative items-start", className)}>
 				{!isSwap && <Header />}
 				<Button
-					className="fixed bottom-4 right-4 z-10"
+					className="fixed bottom-4 right-4 z-50"
 					onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
 				>
 					Toggle Theme
@@ -66,7 +69,7 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 							{!isSwap && <TheSidebar isCollapsed={isMobile} />}
 						</div>
 					)}
-					{isPhone && <TheSidebarPhone />}
+					{isPhone && <TheSidebarPhone pathName={pathName} />}
 					{isSwap && <HeaderMobile />}
 					<div style={{
 						paddingLeft: isOpen && !isSwap && !isPhone ? "240px" : isSwap && !isPhone ? "64px" : isPhone ? "0px" : "44px",
@@ -74,6 +77,7 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 				</div>
 				<SideNavigationPhone isPhone={isPhone} />
 				<NewFolderModal isPhone={isPhone} />
+				<DialogNewSquad />
 			</div>
 			<ScrollTopButton />
 		</>

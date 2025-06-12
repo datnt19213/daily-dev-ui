@@ -43,7 +43,7 @@ export const Card: React.FC<CardProps> = ({
 	buttonSmall,
 	type,
 }) => {
-	const [borderColor, setBorderColor] = useState<string>("#00000000"); // Mặc định màu viền
+	const [borderColor, setBorderColor] = useState<string>("#00000000"); 
 
 	useEffect(() => {
 		const getColors = async () => {
@@ -51,11 +51,11 @@ export const Card: React.FC<CardProps> = ({
 				const colors = await extractColors(bgImage, {
 					pixels: 512,
 					distance: 0.22,
-					colorValidator: (r, g, b, a) => a > 0.5, // lọc màu không trong suốt
+					colorValidator: (r, g, b, a) => a > 0.5, 
 				});
 
 				if (colors.length > 0) {
-					setBorderColor(colors[0].hex); // Lấy màu chủ đạo đầu tiên
+					setBorderColor(colors[0].hex); 
 				}
 			} catch (err) {
 				console.error("Lỗi khi trích xuất màu:", err);
@@ -64,6 +64,12 @@ export const Card: React.FC<CardProps> = ({
 
 		getColors();
 	}, [image]);
+
+function navigateTo(path: string) {
+	window.location.href = path;
+}
+
+
 	if (type === "complex") {
 		return (
 			<>
@@ -77,8 +83,9 @@ export const Card: React.FC<CardProps> = ({
 					direction="col"
 					justify="end"
 					align="center"
-					className="overflow-hidden !hidden sm:!flex min-w-[318px] max-w-[318px] min-h-[366px] max-h-[366px] rounded-2xl bg-transparent"
-					onClick={onClick}
+					className="overflow-hidden !hidden sm:!flex min-w-[318px] max-w-[318px] min-h-[366px] max-h-[366px] rounded-2xl bg-transparent cursor-pointer"
+					onClick={() => navigateTo(`/squad/abcxyz`)}
+					// onClick={onClick}
 				>
 					<FlexLayout
 						direction="col"
@@ -131,7 +138,8 @@ export const Card: React.FC<CardProps> = ({
 				<FlexLayout
 					direction="row"
 					align="center"
-					className="sm:hidden w-full gap-4 bg-transparent py-4 rounded-lg"
+					className="sm:hidden w-full gap-4 bg-transparent py-4 rounded-lg cursor-pointer"
+					onClick={() => navigateTo(`/squad/abcxyz`)}
 				>
 					<FlexLayout direction="row" align="center" className="gap-2 w-full">
 						<Image src={bgImage} className="rounded-full min-w-[56px] max-w-[56px] h-[56px] object-cover" />
@@ -142,7 +150,7 @@ export const Card: React.FC<CardProps> = ({
 							</p>
 						</FlexLayout>
 					</FlexLayout>
-					<DailyButton className="w-fit border border-black dark:border-white text-black dark:text-white bg-transparent hover:bg-white/10 transition-all hover:shadow-down-dark-strong mt-2 h-10 px-4">
+					<DailyButton className="w-fit border border-black dark:border-white !text-black dark:!text-white bg-transparent hover:bg-white/10 transition-all hover:shadow-down-dark-strong mt-2 h-10 px-4">
 						{buttonSmall}
 					</DailyButton>
 				</FlexLayout>
@@ -152,8 +160,9 @@ export const Card: React.FC<CardProps> = ({
 	return (
 		<>
 			<FlexLayout
-				className="min-w-[320px] !hidden sm:!flex max-w-[320px] h-[196px] bg-[#f5f8fc] dark:bg-[#1c1f26] rounded-lg p-4"
-				onClick={onClick}
+				className="min-w-[320px] !hidden sm:!flex max-w-[320px] h-[196px] bg-[#f5f8fc] dark:bg-[#1c1f26] rounded-lg p-4 cursor-pointer"
+				onClick={() => navigateTo(`/squad/abcxyz`)}
+				// onClick={onClick}
 				direction="col"
 			>
 				<FlexLayout direction="row" align="center" justify="between" className="gap-4">
@@ -189,7 +198,8 @@ export const Card: React.FC<CardProps> = ({
 			<FlexLayout
 				direction="row"
 				align="center"
-				className="sm:hidden w-full gap-4 bg-transparent py-4 rounded-lg"
+				className="sm:hidden w-full gap-4 bg-transparent py-4 rounded-lg cursor-pointer"
+				onClick={() => navigateTo(`/squad/abcxyz`)}
 			>
 				<FlexLayout direction="row" align="center" className="gap-2 w-full">
 					<Image src={bgImage} className="rounded-full min-w-[56px] max-w-[56px] h-[56px] object-cover" />
@@ -200,7 +210,7 @@ export const Card: React.FC<CardProps> = ({
 						</p>
 					</FlexLayout>
 				</FlexLayout>
-				<DailyButton className="min-w-fit border border-black dark:border-white text-black dark:text-white bg-transparent hover:bg-white/10 transition-all hover:shadow-down-dark-strong mt-2 h-10 px-4">
+				<DailyButton className="min-w-fit border border-black dark:border-white !text-black dark:!text-white bg-transparent hover:bg-white/10 transition-all hover:shadow-down-dark-strong mt-2 h-10 px-4">
 					{buttonSmall}
 				</DailyButton>
 			</FlexLayout>

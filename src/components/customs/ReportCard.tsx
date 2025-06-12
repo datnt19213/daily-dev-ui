@@ -15,6 +15,8 @@ import {
 } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
+import { CardConfigProps } from './FeedCard';
+
 interface CardData {
     type: "feature" | "promo" | "info";
     id: string; // Added id field
@@ -118,10 +120,10 @@ function FeedReportFooter() {
     );
 }
 
-function FeedCardReport({ cardData, setIsReport }: { cardData: CardData, setIsReport: React.Dispatch<React.SetStateAction<boolean>> }) {
+function FeedCardReport({ cardData, setIsReport, config }: { cardData: CardData, setIsReport: React.Dispatch<React.SetStateAction<boolean>>, config: CardConfigProps }) {
     return (
         <Card
-            className="w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm bg-background rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative"
+            className={cn("w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm bg-background rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl py-3 gap-2 group relative", config.isHorizontal && "!max-w-full")}
         >
             <div className="flex flex-col justify-between h-full">
                 <div>

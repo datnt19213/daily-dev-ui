@@ -5,6 +5,7 @@ import {
   Atom,
   Plus,
 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 import {
   DailyButton,
@@ -17,23 +18,24 @@ import { BoxScroller } from './components/box-scroller';
 import { ListCategory } from './components/list-category';
 
 const list = [
-	{title: "Discover", url: "/find-squads"},
-	{title: "Featured", url: "/find-squads/featured"},
-	{title: "Languages", url: "/find-squads/languages"},
-	{title: "Web", url: "/find-squads/web"},
-	{title: "Mobile", url: "/find-squads/mobile"},
-	{title: "DevOps & Cloud", url: "/find-squads/devops-cloud"},
-	{title: "AI", url: "/find-squads/ai"},
-	{title: "Games", url: "/find-squads/games"},
-	{title: "DevTools", url: "/find-squads/devtools"},
-	{title: "Career", url: "/find-squads/career"},
-	{title: "Open Source", url: "/find-squads/open-source"},
-	{title: "DevRel", url: "/find-squads/devrel"},
-	{title: "Fun", url: "/find-squads/fun"},
+	{title: "Discover", url: "/squads"},
+	{title: "Featured", url: "/squads/featured"},
+	{title: "Languages", url: "/squads/languages"},
+	{title: "Web", url: "/squads/web"},
+	{title: "Mobile", url: "/squads/mobile"},
+	{title: "DevOps & Cloud", url: "/squads/devops-cloud"},
+	{title: "AI", url: "/squads/ai"},
+	{title: "Games", url: "/squads/games"},
+	{title: "DevTools", url: "/squads/devtools"},
+	{title: "Career", url: "/squads/career"},
+	{title: "Open Source", url: "/squads/open-source"},
+	{title: "DevRel", url: "/squads/devrel"},
+	{title: "Fun", url: "/squads/fun"},
 ];
 
 export const FindTheSquads = () => {
   const isMobile = useIsMobile(1020);
+	const router = useRouter();
 	return (
 		<PageContainer className="w-full !pt-0 md:!pt-16 ">
 			<FlexLayout direction="col" className="relative h-full w-full px-1 sm:px-4 py-4 md:px-20 md:py-5">
@@ -52,8 +54,8 @@ export const FindTheSquads = () => {
 				<FlexLayout direction="col" className="relative z-[2] w-full h-14">
 					<ListCategory items={list} />
 				</FlexLayout>
-				<FlexLayout direction="col" className="relative z-[2] w-full h-full mt-4 gap-8 bg-gradient-to-b sm:bg-none from-white dark:from-background to-[#1C1428]">
-					<BoxScroller
+				<FlexLayout direction="col" className="relative z-[2] w-full h-full mt-4 gap-8 bg-gradient-to-b sm:bg-none from-transparent dark:from-background to-transparent dark:to-[#1C1428]">
+					<BoxScroller rt={router}
 						boxLabel={
 							<FlexLayout direction="row" align="center" className="gap-2">
 								<Atom size={32} className="text-black dark:text-white" />
@@ -64,43 +66,43 @@ export const FindTheSquads = () => {
 					/>
 				</FlexLayout>
 				<FlexLayout direction="col" className="relative z-[2] w-full h-full mt-8 gap-8">
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Languages</h2>}
 						type={"simple"}
 					/>
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Web</h2>}
 						type={"simple"}
 					/>
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
 						type={"simple"}
 					/>
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
 						type={"simple"}
 					/>
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
 						type={"simple"}
 					/>
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
 						type={"simple"}
 					/>
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
 						type={"simple"}
 					/>
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
 						type={"simple"}
 					/>
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
 						type={"simple"}
 					/>
-					<BoxScroller
+					<BoxScroller rt={router}
 						boxLabel={<h2 className="text-2xl font-bold text-black dark:text-white">Mobile</h2>}
 						type={"simple"}
 					/>

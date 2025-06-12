@@ -14,11 +14,11 @@ const DailyButton = React.forwardRef<HTMLButtonElement, DailyButtonProps>(
   ({ className, variant = 'primary', size = 'md', isActive = false, children, ...props }, ref) => {
     
     // Base styles common to all buttons
-    const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
+    const baseStyles = "h-10 font-medium text-sm inline-flex items-center justify-center hover:shadow-down-dark-strong transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
     
     // Variant styles based on Daily.dev actual design
     const variantStyles = {
-      primary: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm rounded-lg",
+      primary: "bg-black text-primary-foreground hover:bg-black/90 shadow-sm rounded-lg",
       secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border rounded-lg",
       tertiary: "bg-background text-foreground hover:bg-muted border border-border rounded-lg",
       ghost: "text-muted-foreground hover:text-foreground hover:bg-muted/50 dark:hover:bg-white/10 rounded-lg",
