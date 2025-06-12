@@ -5,6 +5,7 @@
 @plugin "tailwindcss-animate";
 @plugin "tailwind-scrollbar";
 @plugin "tailwindcss-animated";
+@plugin "tailwindcss-motion";
 
 html,
 body {

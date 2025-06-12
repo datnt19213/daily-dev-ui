@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 import { FlexLayout } from '@/components/customs';
 import { Button } from '@/components/ui/button';
@@ -17,8 +18,9 @@ import { Card } from './card';
 interface BoxScrollerProps {
 	boxLabel: string | React.ReactNode;
 	type: "simple" | "complex";
-	navigate?: () => void;
-}
+	navigateSeeAll?: () => void;
+	rt: ReturnType<typeof useRouter>;
+} 
 
 const cardData = [
 	{
@@ -276,9 +278,15 @@ const cardData = [
 	},
 ];
 
-export const BoxScroller: FC<BoxScrollerProps> = ({boxLabel, type, navigate}) => {
+export const BoxScroller: FC<BoxScrollerProps> = ({boxLabel, type, navigateSeeAll, rt}) => {
 	const {containerRef, scroll, canScrollLeft, canScrollRight} = useHorizontalScroll();
 	const isPhone = useIsMobile(656)
+
+		function navigate(url: string): void {
+		rt.push(url);
+	}
+
+	
 	return (
 		<FlexLayout direction="col" className="w-full gap-4 px-4 sm:px-0">
 			<FlexLayout direction="row" align="center" justify="between" className="gap-2">
@@ -304,7 +312,7 @@ export const BoxScroller: FC<BoxScrollerProps> = ({boxLabel, type, navigate}) =>
 						<ChevronRight size={24} />
 					</Button>
 					<Button
-						onClick={() => navigate && navigate()}
+						onClick={() => navigateSeeAll && navigateSeeAll()}
 						variant="ghost"
 						className="text-gray-600 dark:text-white hover:text-black font-semibold text-base  hover:bg-black/5 dark:hover:bg-white/10"
 					>
@@ -314,10 +322,10 @@ export const BoxScroller: FC<BoxScrollerProps> = ({boxLabel, type, navigate}) =>
 			</FlexLayout>
 			<FlexLayout ref={containerRef} className="overflow-visible flex-col w-full sm:flex-row sm:overflow-x-scroll scrollbar-none gap-0 sm:gap-4">
 				{isPhone && cardData.slice(0, 5).map((card, index) => (
-					<Card key={index} type={type} {...card} />
+					<Card key={index} type={type} {...card} onClick={() => navigate(`/find-squads/${card.title}`)} />
 				))}
 				{!isPhone && cardData.map((card, index) => (
-					<Card key={index} type={type} {...card} />
+					<Card key={index} type={type} {...card} onClick={() => navigate(`/find-squads/${card.title}`)} />
 				))}
 			</FlexLayout>
 		</FlexLayout>

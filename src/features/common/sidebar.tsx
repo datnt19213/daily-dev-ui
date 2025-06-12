@@ -33,25 +33,41 @@ import {
 import { Sidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import { useSidebarStore } from '@/store/state';
+import { useNewSquadModalStore } from '@/store/state/new-squad-modal';
 import { useNewFolderStore } from '@/store/state/newfolder-modal';
 
 const sampleUser = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
 const mainNavItems = [
-	{ title: "My feed", icon: sampleUser, url: "#" },
+	{title: "My feed", icon: sampleUser, url: "/"},
 	{
 		title: "Following",
-		icon: <Users strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
+		icon: (
+			<Users
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
 		url: "/following",
 	},
 	{
 		title: "Explore",
-		icon: <Compass strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
+		icon: (
+			<Compass
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
 		url: "/explore",
 	},
 	{
 		title: "History",
-		icon: <History strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
+		icon: (
+			<History
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
 		url: "/history",
 	},
 ];
@@ -59,7 +75,12 @@ const mainNavItems = [
 const customFeedsItems: ItemSidebar[] = [
 	{
 		title: "Custom feed",
-		icon: <Plus strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
+		icon: (
+			<Plus
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
 		url: "/custom-feed",
 	},
 ];
@@ -67,15 +88,25 @@ const customFeedsItems: ItemSidebar[] = [
 const networkItems: ItemSidebar[] = [
 	{
 		title: "Find Squads",
-		icon: <Atom strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
-		url: "/find-squads",
+		icon: (
+			<Atom
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
+		url: "/squads",
 	},
 ];
 
 const bookmarksItems: ItemSidebar[] = [
 	{
 		title: "Quick saves",
-		icon: <Bookmark strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
+		icon: (
+			<Bookmark
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
 		url: "/bookmarks",
 	},
 	{
@@ -86,21 +117,54 @@ const bookmarksItems: ItemSidebar[] = [
 ];
 
 const discoverItems: ItemSidebar[] = [
-	{ title: "Tags", icon: <Hash strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />, url: "/tags" },
-	{ title: "Sources", icon: <Globe strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />, url: "/sources" },
+	{
+		title: "Tags",
+		icon: (
+			<Hash
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
+		url: "/tags",
+	},
+	{
+		title: "Sources",
+		icon: (
+			<Globe
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
+		url: "/sources",
+	},
 	{
 		title: "Leaderboard",
-		icon: <Trophy strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
+		icon: (
+			<Trophy
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
 		url: "/leaderboard",
 	},
 	{
 		title: "Discussions",
-		icon: <MessageSquare strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
+		icon: (
+			<MessageSquare
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
 		url: "/discussions",
 	},
 	{
 		title: "Submit a link",
-		icon: <LinkIcon strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" />,
+		icon: (
+			<LinkIcon
+				strokeWidth={1.5}
+				className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+			/>
+		),
 		url: "/submit-a-link",
 	},
 ];
@@ -116,8 +180,8 @@ type Props = React.ComponentProps<typeof Sidebar> & {
 };
 
 export default function TheSidebar(props: Props) {
-	const { isOpen, open, close } = useSidebarStore();
-	const { isCollapsed } = props;
+	const {isOpen, open, close} = useSidebarStore();
+	const {isCollapsed} = props;
 	React.useEffect(() => {
 		if (isCollapsed) {
 			close();
@@ -152,7 +216,7 @@ export default function TheSidebar(props: Props) {
 }
 
 function Header() {
-	const { isOpen, toggle } = useSidebarStore();
+	const {isOpen, toggle} = useSidebarStore();
 	return (
 		<FlexLayout
 			direction="col"
@@ -209,10 +273,17 @@ function Header() {
 	);
 }
 
-function NavGroup({ items }: { items: ItemSidebar[] }) {
-	const { isOpen, toggle } = useSidebarStore();
+function NavGroup({items}: {items: ItemSidebar[]}) {
+	const {isOpen, toggle} = useSidebarStore();
 	return (
-		<FlexLayout direction="col" align="start" className={cn("!font-medium !text-muted-foreground !text-sm", isOpen ? "w-full " : "w-fit ml-1.5")}>
+		<FlexLayout
+			direction="col"
+			align="start"
+			className={cn(
+				"!font-medium !text-muted-foreground !text-sm",
+				isOpen ? "w-full " : "w-fit ml-1.5"
+			)}
+		>
 			{mainNavItems.map((item) => (
 				<Link
 					key={item.title}
@@ -243,11 +314,16 @@ function CollapseItems({
 	items: ItemSidebar[];
 	type?: "network" | "bookmarks";
 }) {
-	const { isOpen, toggle } = useSidebarStore();
-	const { open } = useNewFolderStore();
+	const {isOpen, toggle} = useSidebarStore();
+	const {open} = useNewFolderStore();
+	const {setIsOpen} = useNewSquadModalStore();
+
+	function handleOpenDialogNewSquad(): void {
+		setIsOpen(true);
+	}
 
 	return (
-		<Collapsible defaultOpen className='w-full'>
+		<Collapsible defaultOpen className="w-full">
 			{isOpen && (
 				<CollapsibleTrigger className="flex items-center justify-between px-3 w-full font-bold text-muted-foreground">
 					<span className="text-nowrap">{title}</span>
@@ -255,49 +331,58 @@ function CollapseItems({
 				</CollapsibleTrigger>
 			)}
 			<CollapsibleContent>
-				<FlexLayout direction="col" align="start" className="w-full !font-medium !text-muted-foreground !text-sm">
+				<FlexLayout
+					direction="col"
+					align="start"
+					className="w-full !font-medium !text-muted-foreground !text-sm animate-"
+				>
 					{items.map((item) => (
 						<Link
 							key={item.title}
 							href={item.url}
 							className={cn(
 								"flex items-center gap-2 group hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
-								isOpen
-									? " px-3 w-full"
-									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
+								isOpen ? " px-3 w-full" : "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
 							)}
 						>
 							<div className="min-w-5 min-h-5 flex items-center justify-center">{item.icon}</div>
-							{isOpen && <div
-								className={cn(
-									"text-nowrap overflow-hidden",
-									isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
-								)}
-							>
-								{item.title}
-							</div>}
+							{isOpen && (
+								<div
+									className={cn(
+										"text-nowrap overflow-hidden",
+										isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
+									)}
+								>
+									{item.title}
+								</div>
+							)}
 						</Link>
 					))}
 					{type === "network" && (
-						<Link
-							href="#"
+						<div
+							onClick={() => handleOpenDialogNewSquad()}
 							className={cn(
-								"flex items-center gap-2 group hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
-								isOpen
-									? " px-3 w-full"
-									: "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
+								"cursor-pointer flex items-center gap-2 group hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								isOpen ? " px-3 w-full" : "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
 							)}
 						>
-							<div className="min-w-5 min-h-5 flex items-center justify-center"><Plus strokeWidth={1.8} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" /></div>
-							{isOpen && <div
-								className={cn(
-									"text-nowrap overflow-hidden",
-									isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
-								)}
-							>
-								New Squad
-							</div>}
-						</Link>
+							<div className="min-w-5 min-h-5 flex items-center justify-center">
+								<Plus
+									strokeWidth={1.8}
+									className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+								/>
+							</div>
+							{isOpen && (
+								<div
+									className={cn(
+										"text-nowrap overflow-hidden",
+										isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
+									)}
+								>
+									New Squad
+								</div>
+							)}
+						</div>
 					)}
 					{type === "bookmarks" && (
 						<DailyButton
@@ -309,15 +394,22 @@ function CollapseItems({
 									: "ml-1.5 w-8 aspect-square justify-center !rounded-[8px] border-none"
 							)}
 						>
-							<div className="min-w-5 min-h-5 flex items-center justify-center"><FolderPlus strokeWidth={1.5} className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600" /></div>
-							{isOpen && <div
-								className={cn(
-									"text-nowrap overflow-hidden",
-									isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
-								)}
-							>
-								New Folder
-							</div>}
+							<div className="min-w-5 min-h-5 flex items-center justify-center">
+								<FolderPlus
+									strokeWidth={1.5}
+									className="bg-transparent dark:bg-[#1c1f26] rounded-[6px] p-[1px] group-hover:text-black dark:group-hover:text-white !w-5 h-5 transition-all text-gray-600"
+								/>
+							</div>
+							{isOpen && (
+								<div
+									className={cn(
+										"text-nowrap overflow-hidden",
+										isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
+									)}
+								>
+									New Folder
+								</div>
+							)}
 						</DailyButton>
 					)}
 				</FlexLayout>

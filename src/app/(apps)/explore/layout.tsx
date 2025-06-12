@@ -65,10 +65,10 @@ const Layout: React.FC<Props> = ({children}) => {
               <Link
                 key={index}
                 href={link.href}
-                className={cn("text-[15px] relative font-semibold px-3 h-[30px] rounded-md flex items-center  text-nowrap justify-center", pathName === link.href ? "text-white bg-muted" : "text-muted-foreground")}
+                className={cn("text-[15px] relative font-semibold  px-3 h-[30px] rounded-md flex items-center  text-nowrap justify-center", pathName === link.href ? "text-black dark:text-white bg-black/5 dark:bg-muted" : "text-muted-foreground")}
               >
                 {link.label}
-                <div className={cn("w-[60%] h-0.5 absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-transparent", pathName === link.href && "bg-white")} />
+                <div className={cn("w-[60%] h-0.5 absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-transparent", pathName === link.href && "bg-black dark:bg-white")} />
               </Link>
             ))
           }

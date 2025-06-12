@@ -15,6 +15,7 @@ import {
 import { cn } from '@/lib/utils';
 
 import {
+  CardConfigProps,
   FeedImageArea,
   FeedTitle,
 } from './FeedCard';
@@ -88,10 +89,10 @@ const RelevantCardContent = ({ cardData, isMobile, isPhone }: { cardData: CardDa
 };
 
 
-function RelevantCard({ cardData, isPhone, isMobile }: { cardData: CardData, isPhone: boolean, isMobile: boolean }) {
+function RelevantCard({ cardData, isPhone, isMobile, config }: { cardData: CardData, isPhone: boolean, isMobile: boolean, config: CardConfigProps }) {
     return (
         <Card
-            className={cn("w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm  group relative", isMobile ? "bg-background border-0 border-t !shadow-none" : "bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl")}
+            className={cn("w-full max-h-[272px] h-full md:max-h-fit overflow-hidden animate-fade-up lg:max-w-xs md:max-w-sm  group relative", isMobile ? "bg-background border-0 border-t !shadow-none" : "bg-foreground/8 rounded-xl shadow-md transition-all hover:border-foreground/40 hover:shadow-xl", config.isHorizontal && "!max-w-full")}
         >
             <div className="w-full mx-auto flex flex-col content-between justify-between h-full">
                 <RelevantCardHeader />

@@ -1,9 +1,12 @@
-import { DailyButton } from "@/components/customs/DailyButton";
-import React from "react";
-import Image from "@/components/customs/Image";
-import { LucideZap } from "lucide-react";
-import { useSideNavStore } from "@/store/state/sidenav";
-import SideNavigation from "../sidenavigation";
+import React from 'react';
+
+import { LucideZap } from 'lucide-react';
+
+import { DailyButton } from '@/components/customs/DailyButton';
+import Image from '@/components/customs/Image';
+import { useSideNavStore } from '@/store/state/sidenav';
+
+import SideNavigation from '../sidenavigation';
 
 type Props = {
 	src: string;
@@ -17,7 +20,7 @@ const Avartar: React.FC<Props> = ({ src, type }) => {
 			<>
 				<DailyButton
 					variant="ghost"
-					className=" !w-fit flex items-center justify-center hover:!bg-transparent pl-2 !pr-0"
+					className=" !w-fit flex items-center !shadow-none justify-center hover:!bg-transparent pl-2 !pr-0"
 					onClick={() => toggle()}
 				>
 					<LucideZap className="!size-5 !text-primary" />
