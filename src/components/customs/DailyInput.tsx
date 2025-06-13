@@ -65,32 +65,52 @@ const DailyInput = React.forwardRef<HTMLInputElement, DailyInputProps>(
 );
 
 const DailyInputComplex = React.forwardRef<HTMLInputElement, DailyLabelProps>(
-	({className, classNameContainer, titleInput, prefixComp, suffixComp, id, ...props}, ref) => {
+	({className, classNameContainer, titleInput, prefixComp, suffixComp, id, disabled, ...props}, ref) => {
 		const [isFocused, setIsFocused] = React.useState(false);
 
+		const inputContent = disabled ? (
+			<div className={cn("border-none outline-none bg-transparent", className)}>
+				{props.value || props.placeholder}
+			</div>
+		) : (
+			<input
+				id={id}
+				className={cn("border-none outline-none bg-transparent", isFocused && "placeholder:opacity-0", className)}
+				ref={ref}
+				onFocus={() => setIsFocused(true)}
+				onBlur={() => setIsFocused(false)}
+				disabled={disabled}
+				{...props}
+			/>
+		);
+
 		return (
-			<label htmlFor={id} className={cn("w-full flex items-center py-0.5 h-12 border border-transparent rounded-[12px] bg-muted focus:bg-muted dark:bg-white/5 px-3 gap-2 border-l-[3px] hover:border-l-black", isFocused && " !border-black dark:!border-white !bg-transparent", classNameContainer)}>
+			<label 
+				htmlFor={disabled ? undefined : id} 
+				className={cn(
+					"w-full flex items-center py-0.5 h-12 border border-transparent rounded-[12px] bg-muted focus:bg-muted dark:bg-white/5 px-3 gap-2 border-l-[3px] hover:border-l-black",
+					isFocused && " !border-black dark:!border-white !bg-transparent",
+					disabled && "opacity-60 cursor-not-allowed hover:border-l-transparent ",
+					classNameContainer
+				)}
+			>
 				{prefixComp && <>{prefixComp}</>}
 				<div className={cn("w-full h-full flex flex-col gap-1 relative", isFocused ? "justify-end" : "justify-center")}>
-					{isFocused && <span 
-						className={cn(
-							"text-xs  top-0.5 absolute transition-all duration-200",
-							props.titleInputClassName
-						)}
-					>
-						{titleInput}
-					</span>}
-					<input
-						id={id}
-						className={cn("border-none  outline-none bg-transparent", isFocused && "placeholder:opacity-0", className)}
-						ref={ref}
-						onFocus={() => setIsFocused(true)}
-						onBlur={() => setIsFocused(false)}
-						{...props}
-					/>
+					{isFocused && !disabled && (
+						<span 
+							className={cn(
+								"text-xs top-0.5 absolute transition-all duration-200",
+								props.titleInputClassName
+							)}
+						>
+							{titleInput}
+						</span>
+					)}
+					{inputContent}
 				</div>
 				{suffixComp && <>{suffixComp}</>}
 			</label>
+			
 		);
 	}
 );

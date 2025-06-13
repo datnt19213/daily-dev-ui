@@ -57,12 +57,14 @@ const listTabs = [
 
 const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
+export const listPathAllows = ["/", "/following", "/bookmarks", "/history", "/leaderboard", "/discussions"];
+
 const HeaderMobile = () => {
 	const isPhone = useIsMobile(656);
 	const isMobile = useIsMobile(1020);
 	const pathName = usePathname();
 
-	if (pathName === "/" || pathName.startsWith("/bookmarks") || pathName.startsWith("/history"))
+	if (listPathAllows.includes(pathName))
 		return (
 			<FlexLayout direction="col" align="center" style={{
 				width: isMobile && !isPhone ? "calc(100% - 64px)" : "100%",

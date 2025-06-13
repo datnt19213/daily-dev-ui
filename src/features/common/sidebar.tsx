@@ -21,6 +21,7 @@ import {
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { DailyButton } from '@/components/customs/DailyButton';
 import { FlexLayout } from '@/components/customs/FlexLayout';
@@ -35,6 +36,7 @@ import { cn } from '@/lib/utils';
 import { useSidebarStore } from '@/store/state';
 import { useNewSquadModalStore } from '@/store/state/new-squad-modal';
 import { useNewFolderStore } from '@/store/state/newfolder-modal';
+import { useSubmitLinkModalStore } from '@/store/state/submit-link-modal';
 
 const sampleUser = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
@@ -169,6 +171,8 @@ const discoverItems: ItemSidebar[] = [
 	},
 ];
 
+const buttonFnc = ["/submit-a-link"];
+
 type ItemSidebar = {
 	title: string;
 	icon: string | React.ReactNode;
@@ -181,6 +185,7 @@ type Props = React.ComponentProps<typeof Sidebar> & {
 
 export default function TheSidebar(props: Props) {
 	const {isOpen, open, close} = useSidebarStore();
+
 	const {isCollapsed} = props;
 	React.useEffect(() => {
 		if (isCollapsed) {
@@ -189,6 +194,7 @@ export default function TheSidebar(props: Props) {
 			open();
 		}
 	}, [isCollapsed]);
+
 	return (
 		<FlexLayout
 			style={{
@@ -217,6 +223,10 @@ export default function TheSidebar(props: Props) {
 
 function Header() {
 	const {isOpen, toggle} = useSidebarStore();
+	const router = useRouter();
+	const handleNewPost = () => {
+		router.push("/squads/create");
+	};
 	return (
 		<FlexLayout
 			direction="col"
@@ -236,7 +246,10 @@ function Header() {
 					<DailyButton
 						variant="ghost"
 						size="icon"
-						className={cn("!rounded-[8px] !shadow-none !aspect-square min-w-8", !isOpen && "ml-0.5")}
+						className={cn(
+							"!rounded-[8px] !shadow-none !aspect-square min-w-8",
+							!isOpen && "ml-0.5"
+						)}
 						onClick={() => toggle()}
 					>
 						<SidebarClose strokeWidth={1.5} className="w-5 h-5" />
@@ -245,7 +258,10 @@ function Header() {
 					<DailyButton
 						variant="ghost"
 						size="icon"
-						className={cn("!rounded-[8px] !shadow-none !aspect-square min-w-8", !isOpen && "ml-0.5")}
+						className={cn(
+							"!rounded-[8px] !shadow-none !aspect-square min-w-8",
+							!isOpen && "ml-0.5"
+						)}
 						onClick={() => toggle()}
 					>
 						<SidebarOpen strokeWidth={1.5} className="w-5 h-5" />
@@ -258,6 +274,7 @@ function Header() {
 					"hover:!shadow-down dark:hover:!shadow-down-white !bg-black dark:!bg-white dark:text-black flex items-center gap-2 h-8",
 					isOpen ? "w-full !pl-0" : "ml-0.5 !size-8 !rounded-[8px] !p-0 aspect-square !pl-2"
 				)}
+				onClick={() => handleNewPost()}
 			>
 				<Plus className={"w-5 h-5"} />
 				<span
@@ -317,9 +334,13 @@ function CollapseItems({
 	const {isOpen, toggle} = useSidebarStore();
 	const {open} = useNewFolderStore();
 	const {setIsOpen} = useNewSquadModalStore();
-
+	const {setIsOpen:setIsOpenSubmitLink} = useSubmitLinkModalStore();
 	function handleOpenDialogNewSquad(): void {
 		setIsOpen(true);
+	}
+
+	function handleDialogSubmitLink(): void {
+		setIsOpenSubmitLink(true);
 	}
 
 	return (
@@ -336,7 +357,26 @@ function CollapseItems({
 					align="start"
 					className="w-full !font-medium !text-muted-foreground !text-sm animate-"
 				>
-					{items.map((item) => (
+					{items.map((item) => buttonFnc.includes(item.url) ? <div
+							key={item.title}
+							onClick={() => handleDialogSubmitLink()}
+							className={cn(
+								"flex items-center gap-2 cursor-pointer group hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
+								isOpen ? " px-3 w-full" : "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
+							)}
+						>
+							<div className="min-w-5 min-h-5 flex items-center justify-center">{item.icon}</div>
+							{isOpen && (
+								<div
+									className={cn(
+										"text-nowrap overflow-hidden",
+										isOpen ? "opacity-100 w-[150px] relative" : "absolute w-0 opacity-0"
+									)}
+								>
+									{item.title}
+								</div>
+							)}
+						</div> : (
 						<Link
 							key={item.title}
 							href={item.url}

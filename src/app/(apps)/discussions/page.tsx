@@ -1,8 +1,9 @@
+import { Discussions } from '@/features/discussions';
 import React from 'react';
 
 const page = () => {
   return (
-    <div>page</div>
+    <Discussions />
   )
 }
 

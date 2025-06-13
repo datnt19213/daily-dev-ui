@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "../assets/fonts/fonts.css";
+@source  "../../node_modules/tkeditor";
+
 
 @plugin "tailwindcss-animate";
 @plugin "tailwind-scrollbar";
