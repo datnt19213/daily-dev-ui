@@ -1,9 +1,8 @@
-import React from 'react';
+import Sources from "@/features/sources";
+import React from "react";
 
 const page = () => {
-  return (
-    <div>page</div>
-  )
-}
+  return <Sources />;
+};
 
-export default page
+export default page;

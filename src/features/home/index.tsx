@@ -13,6 +13,7 @@ import LoadMoreTrigger from '@/components/customs/LoadMoreTrigger';
 import { SkeletonCard } from '@/components/customs/SkeletonLoaders';
 import { Button } from '@/components/ui/button';
 import {
+	breakpoints,
   cardDataList,
   CardDataList,
 } from '@/configs/common';
@@ -22,15 +23,7 @@ import PageContainer from '@/providers/page-container';
 import { useWrapperRefStore } from '@/store/state/wrapper';
 import { useItemsForRows } from '@/utils/itemsInRows';
 
-export const breakpoints = [
-	{ minWidth: 0, columns: 1 },
-	{ minWidth: 656, columns: 1 },
-	{ minWidth: 1020, columns: 2 },
-	{ minWidth: 1260, columns: 3 },
-	{ minWidth: 1600, columns: 4 },
-	{ minWidth: 1908, columns: 5 },
-	{ minWidth: 2216, columns: 6 },
-];
+
 
 const NUMBER_ITEMS = 2;
 

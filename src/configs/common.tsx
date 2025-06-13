@@ -178,132 +178,290 @@ export const cardDataList: CardDataList = [
     isViewed: false,
     timestamp: "Jun 06, 2025",
   },
+  {
+    id: "promo-001",
+    type: "promo" as const,
+    title:
+      "Build Your Own Tech Course & Start Earning: 30% off with code '10XR'",
+
+    imageUrl:
+      "https://images.unsplash.com/photo-1501504905252-473c47e087f8?&auto=format&fit=crop&w=1200&q=80",
+    discount: "30% OFF",
+    promoCode: "10XR",
+    ctaText: "Learn More",
+    isPromoted: true,
+    isViewed: false, // Added required isViewed field
+    timestamp: "Jun 06, 2025",
+    fullName: "Ismael garcia",
+    detailType: "self",
+  },
+  {
+    id: "info-001",
+    type: "info" as const,
+    techIcon:
+      "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
+    title: "IW Profiler: Your Digital Detective Platform ",
+    description: "Uncover Hidden Profiles with Just One Click.",
+    squads: "Nodejs",
+    username: "user1",
+    imageUrl:
+      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?&auto=format&fit=crop&w=1200&q=80",
+    tags: ["#security", "#cyber", "#osint"],
+    timestamp: "May 28, 2025",
+    readTime: "7m read time",
+    avatar:
+      "https://media.daily.dev/image/upload/s--6Q2lnUNa--/f_auto/v1715581987/avatars/avatar_gKJMx9kKXdRpYViAnTF4H",
+    fullName: "Ismael garcia",
+    detailType: "share",
+    interactions: 7,
+  },
+  {
+    id: "info-001",
+    type: "info" as const,
+    techIcon:
+      "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
+    title: "IW Profiler: Your Digital Detective Platform ",
+    description:
+      "I applied internally to grow as a developer—motivated and ready to learn. Instead, I walked into an environment where I was seen as a threat for asking questions and offering help. I was seen as a threat for asking questions and offering help. I was seen as a threat for asking questions and offering help.",
+    squads: "Nodejs",
+    username: "user1",
+    // imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?&auto=format&fit=crop&w=1200&q=80",
+    tags: ["#security", "#cyber", "#osint"],
+    timestamp: "May 28, 2025",
+    readTime: "7m read time",
+    avatar:
+      "https://media.daily.dev/image/upload/s--6Q2lnUNa--/f_auto/v1715581987/avatars/avatar_gKJMx9kKXdRpYViAnTF4H",
+    fullName: "Ismael garcia",
+    detailType: "share",
+    interactions: 7,
+  },
+  // Feature Card (Visual Studio Code)
+  {
+    id: "feature-001", // Fixed id to be unique and reflect the correct type
+    type: "feature" as const, // Fixed type to "feature"
+    title: "Visual Studio Code now supports Baseline",
+    description: "Baseline Support in VS Code",
+    squads: "Nodejs",
+    username: "user1",
+    imageUrl:
+      "https://images.unsplash.com/photo-1479030160180-b1860951d696?&auto=format&fit=crop&w=1200&q=80",
+    techIcon:
+      "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
+    timestamp: "Jun 06, 2025",
+    tags: ["#security", "#cyber", "#osint"],
+    readTime: "3m read",
+    isViewed: true, // Added required isViewed field
+    fullName: "Ismael garcia",
+    detailType: "video",
+    isReport: true,
+  },
+  {
+    id: "feature-001", // Fixed id to be unique and reflect the correct type
+    type: "feature" as const, // Fixed type to "feature"
+    title: "Visual Studio Code now supports Baseline",
+    description: "Baseline Support in VS Code",
+    squads: "Nodejs",
+    username: "user1",
+    imageUrl:
+      "https://images.unsplash.com/photo-1479030160180-b1860951d696?&auto=format&fit=crop&w=1200&q=80",
+    techIcon:
+      "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
+    timestamp: "Jun 06, 2025",
+    tags: ["#security", "#cyber", "#osint"],
+    fullName: "Ismael garcia",
+    detailType: "share",
+    readTime: "3m read",
+    isViewed: true, // Added required isViewed field
+  },
+  {
+    id: "feature-001", // Fixed id to be unique and reflect the correct type
+    type: "feature" as const, // Fixed type to "feature"
+    title: "Visual Studio Code now supports Baseline",
+    description: "Baseline Support in VS Code",
+    squads: "Nodejs",
+    imageUrl:
+      "https://images.unsplash.com/photo-1479030160180-b1860951d696?&auto=format&fit=crop&w=1200&q=80",
+    techIcon:
+      "https://media.daily.dev/image/upload/s--TZIXRVEW--/f_auto/v1707292248/squads/8ccb5b29-1050-49ed-9fd4-d553890497b5",
+    timestamp: "Jun 06, 2025",
+    tags: ["#security", "#cyber", "#osint"],
+    fullName: "Ismael garcia",
+    readTime: "3m read",
+    detailType: "self",
+    isViewed: true, // Added required isViewed field
+  },
+  {
+    id: "promo-001",
+    type: "promo" as const,
+    title:
+      "Build Your Own Tech Course & Start Earning: 30% off with code '10XR",
+    imageUrl:
+      "https://images.unsplash.com/photo-1501504905252-473c47e087f8?&auto=format&fit=crop&w=1200&q=80", // Placeholder image
+    discount: "30% OFF",
+    promoCode: "10XR",
+    ctaText: "Learn More",
+    fullName: "Ismael garcia",
+    isPromoted: true,
+    detailType: "self",
+    isViewed: false,
+    timestamp: "Jun 06, 2025",
+  },
 ];
 
-export const tags = [
-  "AI",
-  "Audit",
-  "Augmented",
-  "Automation",
-  "Autonomous",
-  "Big data",
-  "Blockchain",
-  "Chatbots",
-  "Cloud",
-  "Compliance",
-  "Cybersecurity",
-  "Data analytics",
-  "Deep learning",
-  "Digital",
-  "Edge",
-  "Ethical",
-  "Explainable AI",
-  "Fintech",
-  "Fraud detection",
-  "Governance",
-  "IoT",
-  "Machine learning",
-  "Natural language processing",
-  "Neural networks",
-  "Predictive analytics",
-  "Quantum",
-  "Regulatory",
-  "Risk",
-  "Robotic process automation",
-  "Smart contracts",
-  "Supervised learning",
-  "Unsupervised learning",
-  "Advanced analytics",
-  "Algorithmic trading",
-  "Artificial general intelligence",
-  "Augmented intelligence",
-  "Automated decision making",
-  "Biometric authentication",
-  "Business intelligence",
-  "Computer vision systems",
-  "Conversational AI platforms",
-  "Cryptographic protocols",
-  "Data privacy frameworks",
-  "Decentralized technologies",
-  "Digital transformation",
-  "Distributed ledger tech",
-  "Edge computing networks",
-  "Emotional intelligence AI",
-  "Enterprise AI solutions",
-  "Federated learning models",
-  "Generative adversarial nets",
-  "Hybrid cloud architectures",
-  "Intelligent automation",
-  "Knowledge graph systems",
-  "Large language models",
-  "Multi-modal AI systems",
-  "Natural language generation",
-  "Neuromorphic computing",
-  "Predictive maintenance",
-  "Quantum machine learning",
-  "Real-time data processing",
-  "Reinforcement learning",
-  "Robotic intelligence",
-  "Self-organizing networks",
-  "Sentiment analysis tools",
-  "Software defined networks",
-  "Swarm intelligence",
-  "Synthetic data generation",
-  "Threat intelligence",
-  "Trusted AI frameworks",
-  "Unified data platforms",
-  "Virtual assistant tech",
-  "Web3 infrastructure",
-
-  // Additional tags
-  "Advanced persistent threats",
-  "Ambient intelligence systems",
-  "Autonomous drone networks",
-  "Behavioral prediction models",
-  "Bioengineered computing",
-  "Cognitive architecture",
-  "Computational neuroscience",
-  "Contextual intelligence",
-  "Continuous learning systems",
-  "Conversational intelligence",
-  "Cross-domain AI integration",
-  "Cryptographic machine learning",
-  "Cybernetic intelligence",
-  "Data sovereignty frameworks",
-  "Decentralized identity systems",
-  "Deep reinforcement learning",
-  "Differential privacy techniques",
-  "Digital twin technologies",
-  "Distributed artificial intelligence",
-  "Dynamic risk assessment",
-  "Emergent system behaviors",
-  "Evolutionary computation",
-  "Explainable decision systems",
-  "Federated privacy networks",
-  "Generative design algorithms",
-  "Holistic AI governance",
-  "Human-AI collaboration",
-  "Hyperdimensional computing",
-  "Intelligent ecosystem management",
-  "Interpretable machine learning",
-  "Memetic algorithms",
-  "Meta-learning frameworks",
-  "Microgrid intelligence",
-  "Multimodal interaction design",
-  "Neuroplastic computing",
-  "Next-generation cryptography",
-  "Probabilistic programming",
-  "Quantum cryptographic protocols",
-  "Recursive neural architectures",
-  "Resilient computing systems",
-  "Self-healing networks",
-  "Semantic intelligence",
-  "Swarm robotics",
-  "Synthetic biology computing",
-  "Temporal knowledge graphs",
-  "Trustless computation models",
-  "Universal reasoning engines",
-  "Verifiable AI systems",
-  "Zero-knowledge machine learning",
+export const tocItems = [
+  { title: "How I Finally Understood Docker and K...agagaaga" },
+  { title: "Containers Are Just Self-Contained Box...gagagagaga" },
+  { title: "But What Happens When You Have Mo...agagagagagaga" },
+  { title: "The Day It Finally Made Sense" },
+  { title: "Advice for Anyone Still Confused" },
 ];
 
+export const mightLikeItems = [
+  {
+    title: "Odycjs",
+    hot: false,
+    reads: 75,
+    avatar:
+      "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/b7c11ef4e9954addbc4857515fd21609",
+    upVotes: 35,
+    comments: 12,
+  },
+  {
+    title: "Odycjs",
+    hot: false,
+    reads: 75,
+    avatar:
+      "https://media.daily.dev/image/upload/t_logo,f_auto/v1655817725/logos/community",
+    upVotes: 35,
+    comments: 12,
+  },
+  {
+    title: "Odycjs",
+    hot: true,
+    reads: 75,
+    avatar:
+      "https://media.daily.dev/image/upload/s--4IHQgTOw--/f_auto/v1710503712/logos/dailydoseofds",
+  },
+];
+
+export const bestItems = [
+  { title: "Edit is now open source", comments: 12 },
+  {
+    title:
+      "I ditched my laptop for a pocketable mini PC and a pair of AR glasses — here’s what happened",
+    comments: 16,
+  },
+  { title: "Awesome Docker Compose", comments: 10 },
+];
+
+export const morePostsItems = [
+  { title: "Odycjs", source: "Vuejs&Nuxtjs" },
+  { title: "Odycjs", source: "Vuejs&Nuxtjs" },
+  { title: "Odycjs", source: "Vuejs&Nuxtjs" },
+];
+
+export const squadData = {
+  title: "Svelte Developers",
+  subtitle: "@svelte_developers",
+  description:
+    "Join a vibrant community of Svelte developers, where collaboration sparks creativity, and skill-building happens through shared knowledge and support. Connect, learn, and grow...",
+  image:
+    "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww", // thay bằng đường dẫn thực tế
+  bgImage:
+    "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Y2F0fGVufDB8fDB8fHww", // thay bằng đường dẫn thực tế
+  userList: {
+    images: [
+      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
+      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
+    ],
+    numbers: "2.6K",
+  },
+  membersCount: "2.6K members",
+  accessTag: "@technical",
+  button: "Join Squad",
+  buttonSmall: "Join",
+};
+
+export interface LinkPreview {
+  title?: string;
+  description?: string;
+  images?: string[];
+  url?: string;
+  siteName?: string;
+}
+
+export interface Source {
+  name: string;
+  username: string;
+  url: string;
+}
+
+export const sources: Source[] = [
+  {
+    name: "daily dev World",
+    username: "@dailydevworld",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/ffa4f4ad5e0b4f9096da7a3943bd5ff2",
+  },
+  {
+    name: "Work Chronicles",
+    username: "@workchronicles",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/e173520ec80446be9176a8451b5901e3",
+  },
+  {
+    name: "Zero To Mastery",
+    username: "@zerotomastery",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/064efc4834bd43b987bcda02e8ad6709",
+  },
+  {
+    name: "Community Picks",
+    username: "@community",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/5004eb44be854b11bc10517031b0ad88",
+  },
+  {
+    name: "ThePrimeTime",
+    username: "@primeagen",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/ffa4f4ad5e0b4f9096da7a3943bd5ff2",
+  },
+  {
+    name: "LogRocket",
+    username: "@logrocket",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/e173520ec80446be9176a8451b5901e3",
+  },
+  {
+    name: "freeCodeCamp",
+    username: "@freecodecamp",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/064efc4834bd43b987bcda02e8ad6709",
+  },
+  {
+    name: "JS Development",
+    username: "@jsdevelopment",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/5004eb44be854b11bc10517031b0ad88",
+  },
+  {
+    name: "Learn Python",
+    username: "@lpython",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/ffa4f4ad5e0b4f9096da7a3943bd5ff2",
+  },
+  {
+    name: "Dev World",
+    username: "@dev_world",
+    url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/e173520ec80446be9176a8451b5901e3",
+  },
+];
+
+export const breakpoints = [
+  { minWidth: 0, columns: 1 },
+  { minWidth: 656, columns: 1 },
+  { minWidth: 1020, columns: 2 },
+  { minWidth: 1260, columns: 3 },
+  { minWidth: 1600, columns: 4 },
+  { minWidth: 1908, columns: 5 },
+  { minWidth: 2216, columns: 6 },
+];

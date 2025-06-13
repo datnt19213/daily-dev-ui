@@ -34,6 +34,13 @@ import {
 import { cn } from "@/lib/utils";
 import { extend } from "lodash";
 import PageContainer from "@/providers/page-container";
+import {
+  bestItems,
+  mightLikeItems,
+  morePostsItems,
+  squadData,
+  tocItems,
+} from "@/configs/common";
 
 interface CardData {
   type: "feature" | "promo" | "info";
@@ -56,89 +63,12 @@ interface CardData {
   username?: string;
   fullName?: string;
 }
-export const squadData = {
-  title: "Svelte Developers",
-  subtitle: "@svelte_developers",
-  description:
-    "Join a vibrant community of Svelte developers, where collaboration sparks creativity, and skill-building happens through shared knowledge and support. Connect, learn, and grow...",
-  image:
-    "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww", // thay bằng đường dẫn thực tế
-  bgImage:
-    "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Y2F0fGVufDB8fDB8fHww", // thay bằng đường dẫn thực tế
-  userList: {
-    images: [
-      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
-      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
-      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
-      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
-      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
-      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
-      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
-      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
-      "https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2VzfGVufDB8fDB8fHww",
-    ],
-    numbers: "2.6K",
-  },
-  membersCount: "2.6K members",
-  accessTag: "@technical",
-  button: "Join Squad",
-  buttonSmall: "Join",
-};
+
 type Props = {
   cardData: CardData;
   detailType: "self" | "share" | "video";
 };
-export const tocItems = [
-  { title: "How I Finally Understood Docker and K...agagaaga" },
-  { title: "Containers Are Just Self-Contained Box...gagagagaga" },
-  { title: "But What Happens When You Have Mo...agagagagagaga" },
-  { title: "The Day It Finally Made Sense" },
-  { title: "Advice for Anyone Still Confused" },
-];
 
-export const mightLikeItems = [
-  {
-    title: "Odycjs",
-    hot: false,
-    reads: 75,
-    avatar:
-      "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/b7c11ef4e9954addbc4857515fd21609",
-    upVotes: 35,
-    comments: 12,
-  },
-  {
-    title: "Odycjs",
-    hot: false,
-    reads: 75,
-    avatar:
-      "https://media.daily.dev/image/upload/t_logo,f_auto/v1655817725/logos/community",
-    upVotes: 35,
-    comments: 12,
-  },
-  {
-    title: "Odycjs",
-    hot: true,
-    reads: 75,
-    avatar:
-      "https://media.daily.dev/image/upload/s--4IHQgTOw--/f_auto/v1710503712/logos/dailydoseofds",
-  },
-];
-
-export const bestItems = [
-  { title: "Edit is now open source", comments: 12 },
-  {
-    title:
-      "I ditched my laptop for a pocketable mini PC and a pair of AR glasses — here’s what happened",
-    comments: 16,
-  },
-  { title: "Awesome Docker Compose", comments: 10 },
-];
-
-export const morePostsItems = [
-  { title: "Odycjs", source: "Vuejs&Nuxtjs" },
-  { title: "Odycjs", source: "Vuejs&Nuxtjs" },
-  { title: "Odycjs", source: "Vuejs&Nuxtjs" },
-];
 function FeedModal({ cardData, detailType }: Props) {
   const {
     title,

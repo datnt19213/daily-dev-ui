@@ -8,6 +8,7 @@ import Image from '@/components/customs/Image';
 import Link from 'next/link';
 import ActionGroup from './action-group';
 import ContentSection from './postcontent-section';
+import { LinkPreview } from '@/configs/common';
 
 interface ContentProps {
     content: string;
@@ -23,13 +24,7 @@ interface ContentProps {
     tags?: string[];
 }
 
-interface LinkPreview {
-    title?: string;
-    description?: string;
-    images?: string[];
-    url?: string;
-    siteName?: string;
-}
+
 
 
 const FeedContentDetail = ({ content, squad, type, user, timestamp, showRole = true, source, tags, interactions }: ContentProps) => {
