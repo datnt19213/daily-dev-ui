@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils';
 import { useWrapperRefStore } from '@/store/state/wrapper';
 
 import { useSidebarStore } from '../store/state/sidebar';
+import { SubmitLinkDialog } from '@/features/common/components/submit-link-dialog';
 
 interface Props {
 	children: React.ReactNode
@@ -78,6 +79,7 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 				<SideNavigationPhone isPhone={isPhone} />
 				<NewFolderModal isPhone={isPhone} />
 				<DialogNewSquad />
+				<SubmitLinkDialog	 />
 			</div>
 			<ScrollTopButton />
 		</>

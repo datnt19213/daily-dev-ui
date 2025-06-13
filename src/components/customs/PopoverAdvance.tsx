@@ -14,7 +14,7 @@ interface PopoverAdvanceProps {
   triggerText?: React.ReactNode;
   buttonClassName?: string;
   contentClassName?: string;
-  children?: React.ReactNode;
+  children?: React.ReactNode | React.ReactNode[];
 }
 
 export default function PopoverAdvance({
@@ -60,7 +60,7 @@ export default function PopoverAdvance({
           {triggerText}
         </Button>
       </PopoverTrigger>
-      <PopoverContent style={{ minWidth:`${width}px` }} className={contentClassName}>
+      <PopoverContent style={{ minWidth:`${width}px overflow-y-auto` }} className={contentClassName}>
         {children}
       </PopoverContent>
     </Popover>

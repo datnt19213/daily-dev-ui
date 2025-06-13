@@ -4,6 +4,7 @@ import React from 'react';
 import {
   Atom,
   Award,
+  ChevronLeft,
   Lock,
   MoreHorizontal,
 } from 'lucide-react';
@@ -56,7 +57,10 @@ export const SquadDetail: React.FC<{slug: string}> = ({slug}) => {
 	}, []);
 
 	return (
-		<PageContainer className="relative flex flex-col w-full items-start">
+		<PageContainer className="relative flex flex-col w-full items-start pt-0 sm:pt-0">
+      <Button size="icon" className='h-10 bg-transparent hover:!bg-transparent !shadow-none sm:hidden'>
+        <ChevronLeft className="text-gray-800 dark:text-white size-5" onClick={() => window.history.back()} />
+      </Button>
 			<div
 				style={{
 					backgroundColor: "rgba(255, 255, 255, 0)",
@@ -65,9 +69,9 @@ export const SquadDetail: React.FC<{slug: string}> = ({slug}) => {
 						: "radial-gradient(at 50% 0%, rgb(192, 132, 252) 0, transparent 35%)",
 					position: "absolute",
 				}}
-				className="w-full h-1/2 "
+				className="w-full h-1/2 mt-10 sm:mt-0"
 			></div>
-			<div className="w-full relative z-[1] pb-16">
+			<div className="w-full relative z-[1] pb-16 px-4">
 				<div className="w-full md:max-w-[1020px] mx-auto flex flex-col items-center lg:items-start">
 					{/* Main Squad Card */}
 					<div ref={ref} className="rounded-2xl py-8 text-center space-y-6">
@@ -123,7 +127,7 @@ export const SquadDetail: React.FC<{slug: string}> = ({slug}) => {
 
 						{/* Action Buttons */}
 						<div className="flex items-center justify-center lg:justify-start gap-3 flex-wrap">
-							<DailyButton className="!bg-black dark:!bg-white !font-semibold !text-[15px] hover:bg-gray-800 text-white">
+							<DailyButton className="!bg-black dark:!bg-white !font-semibold !text-[15px] hover:bg-gray-800 text-white dark:text-black">
 								Join Squad
 							</DailyButton>
 
@@ -164,7 +168,9 @@ export const SquadDetail: React.FC<{slug: string}> = ({slug}) => {
 
 						{/* Moderators Section */}
 						<div className="space-y-3">
-							<h3 className="text-sm font-medium text-muted-foreground lg:text-left">Moderated by</h3>
+							<h3 className="text-sm font-medium text-muted-foreground lg:text-left">
+								Moderated by
+							</h3>
 							<div className="flex items-center justify-center lg:justify-start gap-4 flex-wrap">
 								{moderators.map((mod, index) => (
 									<div
@@ -173,7 +179,9 @@ export const SquadDetail: React.FC<{slug: string}> = ({slug}) => {
 									>
 										<Image src={mod.avatar} alt={mod.name} className="h-8 w-8 rounded-full" />
 										<div className="text-left">
-											<div className="text-sm font-medium text-gray-900 dark:text-white">{mod.name}</div>
+											<div className="text-sm font-medium text-gray-900 dark:text-white">
+												{mod.name}
+											</div>
 											<div className="text-xs text-purple-600 font-medium">{mod.role}</div>
 										</div>
 									</div>
@@ -191,15 +199,15 @@ export const SquadDetail: React.FC<{slug: string}> = ({slug}) => {
 				</div>
 				<Separator className="h-1 border-border w-full absolute bottom-0 z-[1]" />
 
-        {/* Posts */}
+				{/* Posts */}
 			</div>
-        <FlexLayout className="gap-6 pt-32 px-4">
-          <GridLayout breakpoints={breakpoints} className='mx-auto gap-6'>
-            {cardDataList.map((post, index) => (
-              <FeedCard key={index} cardData={post} isPhone={false} isMobile={false} />
-          ))}
-          </GridLayout>
-        </FlexLayout>
+			<FlexLayout className="gap-6 pt-32 px-4 mx-auto">
+				<GridLayout breakpoints={breakpoints} className="mx-auto gap-6">
+					{cardDataList.map((post, index) => (
+						<FeedCard key={index} cardData={post} isPhone={false} isMobile={false} />
+					))}
+				</GridLayout>
+			</FlexLayout>
 		</PageContainer>
 	);
 };

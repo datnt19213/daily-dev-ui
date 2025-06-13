@@ -22,6 +22,7 @@ import {
 } from '../ui/popover';
 import Image from './Image';
 import { ProgressRebase } from './ProgressRebase';
+import { cn } from '@/lib/utils';
 
 interface CardStateRetangleProps {
 	value: number;
@@ -76,6 +77,7 @@ export interface CardCommentsProps {
 	avatarSrc: string;
 	avatarFallback: string;
 	commentText: string;
+	containerClassName?: string;
 }
 
 export const CardComments: React.FC<CardCommentsProps> = ({
@@ -87,9 +89,10 @@ export const CardComments: React.FC<CardCommentsProps> = ({
 	avatarSrc,
 	avatarFallback,
 	commentText,
+	containerClassName,
 }) => {
 	return (
-		<Card className="w-full max-w-2xl !font-normal mx-auto bg-transparent rounded-none border-none shadow-none">
+		<Card className={cn("w-full max-w-2xl !font-normal mx-auto bg-transparent rounded-none border-none shadow-none", containerClassName)}>
 			<CardContent className="p-4 space-y-4">
 				{/* Header */}
 				<div className="text-sm text-muted-foreground">
