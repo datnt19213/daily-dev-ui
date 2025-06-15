@@ -94,9 +94,9 @@ function FeedCardBlock({ cardData, config }: FeedCardProps) {
             />
           ) : (
             <Card
-              onClick={() => openFeedModal()}
+             
               className={cn(
-                `cursor-pointer block xs:hidden md:block w-full animate-fade-up lg:max-w-xs md:max-w-sm rounded-xl  py-3 gap-2 group relative`,
+                ` block xs:hidden md:block w-full animate-fade-up lg:max-w-xs md:max-w-sm rounded-xl  py-3 gap-2 group relative`,
                 isPhone
                   ? "bg-background border-0 border-t !shadow-none"
                   : "bg-foreground/8 shadow-md transition-all hover:border-foreground/40 hover:shadow-xl min-h-full ",
@@ -104,7 +104,7 @@ function FeedCardBlock({ cardData, config }: FeedCardProps) {
               )}
             >
               <div className="flex flex-col justify-between !h-full">
-                <div className="flex flex-col h-full">
+                <div className="flex flex-col h-full cursor-pointer"  onClick={() => openFeedModal()}>
                   {cardData.type !== "promo" && (
                     <FeedCardHeader
                       cardData={cardData}

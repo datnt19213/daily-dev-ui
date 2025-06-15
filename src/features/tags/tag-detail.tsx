@@ -11,6 +11,7 @@ import {
   EllipsisVertical,
   ExternalLink,
   Hash,
+  MessageSquareText,
   Plus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -130,8 +131,8 @@ const TagDetail = () => {
       <BoxScroller
         boxLabel={
           <div className="flex flex-row items-center">
-            <ArrowBigUp className="size-7 mr-1.5" />
-            <p className="text-[17px] font-bold">Most upvoted posts</p>
+            <MessageSquareText className="size-7 mr-1.5" />
+            <p className="text-[17px] font-bold">Best discussed posts</p>
           </div>
         }
       />

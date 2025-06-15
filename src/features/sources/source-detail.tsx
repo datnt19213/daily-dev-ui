@@ -9,8 +9,8 @@ import {
   ArrowBigUp,
   CircleSlash2,
   EllipsisVertical,
-  ExternalLink,
   Hash,
+  MessageSquareText,
   Plus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,7 +30,6 @@ const SourceDetail = () => {
 
   useEffect(() => {
     const fetchTag = async () => {
-    
       const found = sources.find((t: Source) => t.slug === slug) || null;
       setSources(found);
     };
@@ -113,8 +112,8 @@ const SourceDetail = () => {
       <BoxScroller
         boxLabel={
           <div className="flex flex-row items-center">
-            <ArrowBigUp className="size-7 mr-1.5" />
-            <p className="text-[17px] font-bold">Most upvoted posts</p>
+            <MessageSquareText className="size-7 mr-1.5" />
+            <p className="text-[17px] font-bold">Best discussed posts</p>
           </div>
         }
       />
