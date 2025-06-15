@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
-    "@mdxeditor/editor": "^3.35.0",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-alert-dialog": "^1.1.14",
     "@radix-ui/react-aspect-ratio": "^1.1.7",
@@ -39,7 +38,6 @@
     "@radix-ui/react-tooltip": "^1.2.7",
     "@tanstack/react-query": "^5.80.2",
     "@types/lodash": "^4.17.17",
-    "@udecode/plate-serializer-html": "^21.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -69,10 +67,10 @@
     "recharts": "^2.15.3",
     "slate-history": "^0.113.1",
     "sonner": "^2.0.5",
+    "swiper": "^11.2.8",
     "tailwind-merge": "^3.3.0",
     "tailwindcss-animated": "^2.0.0",
     "tailwindcss-motion": "^1.1.1",
-    "tkeditor": "^2.0.46",
     "vaul": "^1.1.2",
     "zod": "^3.25.50",
     "zustand": "^5.0.5"

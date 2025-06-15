@@ -22,7 +22,6 @@ import Recommend from "./components/recommend-block";
 import Table from "./components/table";
 import PostNavigation from "./components/post-navigation";
 import UserSection from "./components/user-section";
-import { useScrollPosition } from "@/hooks/common/useScrollVertical";
 import {
   Sheet,
   SheetContent,
@@ -150,7 +149,7 @@ export const DetailContent: React.FC<Props & { type: "page" | "modal" }> = ({
     return (
       <div
         onScroll={handleScroll}
-        className="relative z-[2] bg-background !rounded-2xl overflow-y-auto scrollbar-none"
+        className="!relative z-[2] bg-background !rounded-2xl overflow-y-auto scrollbar-none"
       >
         <PostNavigation
           closeFeedModal={handleClose}

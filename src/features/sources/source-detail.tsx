@@ -15,31 +15,30 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "@/components/customs/Image";
-import { breakpoints, cardDataList, sources } from "@/configs/common";
-// import { BoxScroller } from "./components/box-scroller";
-import { useRouter } from "next/navigation";
+import { breakpoints, cardDataList, Source, sources } from "@/configs/common";
+
 import { FeedCard, FlexLayout, GridLayout } from "@/components/customs";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/common";
+import { BoxScroller } from "./components/box-scroller";
 
 const SourceDetail = () => {
   const { slug } = useParams() as { slug: string };
-  const [tag, setTag] = useState<Tag | null>(null);
+  const [source, setSources] = useState<Source | null>(null);
   const isPhone = useIsMobile(656);
   const isMobile = useIsMobile(1020);
-  const router = useRouter();
 
   useEffect(() => {
     const fetchTag = async () => {
-      const { tags } = await import("@/configs/full_tag_data");
-      const found = tags.find((t: Tag) => t.slug === slug) || null;
-      setTag(found);
+    
+      const found = sources.find((t: Source) => t.slug === slug) || null;
+      setSources(found);
     };
 
     fetchTag();
   }, [slug]);
 
-  if (!tag) {
+  if (!source) {
     return <div className="p-10 text-red-500">This tag does not exist.</div>;
   }
 
@@ -48,7 +47,7 @@ const SourceDetail = () => {
       <div className="mb-10 flex w-full flex-col gap-5 rounded-[16px] border border-border-subtlest-tertiary p-4">
         <div className="flex items-center font-bold">
           <Hash className="mr-1 size-14" />
-          <h1 className="ml-2 w-fit text-2xl">{tag.name}</h1>
+          <h1 className="ml-2 w-fit text-2xl">{source.name}</h1>
         </div>
         <div className="flex flex-row gap-3 h-8">
           <Button className="gap-x-0 inline-flex cursor-pointer flex-row items-center border text-background !text-[15px] shadow-none transition duration-200 ease-in-out justify-center font-bold !px-3 h-8 rounded-[10px] bg-foreground hover:!bg-foreground/90 !py-0">
@@ -66,7 +65,7 @@ const SourceDetail = () => {
             <EllipsisVertical strokeWidth={1.2} className="size-6 text-base" />
           </Button>
         </div>
-        <p className="text-[17px]">{tag.description}</p>
+        <p className="text-[17px]">{source.description}</p>
         <div className="hidden sm:block sm:wrap">
           <p className="mb-3 text-muted-foreground text-xs">Related tags:</p>
           <div className="scrollbar-none flex gap-2 overflow-x-auto flex-wrap">
@@ -103,26 +102,22 @@ const SourceDetail = () => {
           ))}
         </div>
       </div>
-      {/* <BoxScroller
-        rt={router}
+      <BoxScroller
         boxLabel={
           <div className="flex flex-row items-center">
             <ArrowBigUp className="size-7 mr-1.5" />
             <p className="text-[17px] font-bold">Most upvoted posts</p>
           </div>
         }
-        type="complex"
       />
       <BoxScroller
-        rt={router}
         boxLabel={
           <div className="flex flex-row items-center">
             <ArrowBigUp className="size-7 mr-1.5" />
             <p className="text-[17px] font-bold">Most upvoted posts</p>
           </div>
         }
-        type="complex"
-      /> */}
+      />
       <div className="mb-10 w-full">
         <p className="mb-3 h-10 font-bold text-[17px] mx-4 sm:mx-0">
           All posts about {slug}

@@ -9,7 +9,7 @@ interface Props {
 
 const PostNavigation: React.FC<Props> = ({ closeFeedModal, showPostNavigation }) => {
     return (
-        <div className={`h-11 rounded-t-[16px] flex-row justify-between items-center gap-2 fixed z-50 top-0 left-0 w-full border-b  bg-muted px-6 py-4 max-w-full transition-all ${showPostNavigation ? 'flex' : 'hidden'}`}>
+        <div className={`h-11 rounded-t-[16px] flex-row justify-between items-center gap-2 sticky z-[10] top-0 left-0 w-full border-b  bg-muted px-6 py-4 max-w-full transition-all ${showPostNavigation ? 'flex' : 'hidden'}`}>
             <div className="flex gap-x-2 py-6">
                 <Button className="!bg-muted hover:!bg-muted text-muted-foreground hover:text-foreground shadow-none h-10 w-10 !p-0">
                     <ChevronLeft className="size-7" strokeWidth={1.2} />

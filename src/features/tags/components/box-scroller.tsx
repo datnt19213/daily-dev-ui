@@ -1,112 +1,115 @@
 "use client";
-import React, { FC } from "react";
+import React, { FC, useRef, useState } from "react";
 import { Atom, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { FlexLayout } from "@/components/customs";
-import { Button } from "@/components/ui/button";
-import { useIsMobile } from "@/hooks/common/useMobile";
-import { CardDataList, cardDataList } from "@/configs/common";
+import { FlexLayout, GridLayout } from "@/components/customs";
+import { breakpoints, CardDataList, cardDataList } from "@/configs/common";
 import { FeedCard } from "@/components/customs";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from "@/components/ui/carousel";
+
+// Swiper Imports
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/common";
+import { Button } from "@/components/ui/button";
 
 interface BoxScrollerProps {
   boxLabel: string | React.ReactNode;
-  type: "simple" | "complex";
-  navigateSeeAll?: () => void;
-  rt: ReturnType<typeof useRouter>;
 }
 
-export const BoxScroller: FC<BoxScrollerProps> = ({
-  boxLabel,
-  type,
-  navigateSeeAll,
-  rt,
-}) => {
-  const isPhone = useIsMobile(656);
-  const isMobile = useIsMobile(1020);
+// Converted breakpoints to Swiper format
+const swiperBreakpoints = {
+  0: { slidesPerView: 1 },
+  656: { slidesPerView: 2 },
+  1020: { slidesPerView: 2 },
+  1260: { slidesPerView: 3 },
+  1600: { slidesPerView: 4 },
+  1908: { slidesPerView: 5 },
+  2216: { slidesPerView: 6 },
+};
 
-  // Tính số items hiển thị dựa trên screen size
-  const getItemsPerView = () => {
-    if (isPhone) return 1;
-    if (isMobile) return 2;
-    return 3; // Desktop
+export const BoxScroller: FC<BoxScrollerProps> = ({ boxLabel }) => {
+  const isMobile = useIsMobile(1020);
+  const isPhone = useIsMobile(656);
+  const swiperRef = useRef<any>(null); // Ref to store Swiper instance
+  const [canScrollLeft, setCanScrollLeft] = useState(false); // Track if can scroll left
+  const [canScrollRight, setCanScrollRight] = useState(true); // Track if can scroll right
+
+  // Handle swiper instance and navigation state
+  const handleSwiper = (swiper: any) => {
+    swiperRef.current = swiper;
+
+    setCanScrollLeft(!swiper.isBeginning);
+    setCanScrollRight(!swiper.isEnd);
+
+    swiper.on("slideChange", () => {
+      setCanScrollLeft(!swiper.isBeginning);
+      setCanScrollRight(!swiper.isEnd);
+    });
   };
 
-  const itemsPerView = getItemsPerView();
+  // Scroll function for buttons
+  const scroll = (direction: "left" | "right") => {
+    if (swiperRef.current) {
+      if (direction === "left") {
+        swiperRef.current.slidePrev();
+      } else {
+        swiperRef.current.slideNext();
+      }
+    }
+  };
 
   return (
-    <div className="w-full">
+    <div className="w-full mb-10 ">
+      {/* Header */}
       <FlexLayout className="justify-between items-center mb-6">
-        {/* Header */}
-        <div className="flex items-center gap-3">
-          {(typeof boxLabel === "string" && (
-            <>
-              <div className="p-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600">
-                <Atom className="w-5 h-5 text-white" />
-              </div>
-              <h2 className="text-xl font-semibold text-gray-800">
-                {boxLabel}
-              </h2>
-            </>
-          )) ||
-            boxLabel}
+        <div className="flex items-center gap-3 !justify-between w-full">
+          {boxLabel}
+          <div className="hidden flex-row items-center gap-3 sm:flex">
+            <Button
+              variant="ghost"
+              disabled={!canScrollLeft}
+              className="inline-flex cursor-pointer flex-row items-center shadow-none transition duration-200 ease-in-out justify-center font-bold iconOnly h-10 w-10 p-0 rounded-[12px] hover:!bg-foreground/15"
+              onClick={() => scroll("left")}
+            >
+              <ChevronLeft className="size-7" />
+            </Button>
+            <Button
+              variant="ghost"
+              disabled={!canScrollRight}
+              className="inline-flex cursor-pointer flex-row items-center shadow-none transition duration-200 ease-in-out justify-center font-bold iconOnly h-10 w-10 p-0 rounded-[12px] hover:!bg-foreground/15 hover:!text-foreground"
+              onClick={() => scroll("right")}
+            >
+              <ChevronRight className="size-7" />
+            </Button>
+          </div>
         </div>
       </FlexLayout>
 
-      {/* Carousel Content */}
-      <div className="relative">
-        <Carousel
-          opts={{
-            align: "start",
-            loop: false,
-            skipSnaps: false,
-          }}
-          className="w-full"
+      <div className="relative flex lg:w-5xl xl:w-full mx-auto">
+        <Swiper
+          setWrapperSize
+          spaceBetween={32}
+          breakpoints={swiperBreakpoints}
+          modules={[Navigation]} // Include Navigation module
+          onSwiper={handleSwiper} // Initialize swiper instance
+          className="!mx-auto"
         >
-          <div className="flex justify-center w-full mx-auto">
-            <CarouselContent className="-ml-2 md:-ml-4">
-              {cardDataList.map((cardData, index) => (
-                <CarouselItem
-                  key={index}
-                  className={`pl-2 md:pl-4 flex-shrink-0 w-full  ${
-                    isPhone
-                      ? "w-full flex"
-                      : isMobile
-                        ? "basis-1/2 flex"
-                        : "basis-1/3"
-                  }`}
-                >
-                  <div className="h-full !flex">
-                    <FeedCard
-                      cardData={cardData}
-                      isMobile={false}
-                      isPhone={isPhone}
-                      isHorizontal={false}
-                    />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </div>
-          {!isPhone && (
-            <>
-              <CarouselPrevious
-                className="absolute -left-4 top-1/2 -translate-y-1/2"
-                variant="outline"
-              />
-              <CarouselNext
-                className="absolute -right-4 top-1/2 -translate-y-1/2"
-                variant="outline"
-              />
-            </>
-          )}
-        </Carousel>
+          {cardDataList.map((cardData, index) => (
+            <SwiperSlide key={index} className="w-full">
+              <div className="h-full flex ">
+                <FeedCard
+                  cardData={cardData}
+                  isMobile={isMobile}
+                  isPhone={isPhone}
+                  isHorizontal={false}
+                />
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
     </div>
   );

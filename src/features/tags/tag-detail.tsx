@@ -17,8 +17,7 @@ import { Button } from "@/components/ui/button";
 import Image from "@/components/customs/Image";
 import { breakpoints, cardDataList, sources } from "@/configs/common";
 import { BoxScroller } from "./components/box-scroller";
-import { useRouter } from "next/navigation";
-import { FeedCard, FlexLayout, GridLayout } from "@/components/customs";
+import { FeedCard, GridLayout } from "@/components/customs";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/common";
 
@@ -27,7 +26,6 @@ const TagDetail = () => {
   const [tag, setTag] = useState<Tag | null>(null);
   const isPhone = useIsMobile(656);
   const isMobile = useIsMobile(1020);
-  const router = useRouter();
 
   useEffect(() => {
     const fetchTag = async () => {
@@ -122,24 +120,20 @@ const TagDetail = () => {
         </div>
       </div>
       <BoxScroller
-        rt={router}
         boxLabel={
           <div className="flex flex-row items-center">
             <ArrowBigUp className="size-7 mr-1.5" />
             <p className="text-[17px] font-bold">Most upvoted posts</p>
           </div>
         }
-        type="complex"
       />
       <BoxScroller
-        rt={router}
         boxLabel={
           <div className="flex flex-row items-center">
             <ArrowBigUp className="size-7 mr-1.5" />
             <p className="text-[17px] font-bold">Most upvoted posts</p>
           </div>
         }
-        type="complex"
       />
       <div className="mb-10 w-full">
         <p className="mb-3 h-10 font-bold text-[17px] mx-4 sm:mx-0">

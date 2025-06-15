@@ -1,16 +1,15 @@
 "use client";
 import React, { Suspense } from "react";
-import { tags } from "../../configs/full_tag_data";
 import PageContainer from "@/providers/page-container";
 import Table from "./components/table";
 import { FlexLayout } from "@/components/customs";
-import { useIsMobile } from "../../hooks/common/useMobile";
 import { cn } from "@/lib/utils";
 import { BreadcrumbList } from "@/components/customs/Breadcrumb";
 import { Globe, Hash, House, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sources } from "@/configs/common";
-import { Source } from '../../configs/common';
+import { SubmitLinkDialog } from "../common/components/submit-link-dialog";
+import { useSubmitLinkModalStore } from "@/store/state/submit-link-modal";
 const breadcrumbItems = [
   { label: <House className="size-5" />, href: "/" },
   {
@@ -24,6 +23,8 @@ const breadcrumbItems = [
   },
 ];
 const Sources = () => {
+    const {isOpen, setIsOpen} = useSubmitLinkModalStore();
+  
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <PageContainer className="pt-35 sm:p-4 md:px-10 md:py-5 md:pt-21 sm:pt-15 flex flex-col gap-4 gap-y-0">
@@ -35,7 +36,7 @@ const Sources = () => {
           >
             <BreadcrumbList items={breadcrumbItems} />
           </FlexLayout>
-          <Button className="bg-transparent hover:bg-muted hover:shadow-down-dark-strong text-foreground border-foreground text-[15px] inline-flex cursor-pointer flex-row items-center border shadow-none transition duration-200 ease-in-out justify-center font-bold h-10 px-5 rounded-[12px] mb-6 ml-4 sm:ml-0 md:float-right">
+          <Button onClick={() => setIsOpen(!isOpen)} className="bg-transparent hover:bg-muted hover:shadow-down-dark-strong text-foreground border-foreground text-[15px] inline-flex cursor-pointer flex-row items-center border shadow-none transition duration-200 ease-in-out justify-center font-bold h-10 px-5 rounded-[12px] mb-6 ml-4 sm:ml-0 md:float-right">
             <Plus strokeWidth={1.2} className="size-7 text-base mr-1 -ml-2" />
             Suggest new source
           </Button>
@@ -67,8 +68,8 @@ const Sources = () => {
             items={sources}
             className="sm:col-span-1 min-[1360px]:col-span-1 border-0 border-t rounded-none"
           />
-          
         </FlexLayout>
+        <SubmitLinkDialog />
       </PageContainer>
     </Suspense>
   );

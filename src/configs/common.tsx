@@ -401,6 +401,8 @@ export interface Source {
   name: string;
   username: string;
   url: string;
+  description: string;
+  slug: string;
 }
 
 export const sources: Source[] = [
@@ -408,53 +410,74 @@ export const sources: Source[] = [
     name: "daily dev World",
     username: "@dailydevworld",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/ffa4f4ad5e0b4f9096da7a3943bd5ff2",
+    description: "A hub for daily development news and trends in the tech world.",
+    slug: "daily-dev-world",
   },
   {
     name: "Work Chronicles",
     username: "@workchronicles",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/e173520ec80446be9176a8451b5901e3",
+    description: "Humorous takes on work life in tech through cartoons and illustrations.",
+    slug: "work-chronicles",
   },
   {
     name: "Zero To Mastery",
     username: "@zerotomastery",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/064efc4834bd43b987bcda02e8ad6709",
+    description: "Premium tech courses and community-led learning from beginner to expert.",
+    slug: "zero-to-mastery",
   },
   {
     name: "Community Picks",
     username: "@community",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/5004eb44be854b11bc10517031b0ad88",
+    description: "Top-rated articles and insights selected by the developer community.",
+    slug: "community-picks",
   },
   {
     name: "ThePrimeTime",
     username: "@primeagen",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/ffa4f4ad5e0b4f9096da7a3943bd5ff2",
+    description: "Content from ThePrimeagen, a developer known for deep tech dives and streaming.",
+    slug: "theprimetime",
   },
   {
     name: "LogRocket",
     username: "@logrocket",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/e173520ec80446be9176a8451b5901e3",
+    description: "Frontend performance monitoring and insightful development tutorials.",
+    slug: "logrocket",
   },
   {
     name: "freeCodeCamp",
     username: "@freecodecamp",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/064efc4834bd43b987bcda02e8ad6709",
+    description: "Open-source platform for learning to code with hands-on tutorials and community.",
+    slug: "freecodecamp",
   },
   {
     name: "JS Development",
     username: "@jsdevelopment",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/5004eb44be854b11bc10517031b0ad88",
+    description: "JavaScript trends, tips, and best practices from across the web.",
+    slug: "js-development",
   },
   {
     name: "Learn Python",
     username: "@lpython",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/ffa4f4ad5e0b4f9096da7a3943bd5ff2",
+    description: "Resources and articles for Python enthusiasts and learners.",
+    slug: "learn-python",
   },
   {
     name: "Dev World",
     username: "@dev_world",
     url: "https://media.daily.dev/image/upload/t_logo,f_auto/v1/logos/e173520ec80446be9176a8451b5901e3",
+    description: "A mix of global development stories, tutorials, and engineering culture.",
+    slug: "dev-world",
   },
 ];
+
 
 export const breakpoints = [
   { minWidth: 0, columns: 1 },

@@ -19,7 +19,7 @@ const renderItem = (item: Source, index: number) => {
   return (
     <li className="py-1.5 pr-2 !text-[17px]">
       <Link
-        href={"/source/" + item.username}
+        href={"/sources/"+item.slug}
         key={index}
         className={cn(
           baseItemClass,
@@ -37,7 +37,7 @@ const renderItem = (item: Source, index: number) => {
             className="size-8 rounded-full"
           />
           <Link
-            href={"/source/" + item.username}
+            href={"/sources/" + item.username}
             className="flex min-w-0 flex-1 flex-col !ml-2 justify-start items-start"
           >
             <p className="max-w-full shrink truncate text-[12px] font-bold">
@@ -51,7 +51,7 @@ const renderItem = (item: Source, index: number) => {
   );
 };
 const Table = ({ title, items, className }: TableProps) => {
-  const visibleItems = items.slice(0, 10); // Hiển thị tối đa 3 item nếu không expand
+  const visibleItems = items.slice(0, 10);
 
   return (
     <div className={cn("sm:bg-muted sm:rounded-[12px] sm:border p-4 ", className)}>

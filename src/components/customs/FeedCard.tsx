@@ -156,7 +156,8 @@ function FeedCardBlock({ cardData, config }: FeedCardProps) {
             onClick={() => openFeedModal()}
             className={cn(
               `cursor-pointer hidden xs:block md:hidden animate-fade-up w-full px-0 !bg-background border-0 border-t rounded-xl 
-			  shadow-none transition-all hover:border-foreground/40 hover:shadow-t-xl py-3 gap-2 group relative`, isHorizontal===false && isMobile===false ? "xs:hidden" : ""
+			  shadow-none transition-all hover:border-foreground/40 hover:shadow-t-xl py-3 gap-2 group relative`,
+              isHorizontal === false && isMobile === false ? "xs:hidden" : ""
             )}
           >
             {cardData.type !== "promo" && (
