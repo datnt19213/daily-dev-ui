@@ -1,5 +1,5 @@
 import React from "react";
-import ContentSection from "../content-section";
+import ContentSection from "../../components/content-section";
 import { FlexLayout, DailyInputComplex } from "@/components/customs";
 import {
   UserRound,
@@ -33,6 +33,8 @@ const Verify = () => {
           placeholder="We can only verify unique company domains"
           id={"squad-handle"}
           titleInput={""}
+          forceAllowTriggerLabel={false}
+          disabled
           prefixComp={
             <TriangleAlert className="size-6 text-chart-5 dark:text-white" />
           }

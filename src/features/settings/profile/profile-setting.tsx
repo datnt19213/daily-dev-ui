@@ -3,11 +3,13 @@
 import React from "react";
 import { SettingSection } from "../components/setting-section";
 import { Button } from "@/components/ui/button";
-import AvatarUpload from "../components/profile/avatar-upload";
+import AvatarUpload from "./components/avatar-upload";
 import { DailyInputComplex, FlexLayout } from "@/components/customs";
 import { AtSign, UserRound } from "lucide-react";
-import AccountInfo from "../components/profile/account-info";
-import Verify from "../components/profile/verify";
+import AccountInfo from "./components/account-info";
+import Verify from "./components/verify";
+import About from "./components/about";
+import SocialLink from "./components/profile-social-link";
 
 const ProfileSetting = () => {
   const header = () => {
@@ -35,6 +37,8 @@ const ProfileSetting = () => {
           <AvatarUpload />
           <AccountInfo />
           <Verify/>
+          <About/>
+          <SocialLink/>
         </form>
       </div>
     </SettingSection>

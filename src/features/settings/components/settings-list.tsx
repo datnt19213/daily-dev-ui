@@ -42,7 +42,7 @@ const SettingsList = () => {
           label: "Profile details",
           href: "/settings/profile",
         },
-        { icon: LucideMail, label: "Account", href: "/settings/account" },
+        { icon: LucideMail, label: "Account", href: "/settings/security" },
         {
           icon: LayoutPanelLeft,
           label: "Appearance",
@@ -134,7 +134,7 @@ const SettingsList = () => {
   const pathname = usePathname();
 
   return (
-    <div className="ml-auto flex min-h-full flex-col gap-2 self-start rounded-[16px] border p-2 sm:w-64">
+    <div className="ml-auto hidden sm:flex min-h-full flex-col gap-2 self-start rounded-[16px] border p-2 sm:w-64">
       <Link href="/user132456798" className="w-full">
         <div className="relative flex items-center gap-2 rounded-[10px] px-1 hover:bg-muted ">
           <Image

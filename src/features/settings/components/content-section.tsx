@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import React from "react";
 interface Props {
-  header: string;
+  header?: string;
   description?: string;
   children: React.ReactNode;
   className?: string;

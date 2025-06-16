@@ -4,7 +4,7 @@ import Image from "@/components/customs/Image";
 import { Button } from "@/components/ui/button";
 import { Camera, X } from "lucide-react";
 import React, { useRef, useState } from "react";
-import ContentSection from "../content-section";
+import ContentSection from "../../components/content-section";
 
 const AvatarUpload = () => {
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);

@@ -1,7 +1,7 @@
 import { DailyInputComplex, FlexLayout } from "@/components/customs";
-import { AtSign, CheckIcon, ChevronDown, UserRound } from "lucide-react";
+import { AtSign, CheckIcon, ChevronDown, SquareChevronRight, UserRound } from "lucide-react";
 import React from "react";
-import ContentSection from "../content-section";
+import ContentSection from "../../components/content-section";
 import PopoverAdvance from "@/components/customs/PopoverAdvance";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -30,7 +30,7 @@ const AccountInfo = () => {
       <FlexLayout direction="col" className="w-full gap-6 mt-6 max-w-sm">
         <DailyInputComplex
           placeholder="Name"
-          id={"squad-name"}
+          id={"name"}
           titleInput={"Name"}
           prefixComp={
             <UserRound className="size-5 text-black dark:text-white" />
@@ -38,23 +38,29 @@ const AccountInfo = () => {
         />
         <DailyInputComplex
           placeholder="Username"
-          id={"squad-handle"}
+          id={"username"}
           titleInput={"Username"}
           prefixComp={<AtSign className="size-5 text-black dark:text-white" />}
         />
         <div className="hidden sm:block">
           <PopoverAdvance
-            contentClassName="!w-full rounded-[12px] !p-0 max-w-sm min-w-sm"
-             buttonCustom={
+            contentClassName="!w-full rounded-[12px] !p-0 max-w-sm min-w-sm -ml-7 top-0"
+            buttonCustom={
               <DailyInputComplex
-                placeholder={listTech.filter((item) => item.value === langSelected)[0].name}
+                value={
+                  listTech.filter((item) => item.value === langSelected)[0].name
+                }
                 id={"experience"}
                 titleInput={"Username"}
+                className="text-left w-full"
+                forceAllowTriggerLabel={false}
                 prefixComp={
-                  <AtSign className="size-5 text-black dark:text-white" />
+                  <SquareChevronRight className="size-5 text-black dark:text-white" />
                 }
+
               />
             }
+            
             buttonClassName=" bg-muted dark:bg-white/5 text-black dark:text-white justify-between border max-w-sm h-10 rounded-[12px] border-transparent focus-within:border-black focus-within:bg-white dark:focus-within:bg-black dark:focus-within:text-white !text-base !font-medium hover:bg-muted dark:hover:bg-white/5 w-full"
           >
             <div className="flex flex-col w-full overflow-y-scroll !p-1">
