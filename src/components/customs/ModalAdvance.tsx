@@ -17,6 +17,7 @@ type ModalAdvanceProps = {
 	children: React.ReactNode;
 	footer?: React.ReactNode;
 	className?: string;
+	pos?: "center" | "top" | "bottom" | "right" | "left";
 	containerClassName?: string;
 };
 
@@ -27,6 +28,7 @@ export default function ModalAdvance({
 	title,
 	children,
 	footer,
+	pos = "center",
 	className = "",
   containerClassName = "",
 }: ModalAdvanceProps) {
@@ -62,12 +64,17 @@ export default function ModalAdvance({
 				<div
 					ref={overlayRef}
 					onClick={handleOverlayClick}
-					className={cn("fixed inset-0 z-50 flex items-center justify-center bg-black/50 transition-opacity duration-300", containerClassName)}
+					className={cn("fixed inset-0 z-50  flex justify-center p-6 bg-black/50 transition-opacity duration-300", containerClassName)}
 				>
 					<div
-						className={`bg-white dark:bg-zinc-900 rounded-lg w-full max-w-lg mx-4 p-6 shadow-xl transform transition-all duration-300 scale-100 opacity-100 ${className}`}
+						className={cn(pos === "center" && "-translate-y-1/2 top-1/2", 
+							pos === "top" && "top-0",
+							pos === "bottom" && "translate-y-full bottom-0",
+							pos === "right" && "right-0",
+							pos === "left" && "left-0",
+							`bg-white relative animate-fade-up h-fit !animate-duration-500 dark:bg-zinc-900 rounded-lg w-full max-w-lg mx-4 p-6 shadow-xl transform transition-all duration-300 scale-100 opacity-100`, className)}
 					>
-						{title && <h2 className="text-lg font-semibold mb-4">{title}</h2>}
+						{title && <h2 className="text-lg font-semibold">{title}</h2>}
 						{children}
 						{footer && footer}
 					</div>
@@ -82,16 +89,16 @@ export default function ModalAdvance({
 					ref={overlayRef}
 					onClick={handleOverlayClick}
 					className={cn(
-						"fixed inset-0 z-50 flex justify-end bg-black/50 transition-opacity duration-300"
+						"fixed  inset-0 z-50 flex justify-end bg-black/50 transition-opacity duration-300"
 					)}
 				>
 					<div
 						className={cn(
-							`bg-white dark:bg-zinc-900 h-full w-full max-w-md p-6 shadow-xl transform transition-all duration-300`,
+							`bg-white animate-fade-up !animate-duration-500 dark:bg-zinc-900 h-full w-full max-w-full p-6 shadow-xl transform transition-all duration-300`,
 							className
 						)}
 					>
-						{title && <h2 className="text-lg font-semibold mb-4">{title}</h2>}
+						{title && <div className="text-lg font-semibold">{title}</div>}
 						{children}
 						{footer && footer}
 					</div>

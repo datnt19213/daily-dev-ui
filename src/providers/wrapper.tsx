@@ -7,6 +7,10 @@ import { usePathname } from 'next/navigation';
 import ScrollTopButton from '@/components/customs/ScrollTop';
 import { Button } from '@/components/ui/button';
 import NewFolderModal from '@/features/bookmarks/components/newfolder-modal';
+import { CustomFeed } from '@/features/common/components/custom-feed';
+import {
+  SubmitLinkDialog,
+} from '@/features/common/components/submit-link-dialog';
 import Header from '@/features/common/header';
 import HeaderMobile from '@/features/common/header-mobile';
 import TheSidebar from '@/features/common/sidebar';
@@ -19,7 +23,6 @@ import { cn } from '@/lib/utils';
 import { useWrapperRefStore } from '@/store/state/wrapper';
 
 import { useSidebarStore } from '../store/state/sidebar';
-import { SubmitLinkDialog } from '@/features/common/components/submit-link-dialog';
 
 interface Props {
 	children: React.ReactNode
@@ -80,6 +83,7 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
 				<NewFolderModal isPhone={isPhone} />
 				<DialogNewSquad />
 				<SubmitLinkDialog	 />
+				<CustomFeed />
 			</div>
 			<ScrollTopButton />
 		</>
