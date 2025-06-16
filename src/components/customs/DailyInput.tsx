@@ -89,7 +89,7 @@ const DailyInputComplex = React.forwardRef<HTMLInputElement, DailyLabelProps>(
 			<label 
 				htmlFor={disabled ? undefined : id} 
 				className={cn(
-					"w-full flex items-center py-0.5 h-12 border border-transparent rounded-[12px] bg-muted focus:bg-muted dark:bg-white/5 px-3 gap-2 border-l-[3px] hover:border-l-black",
+					"w-full flex items-center py-0.5 h-12 border border-transparent rounded-[12px] bg-muted focus:bg-muted dark:bg-white/5 px-3 gap-2 border-l-[3px] hover:border-l-black dark:hover:border-l-white",
 					isFocused && " !border-black dark:!border-white !bg-transparent",
 					disabled && "opacity-60 cursor-not-allowed hover:border-l-transparent ",
 					classNameContainer
@@ -97,7 +97,7 @@ const DailyInputComplex = React.forwardRef<HTMLInputElement, DailyLabelProps>(
 			>
 				{prefixComp && <>{prefixComp}</>}
 				<div className={cn("w-full h-full flex flex-col gap-1 relative", isFocused ? "justify-end" : "justify-center")}>
-					{(isFocused && !disabled) || forceShowLabel && (
+					{((isFocused && !disabled) || forceShowLabel) && (
 						<span 
 							className={cn(
 								"text-xs top-0.5 absolute transition-all duration-200",
