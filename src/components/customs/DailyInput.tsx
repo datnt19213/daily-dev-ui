@@ -18,6 +18,7 @@ export interface DailyLabelProps extends React.InputHTMLAttributes<HTMLInputElem
 	titleInputClassName?: string;
 	prefixComp?: React.ReactNode;
 	suffixComp?: React.ReactNode;
+	forceShowLabel?: boolean;
 }
 export interface DailyLabelTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
 	id: string;
@@ -65,7 +66,7 @@ const DailyInput = React.forwardRef<HTMLInputElement, DailyInputProps>(
 );
 
 const DailyInputComplex = React.forwardRef<HTMLInputElement, DailyLabelProps>(
-	({className, classNameContainer, titleInput, prefixComp, suffixComp, id, disabled, ...props}, ref) => {
+	({className, classNameContainer, titleInput, prefixComp, suffixComp, id, disabled, forceShowLabel = false, ...props}, ref) => {
 		const [isFocused, setIsFocused] = React.useState(false);
 
 		const inputContent = disabled ? (
@@ -96,7 +97,7 @@ const DailyInputComplex = React.forwardRef<HTMLInputElement, DailyLabelProps>(
 			>
 				{prefixComp && <>{prefixComp}</>}
 				<div className={cn("w-full h-full flex flex-col gap-1 relative", isFocused ? "justify-end" : "justify-center")}>
-					{isFocused && !disabled && (
+					{(isFocused && !disabled) || forceShowLabel && (
 						<span 
 							className={cn(
 								"text-xs top-0.5 absolute transition-all duration-200",

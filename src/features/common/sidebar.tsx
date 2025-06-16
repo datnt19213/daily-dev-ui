@@ -34,13 +34,14 @@ import {
 import { Sidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import { useSidebarStore } from '@/store/state';
+import { useCustomFeedModalStore } from '@/store/state/custom-feed-modal';
 import { useNewSquadModalStore } from '@/store/state/new-squad-modal';
 import { useNewFolderStore } from '@/store/state/newfolder-modal';
 import { useSubmitLinkModalStore } from '@/store/state/submit-link-modal';
 
 const sampleUser = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
-const mainNavItems = [
+const mainNavItems:ItemSidebar[] = [
 	{title: "My feed", icon: sampleUser, url: "/"},
 	{
 		title: "Following",
@@ -171,12 +172,13 @@ const discoverItems: ItemSidebar[] = [
 	},
 ];
 
-const buttonFnc = ["/submit-a-link"];
+const buttonFnc = ["/submit-a-link", "/custom-feed"];
 
 type ItemSidebar = {
 	title: string;
 	icon: string | React.ReactNode;
 	url: string;
+	onClick?: () => void;
 };
 
 type Props = React.ComponentProps<typeof Sidebar> & {
@@ -335,12 +337,18 @@ function CollapseItems({
 	const {open} = useNewFolderStore();
 	const {setIsOpen} = useNewSquadModalStore();
 	const {setIsOpen:setIsOpenSubmitLink} = useSubmitLinkModalStore();
+	const {setIsOpen:setIsOpenCustomFeed} = useCustomFeedModalStore();
 	function handleOpenDialogNewSquad(): void {
 		setIsOpen(true);
 	}
 
-	function handleDialogSubmitLink(): void {
-		setIsOpenSubmitLink(true);
+
+	function handleDialog(url: string): void {
+		if(url === "/submit-a-link"){
+			setIsOpenSubmitLink(true);
+		}else if(url === "/custom-feed"){
+			setIsOpenCustomFeed(true);
+		}
 	}
 
 	return (
@@ -359,7 +367,7 @@ function CollapseItems({
 				>
 					{items.map((item) => buttonFnc.includes(item.url) ? <div
 							key={item.title}
-							onClick={() => handleDialogSubmitLink()}
+							onClick={() => handleDialog(item.url)}
 							className={cn(
 								"flex items-center gap-2 cursor-pointer group hover:bg-hover h-8 relative transition-all flex-nowrap dark:hover:text-white dark:hover:bg-muted",
 								isOpen ? " px-3 w-full" : "ml-1.5 w-8 aspect-square justify-center rounded-[8px]"
