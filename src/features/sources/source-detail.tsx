@@ -38,7 +38,7 @@ const SourceDetail = () => {
   }, [slug]);
 
   if (!source) {
-    return <div className="p-10 text-red-500">This tag does not exist.</div>;
+    return <div className="p-10 text-red-500">This source does not exist.</div>;
   }
 
   return (
