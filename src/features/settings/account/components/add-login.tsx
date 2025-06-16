@@ -42,7 +42,7 @@ const AddLogin = () => {
               fill={svgFill}
               viewBox={option.viewBox}
               xmlns="http://www.w3.org/2000/svg"
-              className="size-7 mr-1 -ml-2"
+              className="size-6 mr-1 -ml-2"
             >
               <path d={option.path} />
             </svg>
