@@ -1,12 +1,10 @@
-import React from 'react';
+import React from "react";
 
-import { SquadDetail } from '@/features/squad/squad-detail';
+import { SquadDetail } from "@/features/squad/squad-detail";
 
-const page: React.FC<{ params: { slug: string } }> = async props => {
+const page = async ({ props }: any) => {
   const params = await props.params;
-  return (
-    <SquadDetail slug={params.slug} />
-  )
-}
+  return <SquadDetail slug={params.slug} />;
+};
 
-export default page
+export default page;
