@@ -1,20 +1,21 @@
 "use client";
 
-import * as React from 'react';
-import { useCallback } from 'react';
+import * as React from "react";
+import { useCallback } from "react";
 
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@/components/ui/popover';
+} from "@/components/ui/popover";
 
 interface PopoverAdvanceProps {
   triggerText?: React.ReactNode;
   buttonClassName?: string;
   contentClassName?: string;
   children?: React.ReactNode | React.ReactNode[];
+  buttonCustom?: React.ReactNode;
 }
 
 export default function PopoverAdvance({
@@ -22,6 +23,7 @@ export default function PopoverAdvance({
   buttonClassName = "w-[250px] justify-between font-normal",
   contentClassName = "p-4 bg-white",
   children,
+  buttonCustom,
 }: PopoverAdvanceProps) {
   const [open, setOpen] = React.useState(false);
   const [width, setWidth] = React.useState(0);
@@ -52,15 +54,22 @@ export default function PopoverAdvance({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          ref={triggerRef}
-          onClick={() => handleClick()}
-          className={buttonClassName}
-        >
-          {triggerText}
-        </Button>
+        {buttonCustom ? (
+          buttonCustom
+        ) : (
+          <Button
+            ref={triggerRef}
+            onClick={() => handleClick()}
+            className={buttonClassName}
+          >
+            {triggerText}
+          </Button>
+        )}
       </PopoverTrigger>
-      <PopoverContent style={{ minWidth:`${width}px overflow-y-auto` }} className={contentClassName}>
+      <PopoverContent
+        style={{ minWidth: `${width}px overflow-y-auto` }}
+        className={contentClassName}
+      >
         {children}
       </PopoverContent>
     </Popover>

@@ -1,0 +1,202 @@
+import Link from "next/link";
+import React from "react";
+import {
+  LogOut,
+  LucideUser,
+  LucideMail,
+  LucideBell,
+  LucideUsers,
+  LucideWalletMinimal,
+  Plus,
+  ChevronLeft,
+  LayoutPanelLeft,
+  IdCard,
+  Pencil,
+  Hash,
+  UserRoundPlus,
+  Blocks,
+  Sparkles,
+  CircleSlash2,
+  Flame,
+  IdCardLanyard,
+  ChevronsLeftRightEllipsis,
+  ShieldUser,
+  Zap,
+  Megaphone,
+  Smartphone,
+  FileText,
+  MessageSquareWarning,
+  ExternalLink,
+  Building2,
+} from "lucide-react";
+import { FlexLayout } from "@/components/customs";
+import Image from "@/components/customs/Image";
+import { usePathname } from "next/navigation";
+
+const SettingsList = () => {
+  const menuItems = [
+    {
+      items: [
+        {
+          icon: LucideUser,
+          label: "Profile details",
+          href: "/settings/profile",
+        },
+        { icon: LucideMail, label: "Account", href: "/settings/account" },
+        {
+          icon: LayoutPanelLeft,
+          label: "Appearance",
+          href: "/settings/appearance",
+        },
+        {
+          icon: LucideBell,
+          label: "Notifications",
+          href: "/settings/notifications",
+        },
+        {
+          icon: LucideUsers,
+          label: "Invite Friends",
+          href: "/settings/invite",
+        },
+      ],
+    },
+    {
+      section: "Billing and Monetization",
+      items: [
+        {
+          icon: IdCard,
+          label: "Subscriptions",
+          href: "/settings/subscriptions",
+        },
+        {
+          icon: Building2,
+          label: "Organizations",
+          href: "/settings/organizations",
+        },
+        {
+          icon: LucideWalletMinimal,
+          label: "Core Wallet",
+          href: "/settings/wallet",
+        },
+      ],
+    },
+    {
+      section: "Feed Settings",
+      items: [
+        { icon: Pencil, label: "General", href: "/settings/feed/general" },
+        { icon: Hash, label: "Tags", href: "/settings/feed/tags" },
+        {
+          icon: UserRoundPlus,
+          label: "Content sources",
+          href: "/settings/feed/sources",
+        },
+        {
+          icon: Blocks,
+          label: "Content preferences",
+          href: "/settings/feed/preferences",
+        },
+        { icon: Sparkles, label: "AI superpowers", href: "/settings/feed/ai" },
+        {
+          icon: CircleSlash2,
+          label: "Blocked content",
+          href: "/settings/feed/blocked",
+        },
+      ],
+    },
+    {
+      section: "Customization",
+      items: [
+        { icon: Flame, label: "Streaks", href: "/settings/streaks" },
+        { icon: IdCardLanyard, label: "DevCard", href: "/settings/devcard" },
+        {
+          icon: ChevronsLeftRightEllipsis,
+          label: "Integrations",
+          href: "/settings/integrations",
+        },
+      ],
+    },
+    {
+      section: "Help Center",
+      items: [
+        { icon: ShieldUser, label: "Privacy", href: "/settings/privacy" },
+        { icon: Zap, label: "Reputation", href: "/settings/reputation" },
+        { icon: Megaphone, label: "Advertise", href: "/settings/advertise" },
+        { icon: Smartphone, label: "Apps", href: "/settings/apps" },
+        { icon: FileText, label: "Docs", href: "/settings/docs" },
+        {
+          icon: MessageSquareWarning,
+          label: "Support",
+          href: "/settings/support",
+        },
+      ],
+    },
+  ];
+  const pathname = usePathname();
+
+  return (
+    <div className="ml-auto flex min-h-full flex-col gap-2 self-start rounded-[16px] border p-2 sm:w-64">
+      <Link href="/user132456798" className="w-full">
+        <div className="relative flex items-center gap-2 rounded-[10px] px-1 hover:bg-muted ">
+          <Image
+            className="object-cover w-8 h-8 rounded-[10px]"
+            alt="profile"
+            src="https://lh3.googleusercontent.com/a/ACg8ocI6bUOY8KDJwgZGGHOlkDl2Q0VP5VJkmH2SeYyKVbZ2=s64-c"
+          />
+          <div className="flex min-w-0 flex-1 flex-col gap-1 ">
+            <div className="flex items-center gap-1">
+              <p className="min-w-0 font-bold max-w-full shrink truncate text-[14px] h-[18px]">
+                Minh Thuan Nguyen
+              </p>
+            </div>
+            <p className="max-w-full shrink truncate text-[13px] h-[18px] text-muted-foreground">
+              @minhthuannguyen
+            </p>
+          </div>
+          <ExternalLink
+            strokeWidth={1.5}
+            className="size-4 text-muted-foreground"
+          />
+        </div>
+      </Link>
+      <nav className="w-full">
+        {menuItems.map((section, sectionIndex) => (
+          <div key={sectionIndex}>
+            {sectionIndex > 0 ? (
+              <div className="border-t my-2"></div>
+            ) : (
+              <div className="border-t"></div>
+            )}
+            <div className="text-[13px] !text-muted-foreground font-bold p-1">
+              {section.section}
+            </div>
+            {section.items.map((item, itemIndex) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={itemIndex}
+                  href={item.href}
+                  className={`flex gap-2 items-center px-1 text-[14px] h-10 sm:h-8 rounded-[10px] cursor-pointer !text-muted-foreground hover:bg-foreground/5
+        ${isActive ? "bg-foreground/10 font-semibold" : ""}`}
+                >
+                  <item.icon className="w-5 h-5" />
+                  <span className="font-normal">{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+        <div className="border-t w-full pt-2 mt-2">
+          <Link
+            href="/logout"
+            className="gap-2 flex items-center text-[14px]  hover:bg-foreground/5 rounded !text-muted-foreground h-10 sm:h-8"
+          >
+            <LogOut className="w-5 h-5" />{" "}
+            <span className="font-normal">Log out</span>
+          </Link>
+        </div>
+      </nav>
+    </div>
+  );
+};
+
+export default SettingsList;

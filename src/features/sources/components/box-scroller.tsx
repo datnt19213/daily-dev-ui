@@ -69,7 +69,7 @@ export const BoxScroller: FC<BoxScrollerProps> = ({ boxLabel }) => {
             <Button
               variant="ghost"
               disabled={!canScrollLeft}
-              className="inline-flex cursor-pointer flex-row items-center shadow-none transition duration-200 ease-in-out justify-center font-bold iconOnly h-10 w-10 p-0 rounded-[12px] hover:!bg-foreground/15"
+              className="inline-flex cursor-pointer flex-row items-center shadow-none transition duration-200 ease-in-out justify-center font-bold iconOnly h-10 w-10 p-0 rounded-[12px] hover:!bg-foreground/15 hover:!text-foreground"
               onClick={() => scroll("left")}
             >
               <ChevronLeft className="size-7" />
