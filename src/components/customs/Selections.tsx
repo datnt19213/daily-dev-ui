@@ -19,11 +19,12 @@ interface SelectionsBaseProps {
   disabled?: boolean;
   onValueChange?: (value: string) => void;
   placeholderClassName?: string;
+  itemClassName?: string;
 }
 
 
 
-export const SelectionsBase: React.FC<SelectionsBaseProps> = ({ items, triggerClassName, placeholder = "Select", className, value, disabled, onValueChange, placeholderClassName }) => {
+export const SelectionsBase: React.FC<SelectionsBaseProps> = ({ items, triggerClassName, placeholder = "Select", className, value, disabled, onValueChange, placeholderClassName, itemClassName }) => {
 	return (
 		<Select onValueChange={onValueChange} disabled={disabled} value={value} >
 			<SelectTrigger className={cn("w-[143px] !h-[45px] focus-visible:ring-0 focus-visible:ring-offset-0", triggerClassName)}>
@@ -31,7 +32,7 @@ export const SelectionsBase: React.FC<SelectionsBaseProps> = ({ items, triggerCl
 			</SelectTrigger>
 			<SelectContent className={cn("border-gray-50 bg-white hover:bg-white shadow-light",className)}>
         {items.map((item) => (
-          <SelectItem key={item.value} value={item.value} className='!h-[45px] hover:!bg-gray-100 [data-state=checked]:!bg-gray-100'>
+          <SelectItem key={item.value} value={item.value} className={cn('!h-[45px] hover:!bg-gray-100 [data-state=checked]:!bg-gray-100', itemClassName)}>
             {item.label}
           </SelectItem>
         ))}

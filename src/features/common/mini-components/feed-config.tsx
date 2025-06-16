@@ -20,7 +20,7 @@ export default function FeedConfig() {
 	const maxLength = 50;
 
 	return (
-		<div className="w-full p-4 bg-white flex flex-col gap-4">
+		<div className="w-full p-4 flex flex-col gap-4">
 			{/* Feed Name Section */}
 			<div className="space-y-3">
 				<div>
@@ -87,7 +87,7 @@ export default function FeedConfig() {
 			</div>
 
 			{/* Delete Feed Section */}
-			<div className="flex flex-col gap-2 mb-4 pt-4 border-t border-gray-200">
+			<div className="flex flex-col gap-2 mb-4 pt-4 border-t border-border">
 				<div>
 					<h2 className="text-lg font-semibold text-gray-900">Delete feed</h2>
 					<p className="text-sm text-gray-600">
