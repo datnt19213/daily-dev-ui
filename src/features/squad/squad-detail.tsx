@@ -23,7 +23,7 @@ import { cardDataList } from '@/configs/common';
 import { useIsMobile } from '@/hooks/common';
 import PageContainer from '@/providers/page-container';
 
-import { breakpoints } from '../home';
+import { breakpoints } from '../../configs/common';
 
 export const SquadDetail: React.FC<{slug: string}> = ({slug}) => {
 	const isBig = useIsMobile(1260);

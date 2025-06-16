@@ -1,3 +1,4 @@
+import SettingLayout from '@/features/settings/layout';
 import React from 'react';
 
 interface Props {
@@ -6,7 +7,7 @@ interface Props {
 
 const Layout: React.FC<Props> = ({children}) => {
   return (
-    <>{children}</>
+    <SettingLayout>{children}</SettingLayout>
   )
 }
 
