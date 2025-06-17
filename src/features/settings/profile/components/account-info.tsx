@@ -86,7 +86,7 @@ const AccountInfo = () => {
         </div>
         <div className="sm:hidden">
           <Button
-            className="bg-muted dark:bg-white/5 text-black dark:text-white justify-between border h-10 rounded-[12px] border-transparent focus-within:border-black focus-within:bg-white dark:focus-within:bg-black dark:focus-within:text-white !text-base !font-medium hover:bg-muted dark:hover:bg-white/5 !max-w-[224px] w-full"
+            className="bg-muted dark:bg-white/5 text-black dark:text-white justify-between border h-10 rounded-[12px] border-transparent focus-within:border-black focus-within:bg-white dark:focus-within:bg-black dark:focus-within:text-white !text-base !font-medium hover:bg-muted dark:hover:bg-white/5 w-full"
             onClick={() => setShowDrawer(true)}
           >
             {listTech.filter((item) => item.value === langSelected)[0].name}
@@ -95,8 +95,7 @@ const AccountInfo = () => {
           <Drawer open={showDrawer} onOpenChange={setShowDrawer}>
             <DrawerContent className="!w-full h-[464px]">
               <DrawerHeader>
-                <DrawerTitle className="text-base font-medium text-gray-500 dark:text-gray-400 ">
-                  Languages
+                <DrawerTitle className="text-base font-medium text-gray-500 dark:text-gray-400 "><></>
                 </DrawerTitle>
               </DrawerHeader>
               <div className="flex flex-col w-full h-[400px] gap-2 px-4 py-4 overflow-y-scroll ">

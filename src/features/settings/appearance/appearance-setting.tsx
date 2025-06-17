@@ -10,10 +10,14 @@ import { useTheme } from "next-themes";
 import { RadioGroup } from "@/components/ui/radio-group";
 import RadioItem from "../components/radio";
 import { Label } from "@/components/ui/label";
+import { FlexLayout } from "@/components/customs";
+import { SquareSwitch } from "@/components/customs/SquareSwitch";
+import Switch from "../components/switch";
 
 const AppearanceSetting = () => {
   const { setTheme, theme } = useTheme();
-  const [value, setValue] = React.useState<string>("card");
+  const [valueLayout, setValueLayout] = React.useState<string>("card");
+  const [valuaDensity, setValueDensity] = React.useState<string>("eco");
 
   const header = () => {
     return <>Appearance</>;
@@ -65,17 +69,56 @@ const AppearanceSetting = () => {
           </div>
           <div className="flex flex-col gap-2">
             <p className="text-[14px] font-bold">Layout</p>
-            <div className="flex flex-col items-start gap-2">
+            <div className="flex flex-col items-start">
               <RadioGroup
                 defaultValue="card"
-                value={value}
-                onValueChange={setValue}
-                className="w-full"
+                value={valueLayout}
+                onValueChange={setValueLayout}
+                className="w-full gap-0"
               >
-                <RadioItem value="card" currentValue={value} label="Cards" />
-                <RadioItem value="list" currentValue={value} label="List" />
+                <RadioItem
+                  value="card"
+                  currentValue={valueLayout}
+                  label="Cards"
+                />
+                <RadioItem
+                  value="list"
+                  currentValue={valueLayout}
+                  label="List"
+                />
               </RadioGroup>
             </div>
+          </div>
+          <div className="flex flex-col items-start gap-2">
+            <p className="text-[14px] font-bold">Density</p>
+            <RadioGroup
+              defaultValue="eco"
+              value={valuaDensity}
+              onValueChange={setValueDensity}
+              className="w-full gap-0"
+            >
+              <RadioItem value="eco" currentValue={valuaDensity} label="Eco" />
+              <RadioItem
+                value="roomy"
+                currentValue={valuaDensity}
+                label="Roomy"
+              />
+              <RadioItem
+                value="cozy"
+                currentValue={valuaDensity}
+                label="Cozy"
+              />
+            </RadioGroup>
+          </div>
+          <div className="flex flex-col items-start gap-5">
+            <p className="text-[14px] font-bold">Preferences</p>
+            <Switch label="Show feed sorting menu" />
+            <Switch label="Open links in new tab" />
+            <Switch label="Enable companion" />
+          </div>
+          <div className="flex flex-col items-start gap-5">
+            <p className="text-[14px] font-bold">Accessibility</p>
+            <Switch label="Automatically dismiss notifications" />
           </div>
         </div>
       </div>
