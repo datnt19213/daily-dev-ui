@@ -14,7 +14,7 @@ const fetchTimezones = async (): Promise<Timezone[]> => {
     headers: {
       "Content-Type": "application/json",
       "apy-token":
-        "APY0DHSxS86FvXi6Xt463wbKFFLcTqk2vbfAh1JWAw8OqIUDhxHUbsyUiHEO9xqrDBReiviZudr",
+        "APY0Jq0bCfInlWO9LUyGjBG6Qu34g66XREirvQ2alzgAUDhwSN0ild3q5yPpOg0fyUhMcYq",
     },
   });
 

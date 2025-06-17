@@ -18,14 +18,11 @@ import { Timezone, useTimezones } from "@/hooks/common/useTimezones";
 import { RadioGroup } from "@/components/ui/radio-group";
 import RadioItem from "../../components/radio";
 
-const Lottie = dynamic(() => import("lottie-react"), {
-  ssr: false,
-});
 
 const TimeSection = () => {
   const { data: timezones = [], isLoading, error } = useTimezones();
 
-  const [langSelected, setLangSelected] = React.useState<Timezone | null>(null);
+  const [timeSelected, setTimeSelected] = React.useState<Timezone | null>(null);
   const [showDrawer, setShowDrawer] = React.useState<boolean>(false);
 
   const [weekDay, setWeekDay] = React.useState<string>("");
@@ -66,8 +63,8 @@ const TimeSection = () => {
             buttonCustom={
               <DailyInputComplex
                 value={
-                  (langSelected &&
-                    `${langSelected?.utc_time} ${langSelected?.value}`) ||
+                  (timeSelected &&
+                    `${timeSelected?.utc_time} ${timeSelected?.value}`) ||
                   "Select timezone"
                 }
                 id={"experience"}
@@ -85,16 +82,16 @@ const TimeSection = () => {
               {timezones.map((item) => (
                 <div
                   key={item.key}
-                  onClick={() => setLangSelected(item)}
+                  onClick={() => setTimeSelected(item)}
                   className={cn(
                     "w-full min-h-10 text-sm flex items-center justify-between px-2 rounded-[8px] bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer",
-                    item.value === langSelected?.value
+                    item.value === timeSelected?.value
                       ? "bg-gray-100 dark:bg-gray-700"
                       : ""
                   )}
                 >
                   {item.utc_time} {item.value}
-                  {langSelected?.value === item.value && (
+                  {timeSelected?.value === item.value && (
                     <CheckIcon className="size-5 text-black dark:text-white" />
                   )}
                 </div>
@@ -107,8 +104,8 @@ const TimeSection = () => {
             className="bg-muted dark:bg-white/5 text-black dark:text-white justify-between border h-10 rounded-[12px] border-transparent focus-within:border-black focus-within:bg-white dark:focus-within:bg-black dark:focus-within:text-white !text-base !font-medium hover:bg-muted dark:hover:bg-white/5 w-full"
             onClick={() => setShowDrawer(true)}
           >
-            {(langSelected &&
-              `${langSelected?.utc_time} ${langSelected?.value}`) ||
+            {(timeSelected &&
+              `${timeSelected?.utc_time} ${timeSelected?.value}`) ||
               "Select timezone"}{" "}
             <ChevronDown className="size-5" />
           </Button>
@@ -124,18 +121,18 @@ const TimeSection = () => {
                   <div
                     key={index}
                     onClick={() => {
-                      setLangSelected(item);
+                      setTimeSelected(item);
                       setShowDrawer(false);
                     }}
                     className={cn(
                       "w-full min-h-10 text-sm flex items-center justify-between px-2 rounded-[8px] bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer",
-                      item.value === langSelected?.value
+                      item.value === timeSelected?.value
                         ? "bg-gray-100 dark:bg-gray-700"
                         : ""
                     )}
                   >
                     {item.utc_time} {item.value}
-                    {langSelected?.value === item.value && (
+                    {timeSelected?.value === item.value && (
                       <CheckIcon className="size-5 text-black dark:text-white" />
                     )}
                   </div>

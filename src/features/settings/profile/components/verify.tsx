@@ -36,11 +36,11 @@ const Verify = () => {
           forceAllowTriggerLabel={false}
           disabled
           prefixComp={
-            <TriangleAlert className="size-6 text-chart-5 dark:text-white" />
+            <TriangleAlert className="size-6 !text-chart-5" />
           }
           
           classNameContainer="!border-chart-5"
-          className="text-[15px] !text-black"
+          className="text-[15px] !text-foreground"
         />
       </FlexLayout>
     </ContentSection>

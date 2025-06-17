@@ -8,13 +8,10 @@ interface Props {
   children: React.ReactNode;
 }
 
-
 const SettingLayout: React.FC<Props> = ({ children }) => {
   return (
-    <PageContainer>
-      <div
-        className="mx-auto flex w-full max-w-5xl gap-4 sm:p-6"
-      >
+    <PageContainer className="!pt-0">
+      <div className="mx-auto flex w-full max-w-5xl gap-4 sm:p-6">
         <SettingsList />
         {children}
       </div>

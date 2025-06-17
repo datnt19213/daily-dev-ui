@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 import {
   Blocks,
@@ -26,11 +26,11 @@ import {
   Sparkles,
   UserRoundPlus,
   Zap,
-} from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-import Image from '@/components/customs/Image';
+import Image from "@/components/customs/Image";
 type MenuItem = {
   icon: React.ElementType;
   label: string;
@@ -75,12 +75,12 @@ const SettingsList = () => {
         {
           icon: IdCard,
           label: "Subscriptions",
-          href: "/settings/subscriptions",
+          href: "/settings/subscription",
         },
         {
           icon: Building2,
           label: "Organizations",
-          href: "/settings/organizations",
+          href: "/settings/organization",
         },
         {
           icon: LucideWalletMinimal,
@@ -116,12 +116,12 @@ const SettingsList = () => {
     {
       section: "Customization",
       items: [
-        { icon: Flame, label: "Streaks", href: "/settings/streaks" },
-        { icon: IdCardLanyard, label: "DevCard", href: "/settings/devcard" },
+        { icon: Flame, label: "Streaks", href: "/settings/customization/streaks" },
+        { icon: IdCardLanyard, label: "DevCard", href: "/settings/customization/devcard" },
         {
           icon: ChevronsLeftRightEllipsis,
           label: "Integrations",
-          href: "/settings/integrations",
+          href: "/settings/customization/integrations",
         },
       ],
     },
