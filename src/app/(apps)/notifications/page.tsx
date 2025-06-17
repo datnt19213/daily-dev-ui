@@ -1,8 +1,10 @@
 import React from 'react';
 
+import Notification from '@/features/notifications';
+
 const page = () => {
   return (
-    <div>page</div>
+    <Notification />
   )
 }
 
