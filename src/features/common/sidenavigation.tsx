@@ -84,7 +84,7 @@ function SideNavigation() {
 								</li>
 								<li>
 									<Link
-										href="/devcard"
+										href="/settings/devcard"
 										className="flex items-center px-2 h-8 hover:bg-muted rounded"
 									>
 										<FileText className="!size-5 mr-3" /> DevCard
