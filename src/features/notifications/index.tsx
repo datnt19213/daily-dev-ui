@@ -178,7 +178,7 @@ export default function Notification() {
 	);
 
 	return (
-		<PageContainer className="max-w-[768px] mx-auto space-y-4">
+		<PageContainer className="max-w-[768px] mx-auto space-y-4 border-l border-r border-border">
 			<h1 className="text-2xl font-bold my-6">Notifications</h1>
 
 			<div className="space-y-4">
