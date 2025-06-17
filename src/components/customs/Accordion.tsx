@@ -49,7 +49,7 @@ export const Accordion: React.FC<AccordionProps> = ({
 	return (
 		<div className={cn("w-full mx-auto", className)}>
 			{items.map((item, index) => (
-				<div key={item.id} className={cn("border border-gray-200 rounded-[8px]",itemClassName)}>
+				<div key={item.id} className={cn("border border-gray-200 rounded-[8px] w-full",itemClassName)}>
 					<div
 						className={cn(
 							"w-full px-8 py-6 text-left focus:outline-none cursor-pointer ",
@@ -57,10 +57,10 @@ export const Accordion: React.FC<AccordionProps> = ({
 						)}
 						onClick={() => setSelected(selected === index ? null : index)}
 					>
-						<div className="flex items-center justify-between">
+						<>
 							{title && title({title: item.title, selected: selected === index})}
 							{icon && icon({selected: selected === index})}
-						</div>
+						</>
 					</div>
 					<div
 						ref={(el) => {

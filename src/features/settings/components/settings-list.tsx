@@ -1,36 +1,36 @@
-import Link from "next/link";
-import React from "react";
+import React from 'react';
+
 import {
+  Blocks,
+  Building2,
+  ChevronsLeftRightEllipsis,
+  CircleSlash2,
+  ExternalLink,
+  FileText,
+  Flame,
+  Hash,
+  IdCard,
+  IdCardLanyard,
+  LayoutPanelLeft,
   LogOut,
-  LucideUser,
-  LucideMail,
   LucideBell,
+  LucideMail,
+  LucideUser,
   LucideUsers,
   LucideWalletMinimal,
-  Plus,
-  ChevronLeft,
-  LayoutPanelLeft,
-  IdCard,
-  Pencil,
-  Hash,
-  UserRoundPlus,
-  Blocks,
-  Sparkles,
-  CircleSlash2,
-  Flame,
-  IdCardLanyard,
-  ChevronsLeftRightEllipsis,
-  ShieldUser,
-  Zap,
   Megaphone,
-  Smartphone,
-  FileText,
   MessageSquareWarning,
-  ExternalLink,
-  Building2,
-} from "lucide-react";
-import Image from "@/components/customs/Image";
-import { usePathname } from "next/navigation";
+  Pencil,
+  ShieldUser,
+  Smartphone,
+  Sparkles,
+  UserRoundPlus,
+  Zap,
+} from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+import Image from '@/components/customs/Image';
 type MenuItem = {
   icon: React.ElementType;
   label: string;
@@ -42,7 +42,6 @@ type MenuSection = {
   section?: string;
   items: MenuItem[];
 };
-
 const SettingsList = () => {
   const menuItems: MenuSection[] = [
     {
@@ -86,7 +85,7 @@ const SettingsList = () => {
         {
           icon: LucideWalletMinimal,
           label: "Core Wallet",
-          href: "/settings/wallet",
+          href: "/core",
           showExternal: true, // 👈 đánh dấu để hiển thị ExternalLink
         },
       ],
