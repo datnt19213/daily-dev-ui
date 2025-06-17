@@ -6,7 +6,8 @@ import { miniImage } from "@/assets/lotties";
 import Lottie from "lottie-react";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
-
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 const PushNoti = () => {
   return (
     <FlexLayout direction="col">
@@ -43,6 +44,69 @@ const PushNoti = () => {
           >
             <X className="size-5" />
           </Button>
+        </div>
+      </div>
+      <div className="mt-6 grid grid-cols-1 gap-2">
+        <div className="flex items-start gap-3 p-1 pr-3">
+          <Checkbox
+            id="terms-1"
+            defaultChecked
+            disabled
+            className="relative z-1 flex h-5 w-5 items-center justify-center rounded-[6px] border-2 !text-foreground"
+          />
+          <div className="grid gap-2">
+            <Label htmlFor="terms-1 " className="text-[13px]">
+              Activity (mentions, replies, upvotes, etc.)
+            </Label>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 p-1 pr-3">
+          <Checkbox
+            id="terms-1"
+            defaultChecked
+            className="relative z-1 flex h-5 w-5 items-center justify-center rounded-[6px] border-2 !text-foreground"
+          />
+          <div className="grid gap-2">
+            <Label htmlFor="terms-1 " className="text-[13px]">
+              Notify me before my streak expires
+            </Label>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 p-1 pr-3">
+          <Checkbox
+            id="terms-1"
+            defaultChecked
+            className="relative z-1 flex h-5 w-5 items-center justify-center rounded-[6px] border-2 !text-foreground"
+          />
+          <div className="grid gap-2">
+            <Label htmlFor="terms-1 " className="text-[13px]">
+              Reading reminder (Mon-Fri)
+            </Label>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 p-1 pr-3">
+          <Checkbox
+            id="terms-1"
+            defaultChecked
+            className="relative z-1 flex h-5 w-5 items-center justify-center rounded-[6px] border-2 !text-foreground"
+          />
+          <div className="grid gap-2">
+            <Label htmlFor="terms-1 " className="text-[13px]">
+              Updates from followed users
+            </Label>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 p-1 pr-3">
+          <Checkbox
+            id="terms-1"
+            defaultChecked
+            className="relative z-1 flex h-5 w-5 items-center justify-center rounded-[6px] border-2 !text-foreground"
+          />
+          <div className="grid gap-2">
+            <Label htmlFor="terms-1 " className="text-[13px]">
+              Transactions (Cores earnings & rewards)
+            </Label>
+          </div>
         </div>
       </div>
     </FlexLayout>

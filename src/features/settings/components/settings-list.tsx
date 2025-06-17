@@ -29,12 +29,22 @@ import {
   ExternalLink,
   Building2,
 } from "lucide-react";
-import { FlexLayout } from "@/components/customs";
 import Image from "@/components/customs/Image";
 import { usePathname } from "next/navigation";
+type MenuItem = {
+  icon: React.ElementType;
+  label: string;
+  href: string;
+  showExternal?: boolean;
+};
+
+type MenuSection = {
+  section?: string;
+  items: MenuItem[];
+};
 
 const SettingsList = () => {
-  const menuItems = [
+  const menuItems: MenuSection[] = [
     {
       items: [
         {
@@ -77,6 +87,7 @@ const SettingsList = () => {
           icon: LucideWalletMinimal,
           label: "Core Wallet",
           href: "/settings/wallet",
+          showExternal: true, // 👈 đánh dấu để hiển thị ExternalLink
         },
       ],
     },
@@ -119,18 +130,40 @@ const SettingsList = () => {
       section: "Help Center",
       items: [
         { icon: ShieldUser, label: "Privacy", href: "/settings/privacy" },
-        { icon: Zap, label: "Reputation", href: "/settings/reputation" },
-        { icon: Megaphone, label: "Advertise", href: "/settings/advertise" },
-        { icon: Smartphone, label: "Apps", href: "/settings/apps" },
-        { icon: FileText, label: "Docs", href: "/settings/docs" },
+        {
+          icon: Zap,
+          label: "Reputation",
+          href: "/settings/reputation",
+          showExternal: true,
+        },
+        {
+          icon: Megaphone,
+          label: "Advertise",
+          href: "/settings/advertise",
+          showExternal: true,
+        },
+        {
+          icon: Smartphone,
+          label: "Apps",
+          href: "/settings/apps",
+          showExternal: true,
+        },
+        {
+          icon: FileText,
+          label: "Docs",
+          href: "/settings/docs",
+          showExternal: true,
+        },
         {
           icon: MessageSquareWarning,
           label: "Support",
           href: "/settings/support",
+          showExternal: true,
         },
       ],
     },
   ];
+
   const pathname = usePathname();
 
   return (
@@ -171,24 +204,37 @@ const SettingsList = () => {
             </div>
             {section.items.map((item, itemIndex) => {
               const isActive = pathname === item.href;
+              const showExternal =
+                item.showExternal ||
+                (section.section === "Help Center" && item.label !== "Privacy");
+
               return (
                 <Link
                   key={itemIndex}
                   href={item.href}
-                  className={`flex gap-2 items-center px-1 text-[14px] h-10 sm:h-8 rounded-[10px] cursor-pointer !text-muted-foreground hover:bg-foreground/5
-        ${isActive ? "bg-foreground/10 font-semibold" : ""}`}
+                  className={`flex items-center justify-between px-1 text-[14px] h-10 sm:h-8 rounded-[10px] cursor-pointer !text-muted-foreground hover:bg-foreground/5 ${
+                    isActive ? "bg-foreground/10 font-semibold" : ""
+                  }`}
                 >
-                  <item.icon className="w-5 h-5" />
-                  <span className="font-normal">{item.label}</span>
+                  <div className="flex gap-2 items-center">
+                    <item.icon className="w-5 h-5" />
+                    <span className="font-normal">{item.label}</span>
+                  </div>
+                  {showExternal && (
+                    <ExternalLink
+                      strokeWidth={1.5}
+                      className="size-4 text-muted-foreground"
+                    />
+                  )}
                 </Link>
               );
             })}
           </div>
         ))}
-        <div className="border-t w-full pt-2 mt-2">
+        <div className="border-t w-full pt-2 mt-2 ">
           <Link
             href="/logout"
-            className="gap-2 flex items-center text-[14px]  hover:bg-foreground/5 rounded !text-muted-foreground h-10 sm:h-8"
+            className="gap-2 !px-1 flex items-center text-[14px]  hover:bg-foreground/5 rounded-[10px] !text-muted-foreground h-10 sm:h-8"
           >
             <LogOut className="w-5 h-5" />{" "}
             <span className="font-normal">Log out</span>
