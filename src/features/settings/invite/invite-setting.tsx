@@ -74,12 +74,10 @@ export const shareButtons = [
 ];
 
 const InviteSetting = () => {
-  const header = () => {
-    return <>Invite friends</>;
-  };
+
 
   return (
-    <SettingSection header={header()}>
+    <SettingSection header={ <>Invite friends</>}>
       <div className="flex flex-col p-6 w-full overflow-x-hidden">
         <ContentSection
           header="Gift daily.dev Plus"
@@ -101,6 +99,7 @@ const InviteSetting = () => {
           <DailyInputComplex
             value="https://dly.to/AAAAAAAAAAF"
             id={"email"}
+            onChange={() => {}}
             titleInput={"Work email"}
             forceAllowTriggerLabel={false}
             suffixComp={

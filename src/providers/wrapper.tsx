@@ -47,19 +47,14 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
     <>
       <div className={cn("w-full h-dvh flex relative items-start", className)}>
         {!isSwap && <Header />}
-        <Button
+        {/* <Button
           className="fixed bottom-4 right-4 z-50"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         >
           Toggle Theme
-        </Button>
-        <div
-          className={cn(
-            "flex w-full h-full",
-            pathName.startsWith("/settings") && "hidden"
-          )}
-        >
-          {!isPhone && (
+        </Button> */}
+        <div className={cn("flex w-full h-full")}>
+          {!isPhone && !pathName.startsWith("/settings") && (
             <div
               style={{
                 maxWidth: isSwap ? "64px" : "240px",
@@ -89,12 +84,14 @@ export const Wrapper: React.FC<Props> = ({ children, className }) => {
                       ? "0px"
                       : "44px",
             }}
-            className="transition-all w-full"
+            className={cn(
+              "transition-all w-full",
+              pathName.startsWith("/settings") && "!p-0"
+            )}
           >
             {children}
           </div>
         </div>
-        {pathName.startsWith("/settings") && "hidden" && children}
         <SideNavigationPhone isPhone={isPhone} />
         <NewFolderModal isPhone={isPhone} />
         <DialogNewSquad />

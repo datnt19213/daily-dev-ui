@@ -18,34 +18,33 @@ import { Timezone, useTimezones } from "@/hooks/common/useTimezones";
 import { RadioGroup } from "@/components/ui/radio-group";
 import RadioItem from "../../components/radio";
 
-
 const TimeSection = () => {
-  const { data: timezones = [], isLoading, error } = useTimezones();
+  const { data: timezones = [] } = useTimezones();
 
   const [timeSelected, setTimeSelected] = React.useState<Timezone | null>(null);
   const [showDrawer, setShowDrawer] = React.useState<boolean>(false);
 
   const [weekDay, setWeekDay] = React.useState<string>("");
 
-  if (isLoading) {
-    return (
-      <FlexLayout direction="col" className="gap-4">
-        <ContentSection header="Time preference">
-          <p className="text-muted-foreground">Loading timezones...</p>
-        </ContentSection>
-      </FlexLayout>
-    );
-  }
+  // if (isLoading) {
+  //   return (
+  //     <FlexLayout direction="col" className="gap-4">
+  //       <ContentSection header="Time preference">
+  //         <p className="text-muted-foreground">Loading timezones...</p>
+  //       </ContentSection>
+  //     </FlexLayout>
+  //   );
+  // }
 
-  if (error) {
-    return (
-      <FlexLayout direction="col" className="gap-4">
-        <ContentSection header="Time preference">
-          <p className="text-red-500">Failed to load timezones.</p>
-        </ContentSection>
-      </FlexLayout>
-    );
-  }
+  // if (error) {
+  //   return (
+  //     <FlexLayout direction="col" className="gap-4">
+  //       <ContentSection header="Time preference">
+  //         <p className="text-red-500">Failed to load timezones.</p>
+  //       </ContentSection>
+  //     </FlexLayout>
+  //   );
+  // }
 
   return (
     <FlexLayout direction="col" className="gap-4">
@@ -162,7 +161,9 @@ const TimeSection = () => {
                   labelClassName="!w-fit"
                   className="!ml-0"
                 />
-                <span className="w-full ml-1 text-[13px] font-bold">Friday to Saturday</span>
+                <span className="w-full ml-1 text-[13px] font-bold">
+                  Friday to Saturday
+                </span>
               </div>
               <div className="flex justify-start w-full items-center">
                 <RadioItem
@@ -171,7 +172,9 @@ const TimeSection = () => {
                   labelClassName="!w-fit"
                   className="!ml-0"
                 />
-                <span className="w-full ml-1 text-[13px] font-bold">Saturday to Sunday</span>
+                <span className="w-full ml-1 text-[13px] font-bold">
+                  Saturday to Sunday
+                </span>
               </div>
             </RadioGroup>
           </div>

@@ -1,3 +1,4 @@
+"use client";
 import {
   Sheet,
   SheetClose,
@@ -39,6 +40,7 @@ import { DailyButton } from "@/components/customs/DailyButton";
 import { FlexLayout } from "@/components/customs";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface Props {
   isPhone?: boolean;
@@ -175,6 +177,12 @@ function SideNavigationPhone({ isPhone }: Props) {
     },
   ];
 
+  const router = useRouter();
+  function handleNavigate(href: string) {
+    close();
+    router.push(href);
+  }
+
   return (
     <>
       {isPhone && (
@@ -226,13 +234,14 @@ function SideNavigationPhone({ isPhone }: Props) {
                     {section.section}
                   </div>
                   {section.items.map((item, itemIndex) => (
-                    <Link href={item.href}
+                    <div
+                      onClick={() => handleNavigate(item.href)}
                       key={itemIndex}
                       className="flex items-center p-2 text-sm hover:bg-foreground/5 rounded cursor-pointer !text-foreground"
                     >
                       <item.icon className="w-5 h-5 mr-2 " />
                       <span>{item.label}</span>
-                    </Link>
+                    </div>
                   ))}
                 </div>
               ))}
