@@ -77,7 +77,7 @@ export const FilterFeed = () => {
 				</span>
 				<RadioGroup defaultValue="all-member" value={value} onValueChange={setValue}>
 					{filter.map((item) => (
-						<Label htmlFor={item.value} className="flex items-center space-x-2 cursor-pointer">
+						<Label key={item.value} htmlFor={item.value} className="flex items-center space-x-2 cursor-pointer">
 							<RadioGroupItem value={item.value} id={item.value} />
 							<span className="!text-sm font-medium text-muted-foreground">{item.label}</span>
 						</Label>

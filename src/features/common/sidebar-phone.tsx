@@ -44,7 +44,7 @@ export default function TheSidebarPhone(props: Props) {
 			>
 				<Plus className={"w-5 h-5 "} />
 			</DailyButton>
-			<Link href={"#"} className="flex flex-col group items-center justify-center w-full px-[8px] gap-1 group dark:hover:text-white">
+			<Link href={"/notifications"} className="flex flex-col group items-center justify-center w-full px-[8px] gap-1 group dark:hover:text-white">
 				<Bell strokeWidth={1.3} className="w-7 h-7 text-gray-600 dark:group-hover:text-white transition-all rounded-[6px] p-[1px] group-hover:text-black " />
 				<span className="text-xs font-light text-">Activity</span>
 			</Link>
