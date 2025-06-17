@@ -76,7 +76,7 @@ function SideNavigation() {
 								</li>
 								<li>
 									<Link
-										href="/wallet"
+										href="/core-wallet"
 										className="flex items-center px-2 h-8 hover:bg-muted rounded"
 									>
 										<Wallet className="!size-5 mr-3" /> Core wallet

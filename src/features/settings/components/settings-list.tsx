@@ -1,37 +1,36 @@
-import Link from "next/link";
-import React from "react";
+import React from 'react';
+
 import {
+  Blocks,
+  Building2,
+  ChevronsLeftRightEllipsis,
+  CircleSlash2,
+  ExternalLink,
+  FileText,
+  Flame,
+  Hash,
+  IdCard,
+  IdCardLanyard,
+  LayoutPanelLeft,
   LogOut,
-  LucideUser,
-  LucideMail,
   LucideBell,
+  LucideMail,
+  LucideUser,
   LucideUsers,
   LucideWalletMinimal,
-  Plus,
-  ChevronLeft,
-  LayoutPanelLeft,
-  IdCard,
-  Pencil,
-  Hash,
-  UserRoundPlus,
-  Blocks,
-  Sparkles,
-  CircleSlash2,
-  Flame,
-  IdCardLanyard,
-  ChevronsLeftRightEllipsis,
-  ShieldUser,
-  Zap,
   Megaphone,
-  Smartphone,
-  FileText,
   MessageSquareWarning,
-  ExternalLink,
-  Building2,
-} from "lucide-react";
-import { FlexLayout } from "@/components/customs";
-import Image from "@/components/customs/Image";
-import { usePathname } from "next/navigation";
+  Pencil,
+  ShieldUser,
+  Smartphone,
+  Sparkles,
+  UserRoundPlus,
+  Zap,
+} from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+import Image from '@/components/customs/Image';
 
 const SettingsList = () => {
   const menuItems = [
@@ -76,7 +75,7 @@ const SettingsList = () => {
         {
           icon: LucideWalletMinimal,
           label: "Core Wallet",
-          href: "/settings/wallet",
+          href: "/core",
         },
       ],
     },
