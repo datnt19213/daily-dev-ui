@@ -104,7 +104,7 @@ const AvatarUpload = () => {
           <Button
             type="button"
             onClick={triggerAvatarInput}
-            className="!p-0 group relative flex items-center justify-center overflow-hidden border w-24 h-24 rounded-[26px] bg-muted hover:bg-foreground/15"
+            className="!p-0 group relative flex items-center -ml-0.5 !shadow-none justify-center overflow-hidden border-4 border-white dark:border-background w-24 h-24 rounded-[26px] bg-muted hover:bg-foreground/15"
           >
             <input
               id="avatar_file"
@@ -117,7 +117,7 @@ const AvatarUpload = () => {
             <Image
               src={
                 avatarPreview ||
-                "https://lh3.googleusercontent.com/a/ACg8ocJJYV5TTwhnteraJLVuVWem7ZWi6_LSr3XNnlITkuu_SgiyhXA1=s64-c"
+                "https://avatars.githubusercontent.com/u/10708982?v=4"
               }
               alt="avatar"
               className="h-full w-full object-cover mouse:group-hover:opacity-64"
