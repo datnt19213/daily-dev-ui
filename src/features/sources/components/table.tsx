@@ -32,13 +32,13 @@ const renderItem = (item: Source, index: number) => {
 
 				<div className="relative flex flex-row items-center gap-4 min-w-0 flex-shrink !p-2">
 					<Image src={item.url} alt={item.name} className="size-8 rounded-full" />
-					<Link
-						href={"/sources/" + item.username}
+					<div
+						// href={"/sources/" + item.username}
 						className="flex min-w-0 flex-1 flex-col !ml-2 justify-start items-start"
 					>
 						<p className="max-w-full shrink truncate text-[12px] font-bold">{item.name}</p>
 						<p className="text-[11px] text-muted-foreground">{item.username}</p>
-					</Link>
+					</div>
 				</div>
 			</Link>
 		</li>

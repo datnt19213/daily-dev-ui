@@ -64,7 +64,7 @@ export default function ModalAdvance({
 					ref={overlayRef}
 					onClick={handleOverlayClick}
 					className={cn(
-						"fixed inset-0 z-50  flex justify-center p-6 bg-black/50 transition-opacity duration-300",
+						"fixed inset-0 z-50  flex justify-center p-6 bg-black/40 transition-opacity duration-300",
 						containerClassName
 					)}
 				>

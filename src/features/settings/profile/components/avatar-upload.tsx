@@ -5,21 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Camera, X } from "lucide-react";
 import React, { useRef, useState } from "react";
 import ContentSection from "../../components/content-section";
+import { Input } from "@/components/ui/input";
 
 const AvatarUpload = () => {
-  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(
+    "https://avatars.githubusercontent.com/u/10708982?v=4"
+  );
   const [coverPreview, setCoverPreview] = useState<string | null>(null);
 
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const coverInputRef = useRef<HTMLInputElement>(null);
-
-  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const preview = URL.createObjectURL(file);
-      setAvatarPreview(preview);
-    }
-  };
 
   const handleCoverChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -27,11 +22,6 @@ const AvatarUpload = () => {
       const preview = URL.createObjectURL(file);
       setCoverPreview(preview);
     }
-  };
-
-  const removeAvatar = () => {
-    setAvatarPreview(null);
-    if (avatarInputRef.current) avatarInputRef.current.value = "";
   };
 
   const removeCover = () => {
@@ -43,9 +33,30 @@ const AvatarUpload = () => {
     avatarInputRef.current?.click();
   };
 
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        if (typeof reader.result === "string") {
+          setAvatarPreview(reader.result);
+        }
+      };
+      reader.readAsDataURL(file); // convert file -> base64 URL
+    }
+  };
+
+  const removeAvatar = () => {
+    setAvatarPreview(null);
+    if (avatarInputRef.current) {
+      avatarInputRef.current.value = ""; // reset input file
+    }
+  };
+
   const triggerCoverInput = () => {
     coverInputRef.current?.click();
   };
+  console.log(avatarPreview);
 
   return (
     <ContentSection
@@ -99,12 +110,11 @@ const AvatarUpload = () => {
           </div>
         </div>
 
-        {/* Avatar image upload */}
         <div className="relative z-1 flex w-min">
           <Button
             type="button"
             onClick={triggerAvatarInput}
-            className="!p-0 group relative flex items-center justify-center overflow-hidden border w-24 h-24 rounded-[26px] bg-muted hover:bg-foreground/15"
+            className="!p-0 group relative flex items-center -ml-0.5 !shadow-none justify-center overflow-hidden border-4 border-white dark:border-background w-24 h-24 rounded-[26px] bg-muted hover:bg-foreground/15"
           >
             <input
               id="avatar_file"
@@ -114,26 +124,29 @@ const AvatarUpload = () => {
               className="hidden"
               onChange={handleAvatarChange}
             />
-            <Image
-              src={
-                avatarPreview ||
-                "https://lh3.googleusercontent.com/a/ACg8ocJJYV5TTwhnteraJLVuVWem7ZWi6_LSr3XNnlITkuu_SgiyhXA1=s64-c"
-              }
-              alt="avatar"
-              className="h-full w-full object-cover mouse:group-hover:opacity-64"
-            />
-            <span className="hidden absolute mouse:group-hover:block">
+            {avatarPreview && (
+              <Image
+                src={avatarPreview}
+                key={avatarPreview.slice(-8).padStart(8, "0")}
+                alt="avatar"
+                className="h-full w-full object-cover mouse:group-hover:opacity-100"
+              />
+            )}
+
+            <span className="hidden absolute mouse:group-hover:!block !z-50">
               <Camera className="size-8" />
             </span>
           </Button>
-          <Button
-            type="button"
-            onClick={removeAvatar}
-            className="inline-flex cursor-pointer flex-row
-                items-center transition duration-200 ease-in-out justify-center font-bold h-8 w-8 !p-0 rounded-[10px] absolute -right-2 -top-4 !bg-foreground text-background hover:shadow-down-dark-strong"
-          >
-            <X className="size-6" />
-          </Button>
+          {avatarPreview && (
+            <Button
+              type="button"
+              onClick={removeAvatar}
+              className="inline-flex cursor-pointer flex-row
+        items-center transition duration-200 ease-in-out justify-center font-bold h-8 w-8 !p-0 rounded-[10px] absolute -right-2 -top-4 !bg-foreground text-background hover:shadow-down-dark-strong"
+            >
+              <X className="size-6" />
+            </Button>
+          )}
         </div>
       </div>
     </ContentSection>

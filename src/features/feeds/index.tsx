@@ -105,7 +105,7 @@ function FeedModal({cardData, detailType}: Props) {
 			type="modal"
 			pos="center"
 			containerClassName="items-end md:items-center"
-			className="!rounded-2xl !h-[95vh] max-w-[1020px] mx-auto p-0"
+			className="!rounded-2xl !h-[95vh] max-w-[1020px] min-h-[350px] mx-auto p-0"
 		>
 			<div onScroll={handleScroll} className="overflow-y-auto h-full scrollbar-none !rounded-2xl">
 				<DetailContent
@@ -151,7 +151,7 @@ export const DetailContent: React.FC<Props & {type: "page" | "modal"}> = ({
 
 	function renderContent() {
 		return (
-			<div className="!relative z-[2] bg-background !rounded-2xl ">
+			<div className="!relative z-[2] !rounded-2xl ">
 				<PostNavigation
 					closeFeedModal={handleClose}
 					showPostNavigation={showPostNavigation || false}

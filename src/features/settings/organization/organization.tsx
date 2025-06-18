@@ -47,6 +47,7 @@ const OrganizationSetting = () => {
                 value="https://dly.to/AAAAAAAAAAF"
                 id={"email"}
                 titleInput={"Work email"}
+                onChange={() => {}}
                 forceAllowTriggerLabel={false}
                 suffixComp={
                   <Button className="h-8 !px-3 text-[15px] rounded-[10px] bg-foreground text-background hover:bg-foreground/90 hover:text-background hover:shadow-down-dark-strong font-bold">

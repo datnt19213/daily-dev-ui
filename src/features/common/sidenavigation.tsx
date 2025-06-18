@@ -234,7 +234,7 @@ function SideNavigation() {
                   </div>
                   <li className="border-t py-1">
                     <Link
-                      href="/logout"
+                      href="/onboarding"
                       className="flex items-center px-2 h-8 hover:bg-muted rounded"
                     >
                       <LogOut className="!size-5 mr-3" /> Log out
