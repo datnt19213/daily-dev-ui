@@ -2,9 +2,9 @@ import React from "react";
 
 import { SquadDetail } from "@/features/squad/squad-detail";
 
-const page = async ({ props }: any) => {
-  const params = await props.params;
-  return <SquadDetail slug={params.slug} />;
+const page = async ({ params }: any) => {
+  const slug = await params.slug;
+  return params && <SquadDetail slug={slug} />;
 };
 
 export default page;

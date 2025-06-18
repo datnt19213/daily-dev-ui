@@ -53,7 +53,7 @@ const Modal = ({
 					className
 				)}
 			>
-				<DialogHeader className={showHeader ? "" : "overflow-hidden h-0"}>
+				<DialogHeader className={showHeader ? "" : "overflow-hidden absolute h-0"}>
 					{<DialogTitle className={titleClassName}>{title}</DialogTitle>}
 					{description && (
 						<DialogDescription className={descriptionClassName}>{description}</DialogDescription>
