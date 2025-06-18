@@ -1,9 +1,15 @@
 "use client";
-import React, { useState } from "react";
-import { Mail, ArrowRight } from "lucide-react";
-import { DailyInputComplex } from "@/components/customs";
-import { SocialAuthButtons } from "./components/social-button";
-import { OrDivider } from "./components/divider";
+import React, { useState } from 'react';
+
+import {
+  ArrowRight,
+  Mail,
+} from 'lucide-react';
+
+import { DailyInputComplex } from '@/components/customs';
+
+import { OrDivider } from './components/divider';
+import { SocialAuthButtons } from './components/social-button';
 
 interface SignupFormProps {
   onSwitchToLogin: () => void;
@@ -63,7 +69,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin }) => {
         <div className="text-[15px] text-muted-foreground flex h-16 !w-full items-center gap-0 border-t border-muted-foreground p-3 justify-center mt-4 gap-unset">
           <p>Already using daily.dev?</p>
           <button onClick={onSwitchToLogin} className="ml-1 !text-white">
-            Sign in
+            Log in
           </button>
         </div>
       </div>

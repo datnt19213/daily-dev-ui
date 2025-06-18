@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 interface SocialAuthButtonsProps {
   type: "login" | "signup";
@@ -16,7 +16,7 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({
     <div className="flex flex-col gap-4 w-full">
       <button
         onClick={() => handleSocialAuth("facebook")}
-        className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white"
+        className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white text-black"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -34,7 +34,7 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({
 
       <button
         onClick={() => handleSocialAuth("google")}
-        className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white"
+        className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white text-black"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -64,7 +64,7 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({
 
       <button
         onClick={() => handleSocialAuth("github")}
-        className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white"
+        className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white text-black"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +86,7 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({
 
       <button
         onClick={() => handleSocialAuth("apple")}
-        className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white"
+        className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white text-black"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

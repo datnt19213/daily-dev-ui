@@ -1,10 +1,18 @@
 'use client';
 
-import React, { useState } from "react";
-import { Eye, EyeOff, Lock, Mail } from "lucide-react";
-import { DailyInputComplex } from "@/components/customs";
-import { SocialAuthButtons } from "./components/social-button";
-import { OrDivider } from "./components/divider";
+import React, { useState } from 'react';
+
+import {
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+} from 'lucide-react';
+
+import { DailyInputComplex } from '@/components/customs';
+
+import { OrDivider } from './components/divider';
+import { SocialAuthButtons } from './components/social-button';
 
 interface LoginFormProps {
   onForgotPassword: () => void;
@@ -85,7 +93,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             </button>
             <button
               type="submit"
-              className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-10 px-5 rounded-[14px] bg-white flex-1"
+              className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-10 px-5 rounded-[14px] bg-white text-black flex-1"
             >
               Log in
             </button>

@@ -1,8 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
-import { Mail, ArrowLeft } from "lucide-react";
-import { DailyInputComplex } from "@/components/customs";
+import React, { useState } from 'react';
+
+import {
+  ArrowLeft,
+  Mail,
+} from 'lucide-react';
+
+import { DailyInputComplex } from '@/components/customs';
 
 interface ResetPasswordFormProps {
   onBackToLogin: () => void;
@@ -43,7 +48,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
           />
           <button
             type="submit"
-            className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white mt-4"
+            className="inline-flex cursor-pointer flex-row items-center border transition duration-200 ease-in-out justify-center font-bold h-12 px-6 rounded-[14px] bg-white text-black mt-4"
           >
             Send verification code
           </button>
