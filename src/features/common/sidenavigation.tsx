@@ -27,7 +27,6 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { useSideNavStore } from "@/store/state/sidenav";
-import { useBrowserTheme } from "@/hooks/common/useBrowserTheme";
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -230,7 +229,7 @@ function SideNavigation() {
                   </div>
                   <li className="border-t py-1">
                     <Link
-                      href="/logout"
+                      href="/onboarding"
                       className="flex items-center px-2 h-8 hover:bg-muted rounded"
                     >
                       <LogOut className="!size-5 mr-3" /> Log out

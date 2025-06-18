@@ -247,7 +247,7 @@ function SideNavigationPhone({ isPhone }: Props) {
               ))}
               <div className="border-t py-1 w-full">
                 <Link
-                  href="/logout"
+                  href="/onboarding"
                   className="flex items-center text-sm p-2 hover:bg-foreground/5 rounded !text-foreground"
                 >
                   <LogOut className="min-w-5 h-5" /> <span>Log out</span>
