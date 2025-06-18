@@ -40,6 +40,7 @@ import {
   squadData,
   tocItems,
 } from "@/configs/common";
+import ModalAdvance from "@/components/customs/ModalAdvance";
 
 interface CardData {
   type: "feature" | "promo" | "info";
@@ -66,6 +67,8 @@ interface CardData {
 type Props = {
   cardData: CardData;
   detailType: "self" | "share" | "video";
+  showPostNavigation?: boolean;
+  setShowPostNavigation?: (show: boolean) => void;
 };
 
 function FeedModal({ cardData, detailType }: Props) {
@@ -97,18 +100,27 @@ function FeedModal({ cardData, detailType }: Props) {
   };
 
   return (
-    <Sheet open={status} onOpenChange={handleClose}>
-      <SheetContent
-        side="bottom"
-        className="!rounded-t-2xl !h-[95vh] max-w-[1020px] mx-auto"
+    <ModalAdvance
+      open={status}
+      onClose={handleClose}
+      type="modal"
+      pos="center"
+      containerClassName="items-end md:items-center"
+      className="!rounded-2xl !h-[95vh] max-w-[1020px] mx-auto p-0"
+    >
+      <div
+        onScroll={handleScroll}
+        className="overflow-y-auto h-full scrollbar-none !rounded-2xl"
       >
         <DetailContent
           cardData={cardData}
           detailType={detailType}
           type="modal"
+          showPostNavigation={showPostNavigation}
+          setShowPostNavigation={setShowPostNavigation}
         />
-      </SheetContent>
-    </Sheet>
+      </div>
+    </ModalAdvance>
   );
 }
 export default FeedModal;
@@ -117,6 +129,8 @@ export const DetailContent: React.FC<Props & { type: "page" | "modal" }> = ({
   cardData,
   detailType,
   type,
+  showPostNavigation,
+  setShowPostNavigation,
 }) => {
   const {
     title,
@@ -134,26 +148,16 @@ export const DetailContent: React.FC<Props & { type: "page" | "modal" }> = ({
     "The post details an individual's comprehensive knowledge management workflow using Obsidian for note-taking. It emphasizes the significance of plaintext files and Markdown, utilizing Vim motions for efficient note creation. The workflow aims to achieve a 'Deeper Life' by maintaining a 'Second Brain' for all personal and professional knowledge. Key components include a well-defined note-taking process, essential plugins, and the importance of open file formats. The author also shares insights on how this systematic approach has enhanced clarity, organization, and the ease of retrieving information.";
 
   const handleClose = () => {
-    setShowPostNavigation(false);
+    setShowPostNavigation?.(false);
     closeFeedModal();
-  };
-
-  const [showPostNavigation, setShowPostNavigation] = useState(false);
-
-  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const scrollTop = e.currentTarget.scrollTop;
-    setShowPostNavigation(scrollTop > 80);
   };
 
   function renderContent() {
     return (
-      <div
-        onScroll={handleScroll}
-        className="!relative z-[2] bg-background !rounded-2xl overflow-y-auto scrollbar-none"
-      >
+      <div className="!relative z-[2] bg-background !rounded-2xl ">
         <PostNavigation
           closeFeedModal={handleClose}
-          showPostNavigation={showPostNavigation}
+          showPostNavigation={showPostNavigation||false}
         />
         <div className="w-full relative flex-1 md:flex-row md:pb-0 flex flex-col pb-6">
           <div className="relative flex min-w-0 flex-1 flex-col px-4 md:px-8">
