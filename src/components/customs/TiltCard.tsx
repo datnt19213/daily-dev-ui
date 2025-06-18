@@ -1,13 +1,20 @@
 "use client";
 
-import React from "react";
+import React from 'react';
 
-import {Eye, Flame, Zap} from "lucide-react";
+import {
+  Eye,
+  Flame,
+  Zap,
+} from 'lucide-react';
 
-import {CardBody, CardContainer} from "@/components/ui/3d-card";
-import {cn} from "@/lib/utils";
+import {
+  CardBody,
+  CardContainer,
+} from '@/components/ui/3d-card';
+import { cn } from '@/lib/utils';
 
-import Image from "./Image";
+import Image from './Image';
 
 type TiltCardProps = {
 	mode: "vertical" | "horizontal";
@@ -114,11 +121,11 @@ const PartTwo: React.FC<{data: Data}> = ({data}) => {
 			<div className="relative border-r border-b border-muted-foreground/50 rounded-b-[32px] px-4 pt-10 flex flex-col gap-2 h-[217px] overflow-hidden">
 				<div className="flex flex-col items-start pb-4 pt-2 border-b border-border relative">
 					<span className="font-bold text-black text-lg">{data.name}</span>
-					<span className="text-muted-foreground text-sm font-semibold">
-						{data.userName}&nbsp;·&nbsp;{data.datetime}
+					<span className="text-muted-foreground !text-sm font-semibold">
+						{data.userName}&nbsp;·&nbsp;<span className='font-medium'>{data.datetime}</span>
 					</span>
 				</div>
-				<div className="flex flex-wrap gap-2 relative">
+				<div className="flex flex-wrap gap-2 relative text-black">
 					{data.tags.slice(0, 5).map((tag, index) => (
 						<span
 							key={index}
@@ -147,10 +154,10 @@ const PartTwo: React.FC<{data: Data}> = ({data}) => {
 const PartLeft: React.FC<{data: Data}> = ({data}) => {
 	return (
 		<div className="flex min-w-[272px] max-w-[272px] h-full w-full p-4 justify-center items-center border-b border-muted-foreground/50 rounded-bl-[32px]">
-			<div className="flex flex-col items-start border-b my-auto w-full border-border relative">
-				<span className="font-bold text-lg">{data.name}</span>
-				<span className="text-muted-foreground text-sm font-semibold">
-					@{data.userName}&nbsp;·&nbsp;{data.datetime}
+			<div className="flex flex-col items-start border-b border-muted-foreground/50 my-auto w-full relative">
+				<span className="font-bold text-lg text-black">{data.name}</span>
+				<span className="text-muted-foreground !text-sm font-semibold">
+					@{data.userName}&nbsp;·&nbsp;<span className='font-medium'>{data.datetime}</span>
 				</span>
 			</div>
 		</div>
@@ -196,7 +203,7 @@ const PartRight: React.FC<{data: Data}> = ({data}) => {
 			</div>
 
 			<div className="relative border-r border-b border-muted-foreground/50 h-full rounded-br-[32px] px-4 pt-10 flex flex-col gap-2 overflow-hidden w-full">
-				<div className="flex w-full  items-start  py-2 relative flex-wrap gap-2">
+				<div className="flex w-full  items-start  py-2 relative flex-wrap gap-2 text-black">
 					{data.tags.slice(0, 5).map((tag, index) => (
 						<span
 							key={index}

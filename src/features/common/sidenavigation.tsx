@@ -1,4 +1,13 @@
 import {
+  useEffect,
+  useRef,
+} from 'react';
+
+import {
+  AnimatePresence,
+  motion,
+} from 'framer-motion';
+import {
   Bell,
   BookOpen,
   Contrast,
@@ -12,24 +21,19 @@ import {
   User,
   Users,
   Wallet,
-} from "lucide-react";
-import { useTheme } from "next-themes";
-import Link from "next/link";
+} from 'lucide-react';
+import { useTheme } from 'next-themes';
+import Link from 'next/link';
 
-import Image from "@/components/customs/Image";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import Image from '@/components/customs/Image';
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
-import { useSideNavStore } from "@/store/state/sidenav";
-import { useBrowserTheme } from "@/hooks/common/useBrowserTheme";
-import { useEffect, useRef } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+  Avatar,
+  AvatarImage,
+} from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+import { useSideNavStore } from '@/store/state/sidenav';
 
 const sampleLogo = "https://avatars.githubusercontent.com/u/10708982?v=4";
 
@@ -46,13 +50,13 @@ function SideNavigation() {
     }
 
     if (status) {
-      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("click", handleClickOutside);
     } else {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("click", handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("click", handleClickOutside);
     };
   }, [status, close]); // 3️⃣ Dependencies: status, close
 
@@ -65,7 +69,7 @@ function SideNavigation() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 50 }}
           transition={{ duration: 0.2 }}
-          className="absolute right-5 rounded-[12px] shadow border-gray-200/50 w-64 top-15 p-2 bg-background"
+          className="absolute right-5 rounded-[12px] shadow border-gray-200/50 w-64 top-15 p-2 bg-sidebar-primary-foreground"
         >
           <div className="w-full h-full overflow-y-scroll  scrollbar-none  max-h-[calc(100vh-5rem)]">
             <div className="w-full flex-col text-sm gap-y-0 font-normal z-50 !text-muted-foreground">

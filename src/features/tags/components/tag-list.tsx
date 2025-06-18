@@ -1,8 +1,10 @@
 // components/TagList.tsx
-import React from "react";
-import { cn } from "@/lib/utils";
-import Link from "next/link";
-import { Tag } from "@/configs/full_tag_data";
+import React from 'react';
+
+import Link from 'next/link';
+
+import { Tag } from '@/configs/full_tag_data';
+import { cn } from '@/lib/utils';
 
 const groupTagsByLetter = (tags: Tag[]): Record<string, Tag[]> => {
   const grouped: Record<string, Tag[]> = {};

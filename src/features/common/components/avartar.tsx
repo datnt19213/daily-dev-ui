@@ -13,7 +13,7 @@ type Props = {
 	type: "base" | "mobile";
 };
 const Avartar: React.FC<Props> = ({ src, type }) => {
-	const { toggle, close, open } = useSideNavStore();
+	const { status, toggle } = useSideNavStore();
 
 	if (type === "base")
 		return (

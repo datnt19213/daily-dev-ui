@@ -1,15 +1,23 @@
 "use client";
-import React, { Suspense } from "react";
-import PageContainer from "@/providers/page-container";
-import Table from "./components/table";
-import { FlexLayout } from "@/components/customs";
-import { cn } from "@/lib/utils";
-import { BreadcrumbList } from "@/components/customs/Breadcrumb";
-import { Globe, Hash, House, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { sources } from "@/configs/common";
-import { SubmitLinkDialog } from "../common/components/submit-link-dialog";
-import { useSubmitLinkModalStore } from "@/store/state/submit-link-modal";
+import React, { Suspense } from 'react';
+
+import {
+  Globe,
+  House,
+  Plus,
+} from 'lucide-react';
+
+import { FlexLayout } from '@/components/customs';
+import { BreadcrumbList } from '@/components/customs/Breadcrumb';
+import { Button } from '@/components/ui/button';
+import { sources } from '@/configs/common';
+import { cn } from '@/lib/utils';
+import PageContainer from '@/providers/page-container';
+import { useSubmitLinkModalStore } from '@/store/state/submit-link-modal';
+
+import { SubmitLinkDialog } from '../common/components/submit-link-dialog';
+import Table from './components/table';
+
 const breadcrumbItems = [
   { label: <House className="size-5" />, href: "/" },
   {
@@ -50,22 +58,22 @@ const Sources = () => {
         >
           <Table
             title="Trending sources"
-            items={sources}
+            items={sources.map((tag) => ({...tag, slug: tag.slug + "1"}))}
             className="sm:col-span-1 border-0 border-t rounded-none"
           />
           <Table
             title="Popular sources"
-            items={sources}
+            items={sources.map((tag) => ({...tag, slug: tag.slug + "3"}))}
             className="sm:col-span-1 border-0 border-t rounded-none"
           />
           <Table
             title="Recently added sources"
-            items={sources}
+            items={sources.map((tag) => ({...tag, slug: tag.slug + "4"}))}
             className="sm:col-span-1 min-[1360px]:col-span-1 border-0 border-t rounded-none"
           />
           <Table
             title="Top video sources"
-            items={sources}
+            items={sources.map((tag) => ({...tag, slug: tag.slug + "7"}))}
             className="sm:col-span-1 min-[1360px]:col-span-1 border-0 border-t rounded-none"
           />
         </FlexLayout>

@@ -16,9 +16,11 @@ import TheSidebar from '@/features/common/sidebar';
 import TheSidebarMobile from '@/features/common/sidebar-mobile';
 import TheSidebarPhone from '@/features/common/sidebar-phone';
 import SideNavigationPhone from '@/features/common/sidenavigation-phone';
+import FeedModal from '@/features/feeds';
 import { DialogNewSquad } from '@/features/squad/components/dialog-new-squad';
 import { useIsMobile } from '@/hooks/common/useMobile';
 import { cn } from '@/lib/utils';
+import { useFeedModalStore } from '@/store/state/feed-modal';
 import { useWrapperRefStore } from '@/store/state/wrapper';
 
 import { useSidebarStore } from '../store/state/sidebar';
@@ -37,6 +39,7 @@ export const Wrapper: React.FC<Props> = ({children, className}) => {
 	const {setContainerRef} = useWrapperRefStore();
 	const {isOpen} = useSidebarStore();
 	const pathName = usePathname();
+	const {cardData, status} = useFeedModalStore();
 
 	React.useEffect(() => {
 		if (ref.current) {
@@ -95,6 +98,7 @@ export const Wrapper: React.FC<Props> = ({children, className}) => {
 				<DialogNewSquad />
 				<SubmitLinkDialog />
 				<CustomFeed />
+				{status && cardData && <FeedModal cardData={cardData} detailType={cardData.detailType} />}
 			</div>}
       {pathName === "/onboarding" && children}
 		</>

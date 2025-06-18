@@ -1,5 +1,4 @@
 "use client";
-
 import {
   ReactNode,
   useEffect,
@@ -30,7 +29,7 @@ export default function ModalAdvance({
 	footer,
 	pos = "center",
 	className = "",
-  containerClassName = "",
+	containerClassName = "",
 }: ModalAdvanceProps) {
 	const overlayRef = useRef<HTMLDivElement>(null);
 
@@ -64,15 +63,22 @@ export default function ModalAdvance({
 				<div
 					ref={overlayRef}
 					onClick={handleOverlayClick}
-					className={cn("fixed inset-0 z-50  flex justify-center p-6 bg-black/50 transition-opacity duration-300", containerClassName)}
+					className={cn(
+						"fixed inset-0 z-50  flex justify-center p-6 bg-black/50 transition-opacity duration-300",
+						containerClassName
+					)}
 				>
 					<div
-						className={cn(pos === "center" && "-translate-y-1/2 top-1/2", 
+					
+						className={cn(
+							pos === "center" && "-translate-y-1/2 top-1/2",
 							pos === "top" && "top-0",
 							pos === "bottom" && "translate-y-full bottom-0",
 							pos === "right" && "right-0",
 							pos === "left" && "left-0",
-							`bg-white relative animate-fade-up h-fit !animate-duration-500 dark:bg-zinc-900 rounded-lg w-full max-w-lg mx-4 p-6 shadow-xl transform transition-all duration-300 scale-100 opacity-100`, className)}
+							`bg-white relative animate-fade-up h-fit !animate-duration-500 dark:bg-zinc-900 rounded-lg w-full max-w-lg mx-4 p-6 shadow-xl transform transition-all duration-300 scale-100 opacity-100`,
+							className
+						)}
 					>
 						{title && <h2 className="text-lg font-semibold">{title}</h2>}
 						{children}

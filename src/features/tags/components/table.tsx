@@ -1,6 +1,7 @@
-import React, { useState } from "react";
-import { cn } from "@/lib/utils";
-import { Tag } from "@/configs/full_tag_data";
+import React from 'react';
+
+import { Tag } from '@/configs/full_tag_data';
+import { cn } from '@/lib/utils';
 
 interface TableProps {
   title: string;
@@ -14,9 +15,9 @@ const renderItem = (item: Tag, index: number) => {
     "text-sm rounded-none transition-all duration-200 hover:!bg-muted-foreground/10";
 
   return (
-    <li className="py-1.5 pr-2 !text-[17px]">
+    <li key={item.slug} className="py-1.5 pr-2 !text-[17px]">
       <a
-        key={index}
+        
         className={cn(
           baseItemClass,
           "flex w-full flex-row items-center rounded-lg px-2 hover:bg-muted !text-[17px] h-[22px]"
