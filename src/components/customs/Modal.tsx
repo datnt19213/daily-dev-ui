@@ -19,6 +19,7 @@ interface ModalProps {
 	titleClassName?: string;
 	descriptionClassName?: string;
 	contentClassName?: string;
+	showCloseButton?: boolean;
 	showHeader?: boolean;
 	size?: "sm" | "md" | "lg" | "xl" | "full";
 }
@@ -34,6 +35,7 @@ const Modal = ({
 	descriptionClassName,
 	contentClassName,
 	showHeader = true,
+	showCloseButton = true,
 	size = "md",
 }: ModalProps) => {
 	const sizeClasses = {
@@ -52,6 +54,7 @@ const Modal = ({
 					sizeClasses[size],
 					className
 				)}
+				showCloseButton={showCloseButton}
 			>
 				<DialogHeader className={showHeader ? "" : "overflow-hidden absolute h-0"}>
 					{<DialogTitle className={titleClassName}>{title}</DialogTitle>}
