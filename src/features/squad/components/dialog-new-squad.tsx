@@ -18,8 +18,8 @@ export const DialogNewSquad = () => {
     }
   }
   return (
-    <Modal showHeader={false} className='!max-w-[418px] p-0 overflow-hidden border-none' isOpen={isOpen} onClose={() => setIsOpen(false)}>
-      <div className="relative bg-gray-100 overflow-hidden z-[2] p-6">
+    <Modal showHeader={false} className='!max-w-[418px]  p-0 overflow-hidden border-none' isOpen={isOpen} onClose={() => setIsOpen(false)}>
+      <div className="relative bg-white dark:bg-popover overflow-hidden z-[2] p-6">
           {/* Close button */}
           <Button
             size="icon"
