@@ -132,7 +132,7 @@ function SideNavigation() {
 							<div className="border-t py-1">
 								<li>
 									<Link
-										href="/settings"
+										href="/settings/profile"
 										className="flex items-center px-2 h-8 hover:bg-muted rounded"
 									>
 										<Settings className="!size-5 mr-3" /> Settings
@@ -140,7 +140,7 @@ function SideNavigation() {
 								</li>
 								<li>
 									<Link
-										href="/subscriptions"
+										href="/settings/subscription"
 										className="flex items-center px-2 h-8 hover:bg-muted rounded"
 									>
 										<Bell className="!size-5 mr-3" /> Subscriptions
@@ -148,7 +148,7 @@ function SideNavigation() {
 								</li>
 								<li>
 									<Link
-										href="/organizations"
+										href="/settings/organization"
 										className="flex items-center px-2 h-8 hover:bg-muted rounded"
 									>
 										<Users className="!size-5 mr-3" /> Organizations
@@ -156,7 +156,7 @@ function SideNavigation() {
 								</li>
 								<li>
 									<Link
-										href="/invite"
+										href="/settings/invite"
 										className="flex items-center px-2 h-8 hover:bg-muted rounded"
 									>
 										<Users className="!size-5 mr-3" /> Invite friends
@@ -166,7 +166,7 @@ function SideNavigation() {
 							<div className="border-t py-1">
 								<li>
 									<Link
-										href="/changelog"
+										href="/squads/1"
 										className="flex items-center px-2 h-8 hover:bg-muted rounded"
 									>
 										<BookOpen className="!size-5 mr-3" /> Changelog
