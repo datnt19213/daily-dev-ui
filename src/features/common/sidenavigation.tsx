@@ -69,7 +69,7 @@ function SideNavigation() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 50 }}
           transition={{ duration: 0.2 }}
-          className="absolute right-5 rounded-[12px] shadow border-gray-200/50 w-64 top-15 p-2 bg-sidebar-primary-foreground"
+          className="absolute right-5 rounded-[12px] shadow border-gray-200/50 w-64 top-15 p-2 !bg-background"
         >
           <div className="w-full h-full overflow-y-scroll  scrollbar-none  max-h-[calc(100vh-5rem)]">
             <div className="w-full flex-col text-sm gap-y-0 font-normal z-50 !text-muted-foreground">
